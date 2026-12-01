@@ -1,0 +1,787 @@
+{
+ "packages": [
+  {
+   "name": "The Architectural Essentials",
+   "price": "$5,500",
+   "items": [
+    "4 Hour Reception",
+    "Online Playlist Tool",
+    "Pre-Event Planning Consultations",
+    "Custom DJ Furniture",
+    "(2) Intelligent Lighting",
+    "(12) Wireless Perimeter Uplights",
+    "High End Sound System (Up to 150 Guests)"
+   ],
+   "crew": "Lead DJ/MC, Secondary DJ, Production Technician"
+  },
+  {
+   "name": "The Elevated Design Experience",
+   "price": "$8,500",
+   "items": [
+    "4 Hour Reception",
+    "Online Playlist Tool",
+    "Pre-Event Planning Consultations",
+    "Custom DJ Furniture",
+    "(4) Intelligent Lighting",
+    "(18) Wireless Perimeter Uplights",
+    "Digital Photo Booth",
+    "Integrated FX Choice: (2) Cold Sparks OR Dancing on the Clouds",
+    "High End Sound System (Up to 250 Guests)"
+   ],
+   "crew": "Lead DJ/MC, Secondary DJ, Photo Booth Attendant"
+  },
+  {
+   "name": "The Nightlife Reserve",
+   "price": "$12,500",
+   "items": [
+    "4 Hour Reception",
+    "Online Playlist Tool",
+    "Pre-Event Planning Consultations",
+    "Custom DJ Furniture with an Integrated Media Screen",
+    "(6) Intelligent Lighting",
+    "(24) Wireless Perimeter Uplights",
+    "FX Suite: (2) Handheld CO2 Cannons, (2) CO2 Jets, (4) Cold Sparks",
+    "Concert Level Sound System (Up to 350 Guests)"
+   ],
+   "crew": "Lead DJ/MC, Secondary DJ, Lighting Director, Content Creator, Production Technicians"
+  },
+  {
+   "name": "The Bespoke Production Reserve",
+   "price": "$22,500+",
+   "items": [
+    "Custom Modular LED Video Wall",
+    "Tailored Stage Build",
+    "(8) Intelligent Lighting",
+    "Perimeter Rigging",
+    "Digital Photo Booth",
+    "Full FX Suite: Lasers, CO2 Jets, Handheld CO2 Cannons, Cold Sparks, Low Fog",
+    "RCF Line Array System Deployment"
+   ],
+   "crew": "Lead DJ, Secondary DJ/Event Host, Master LD, VJ, Audio Tech, Content Creator, Photo Booth Attendant, Production Technicians"
+  }
+ ],
+ "alacarte": [
+  {
+   "key": "b-enh",
+   "title": "Enhancements",
+   "rows": [
+    [
+     "(2) CO2 Jets",
+     "$500"
+    ],
+    [
+     "Handheld CO2 Cannon",
+     "$350"
+    ],
+    [
+     "Dancing on the Clouds",
+     "$400"
+    ],
+    [
+     "(2) Cold Sparks",
+     "$600 + permit fee"
+    ],
+    [
+     "Media Screens",
+     "$250"
+    ]
+   ]
+  },
+  {
+   "key": "b-vid",
+   "title": "Video Walls",
+   "rows": [
+    [
+     "8' x 4'",
+     "$1,200"
+    ],
+    [
+     "14' x 7'",
+     "$3,400"
+    ],
+    [
+     "16.5' x 9.5'",
+     "$5,500"
+    ],
+    [
+     "Custom sizes",
+     "Quote"
+    ]
+   ]
+  },
+  {
+   "key": "b-cer",
+   "title": "Ceremony",
+   "rows": [
+    [
+     "Ceremony",
+     "$800"
+    ],
+    [
+     "Cocktail Hour",
+     "$700"
+    ],
+    [
+     "Ceremony + Cocktail Hour bundle",
+     "$1,300"
+    ],
+    [
+     "After Party DJ",
+     "$1,000+"
+    ]
+   ]
+  },
+  {
+   "key": "b-lgt",
+   "title": "Lighting",
+   "rows": [
+    [
+     "(2) Retro Hexagons",
+     "$300"
+    ],
+    [
+     "(2) Lasers + Operator",
+     "$1,400"
+    ],
+    [
+     "300W Hybrid Moving Heads",
+     "Quote"
+    ],
+    [
+     "275W Beam Moving Heads",
+     "Quote"
+    ],
+    [
+     "19x15W LED Wash Moving Heads",
+     "Quote"
+    ],
+    [
+     "Strobe Panels",
+     "Quote"
+    ],
+    [
+     "Par Cans",
+     "Quote"
+    ],
+    [
+     "Wash Light Bars",
+     "Quote"
+    ],
+    [
+     "Uplighting",
+     "Quote"
+    ]
+   ]
+  },
+  {
+   "key": "b-stg",
+   "title": "Stages",
+   "rows": [
+    [
+     "4' x 8'",
+     "$175"
+    ],
+    [
+     "8' x 8'",
+     "$350"
+    ],
+    [
+     "12' x 8'",
+     "$500"
+    ],
+    [
+     "16' x 8'",
+     "$650"
+    ],
+    [
+     "Custom stage builds",
+     "Quote"
+    ]
+   ]
+  },
+  {
+   "key": "b-ext",
+   "title": "Extras",
+   "rows": [
+    [
+     "Content Creator",
+     "$1,000+"
+    ],
+    [
+     "Travel outside NYC + NJ",
+     "Quoted"
+    ]
+   ]
+  }
+ ],
+ "venues": [
+  {
+   "region": "New Jersey",
+   "venues": [
+    [
+     "Antique Loft",
+     "Hoboken"
+    ],
+    [
+     "Art Factory Studios",
+     "Paterson"
+    ],
+    [
+     "Avenue",
+     "Long Branch"
+    ],
+    [
+     "Barnyard & Carriage House",
+     "Totowa"
+    ],
+    [
+     "Battello",
+     "Jersey City"
+    ],
+    [
+     "Bear Brook Valley",
+     "Fredon Township"
+    ],
+    [
+     "Biagio’s",
+     "Paramus"
+    ],
+    [
+     "Burlington County Agricultural Center",
+     "Moorestown"
+    ],
+    [
+     "Canvas",
+     "Englewood"
+    ],
+    [
+     "Casa Bianca",
+     "Oak Ridge"
+    ],
+    [
+     "David’s Country Inn",
+     "Hackettstown"
+    ],
+    [
+     "Don Pepe",
+     "Newark"
+    ],
+    [
+     "Edgewood Country Club",
+     "River Vale"
+    ],
+    [
+     "Forsgate Country Club",
+     "Monroe Township"
+    ],
+    [
+     "il Tulipano",
+     "Cedar Grove"
+    ],
+    [
+     "Indian Trail Club",
+     "Franklin Lakes"
+    ],
+    [
+     "Jacques Reception Center",
+     "Middletown Township"
+    ],
+    [
+     "Johnson's Locust Hall Farm",
+     "Jobstown"
+    ],
+    [
+     "Liberty House",
+     "Jersey City"
+    ],
+    [
+     "Macaluso’s",
+     "Hawthorne"
+    ],
+    [
+     "Maskers Barn",
+     "Berkeley Heights"
+    ],
+    [
+     "Nanina’s In the Park",
+     "Belleville"
+    ],
+    [
+     "Old Mill Inn",
+     "Basking Ridge"
+    ],
+    [
+     "Park Chateau Estate and Gardens",
+     "East Brunswick"
+    ],
+    [
+     "Perona Farms",
+     "Andover"
+    ],
+    [
+     "Pleasantdale Chateau",
+     "West Orange"
+    ],
+    [
+     "Portobello",
+     "Oakland"
+    ],
+    [
+     "Ryland Inn",
+     "Whitehouse Station"
+    ],
+    [
+     "San Carlo",
+     "Lyndhurst"
+    ],
+    [
+     "Seasons",
+     "Township of Washington"
+    ],
+    [
+     "Shadowbrook at Shrewsbury",
+     "Shrewsbury"
+    ],
+    [
+     "SkyView Golf Club",
+     "Sparta"
+    ],
+    [
+     "The Brownstone",
+     "Paterson"
+    ],
+    [
+     "The Clubhouse at Galloping Hill",
+     "Kenilworth"
+    ],
+    [
+     "The Estate at Farrington Lake",
+     "East Brunswick"
+    ],
+    [
+     "The Estate at Florentine Gardens",
+     "River Vale"
+    ],
+    [
+     "The Graycliff",
+     "Moonachie"
+    ],
+    [
+     "The Grove",
+     "Cedar Grove"
+    ],
+    [
+     "The Hamilton Manor",
+     "Hamilton"
+    ],
+    [
+     "The Hanover Manor",
+     "East Hanover"
+    ],
+    [
+     "The James Ward Mansion",
+     "Westfield"
+    ],
+    [
+     "The Legacy Castle",
+     "Pompton Plains"
+    ],
+    [
+     "The Mill Lakeside Manor",
+     "Spring Lake Heights"
+    ],
+    [
+     "The Oyster Point Hotel",
+     "Red Bank"
+    ],
+    [
+     "The Palace at Somerset Park",
+     "Somerset"
+    ],
+    [
+     "The Park Savoy Estate",
+     "Florham Park"
+    ],
+    [
+     "The Peninsula",
+     "Cape May"
+    ],
+    [
+     "The Reception Center",
+     "Matawan"
+    ],
+    [
+     "The Tides Estate",
+     "Haledon"
+    ],
+    [
+     "The Venetian",
+     "Garfield"
+    ],
+    [
+     "Valley Regency",
+     "Clifton"
+    ]
+   ]
+  },
+  {
+   "region": "New York",
+   "venues": [
+    [
+     "Avenue Sky Lounge",
+     "Manhattan"
+    ],
+    [
+     "Barlume",
+     "Montauk"
+    ],
+    [
+     "Brooklyn Winery",
+     "Brooklyn"
+    ],
+    [
+     "Cathédrale",
+     "Manhattan"
+    ],
+    [
+     "Crowne Plaza",
+     "Suffern"
+    ],
+    [
+     "Edison Ballroom",
+     "Manhattan"
+    ],
+    [
+     "Fandi Mata",
+     "Brooklyn"
+    ],
+    [
+     "Greenpoint Loft",
+     "Brooklyn"
+    ],
+    [
+     "Hilton Midtown",
+     "Manhattan"
+    ],
+    [
+     "Home Studios",
+     "Manhattan"
+    ],
+    [
+     "Hyatt Centric Wall Street",
+     "Manhattan"
+    ],
+    [
+     "Mandarin Oriental",
+     "Manhattan"
+    ],
+    [
+     "Marquee",
+     "Manhattan"
+    ],
+    [
+     "Mulino’s at Lake Isle",
+     "Eastchester"
+    ],
+    [
+     "Peak",
+     "Manhattan"
+    ],
+    [
+     "Rockefeller Center",
+     "Manhattan"
+    ],
+    [
+     "Roscioli",
+     "Manhattan"
+    ],
+    [
+     "Tao Downtown",
+     "Manhattan"
+    ],
+    [
+     "Tao Uptown",
+     "Manhattan"
+    ],
+    [
+     "The Argyle",
+     "Manhattan"
+    ],
+    [
+     "The Barn at Villa Venezia",
+     "Middletown"
+    ],
+    [
+     "The Glasshouse",
+     "Manhattan"
+    ],
+    [
+     "The W Loft",
+     "Brooklyn"
+    ]
+   ]
+  },
+  {
+   "region": "Destination & regional",
+   "venues": [
+    [
+     "Aqua Turf Club",
+     "Plantsville, CT"
+    ],
+    [
+     "Deerfoot Inn & Casino",
+     "Calgary, AB, Canada"
+    ],
+    [
+     "The Boiler Room",
+     "Hawley, PA"
+    ],
+    [
+     "The Lucy",
+     "Philadelphia, PA"
+    ]
+   ]
+  }
+ ],
+ "brands": [
+  "TKO Group Holdings",
+  "EY",
+  "PwC",
+  "Nike",
+  "NBA",
+  "Carl Friedrik",
+  "ZocDoc",
+  "KBRA",
+  "EQT",
+  "Related Fund Management",
+  "Zeta Global",
+  "Diameter Capital Partners",
+  "Darktrace",
+  "National Retail Federation"
+ ],
+ "photos": [
+  [
+   "/assets/img/wedding-entrance.webp",
+   "Newlyweds making their grand entrance, DJ booth behind them",
+   "weddings",
+   "Grand entrance"
+  ],
+  [
+   "/assets/img/concert-ledwall.webp",
+   "DJ on an outdoor stage in front of an LED wall and LED booth facade",
+   "live",
+   "Festival main stage"
+  ],
+  [
+   "/assets/img/install-nba.webp",
+   "Large LED video wall with flanking screens and a DJ facade in a corporate event space",
+   "corporate",
+   "NBA Tip-Off"
+  ],
+  [
+   "/assets/img/setup-prom.webp",
+   "White DJ booth with a 65 inch screen under goal post truss with eight moving lights in a chandelier ballroom",
+   "private",
+   "Paramus Prom"
+  ],
+  [
+   "/assets/img/wedding-dancefloor.webp",
+   "Bride and friend singing on a packed wedding dance floor",
+   "weddings",
+   "Reception dance floor"
+  ],
+  [
+   "/assets/img/fx-co2.webp",
+   "DJ firing a CO2 jet over a cheering crowd in a nightclub",
+   "live",
+   "Club night CO2"
+  ],
+  [
+   "/assets/img/duo-hero.webp",
+   "Dom and Tim standing in front of road cases and line array speakers",
+   "bts",
+   "Dom & Tim"
+  ],
+  [
+   "/assets/img/setup-ballroom.webp",
+   "Blue lit DJ facade between truss uprights with moving heads and speakers in a gilded ballroom",
+   "weddings",
+   "Ballroom wedding"
+  ],
+  [
+   "/assets/img/production-strobes.webp",
+   "Two DJs on CDJs under truss with strobe panels and LED bars",
+   "live",
+   "Strobes on truss"
+  ],
+  [
+   "/assets/img/wedding-groomsmen.webp",
+   "Groomsmen dancing under blue LED light at a wedding reception",
+   "weddings",
+   "Groomsmen on the floor"
+  ],
+  [
+   "/assets/img/dom-djing.webp",
+   "Dom mixing on a DJ controller under an orange glow",
+   "bts",
+   "Dom on the decks"
+  ],
+  [
+   "/assets/img/staging-kearny.webp",
+   "Aluminum stage deck with mics and speakers lit for a town tree lighting festival",
+   "live",
+   "Kearny Tree Lighting"
+  ],
+  [
+   "/assets/img/private-nye.webp",
+   "DJ playing a New Year's Eve party",
+   "private",
+   "New Year's Eve"
+  ],
+  [
+   "/assets/img/dj-tent.webp",
+   "DJ in headphones behind the decks at a tented wedding reception",
+   "weddings",
+   "Tented reception"
+  ],
+  [
+   "/assets/img/hero-crowd.webp",
+   "Packed dance floor in front of a truss rig with strobe panels and moving head beams",
+   "live",
+   "Full production rig"
+  ],
+  [
+   "/assets/img/tim-linearray.webp",
+   "Tim sitting on stacked line array speakers and road cases",
+   "bts",
+   "Tim at the warehouse"
+  ],
+  [
+   "/assets/img/setup-truss.webp",
+   "Black truss goal post with four moving head lights over a DJ facade and column speakers",
+   "private",
+   "Goal post truss and movers"
+  ],
+  [
+   "/assets/img/clouds-poster.webp",
+   "Couple sharing a first dance on low fog under a spotlight",
+   "weddings",
+   "Dancing on the clouds"
+  ],
+  [
+   "/assets/img/dom-bw.webp",
+   "Dom sitting on the floor between line arrays in black and white",
+   "bts",
+   "Dom, behind the scenes"
+  ],
+  [
+   "/assets/img/dom-red.webp",
+   "Dom mixing under a red-orange light",
+   "bts",
+   "Dom under the red light"
+  ],
+  [
+   "/assets/img/tim-bw.webp",
+   "Tim leaning on a line array speaker in black and white",
+   "bts",
+   "Tim, behind the scenes"
+  ]
+ ],
+ "crew_qa": [
+  [
+   [
+    "When you're not running events, you can find us…",
+    "spending unnecessary money on cars, collectibles, gear"
+   ],
+   [
+    "The piece of gear you'll never leave the warehouse without",
+    "Gaff Tape"
+   ],
+   [
+    "Worst production trend?",
+    "Tube lights. Can be cool, but overdone."
+   ],
+   [
+    "Favorite production element to flex on a stage",
+    "BRING OUT THE LASERS"
+   ],
+   [
+    "Top genres you listen to",
+    "EDM, Hip Hop, Alternative Rock, R&B"
+   ],
+   [
+    "Go-to track to test on a rig",
+    "honestly any Knock2"
+   ]
+  ],
+  [
+   [
+    "When you're not running events, you can find us…",
+    "[Dom's answer]"
+   ],
+   [
+    "The piece of gear you'll never leave the warehouse without",
+    "[Dom's answer]"
+   ],
+   [
+    "Worst production trend?",
+    "[Dom's answer]"
+   ],
+   [
+    "Favorite production element to flex on a stage",
+    "[Dom's answer]"
+   ],
+   [
+    "Top genres you listen to",
+    "[Dom's answer]"
+   ],
+   [
+    "Go-to track to test on a rig",
+    "[Dom's answer]"
+   ]
+  ]
+ ],
+ "capabilities": [
+  [
+   "Audio",
+   "RCF point source, column and line array systems, subwoofers, Shure wireless mics and Allen & Heath mixers."
+  ],
+  [
+   "DJ",
+   "Open format DJs and MCs who read the room, from the first dance to the last song."
+  ],
+  [
+   "DJ Backline",
+   "Pioneer and AlphaTheta CDJs and mixers, controllers, and custom DJ booths and facades."
+  ],
+  [
+   "Lighting",
+   "Hybrid, beam and wash moving heads, lasers, strobes, retro hex lights and wireless uplighting."
+  ],
+  [
+   "Staging & Rigging",
+   "ProX StageQ decks, stage risers, truss towers and base plates, plus custom stage builds."
+  ],
+  [
+   "Video & LED Walls",
+   "Preset LED video walls from 8 by 4 ft up to 16.5 by 9.5 ft, custom sizes built to your room, plus 50 and 55 inch media screens."
+  ],
+  [
+   "Weddings",
+   "Ceremony, cocktail hour and reception, with packages from The Architectural Essentials to The Bespoke Production Reserve."
+  ],
+  [
+   "Corporate Events",
+   "Brand activations, launches, galas and holiday parties for teams of every size."
+  ],
+  [
+   "Concerts & Live Events",
+   "Outdoor stages, club nights, town events and festivals with line arrays, LED walls and FX."
+  ],
+  [
+   "Private Parties",
+   "Birthdays, proms, sweet 16s and milestone celebrations, any size room."
+  ]
+ ],
+ "rental_packages_raw": "id=\"packages\" class=\"e-sec\" style=\"border-top: 1px solid #1C1C1C\">\n    \n      \n        PackagesSound & DJpackages\n        Sized by room and guest count, with setup, breakdown and an audio engineer where noted.\n      \n      \n          Small Room100 guests\n          $1,000+\n          Portable DJ Booth (Basic)RCF EVOX J9 Active 3-way Column Array (12\")AlphaTheta XDJ-AZ 4-channel Digital DJ SystemStagehand: Setup/Breakdown\n          {{ pkgBtn0 }}\n        \n          Med. Size Room150 guests\n          $1,600+\n          Humpter B3 Performance DJ Console(2) Pioneer DJ CDJ-3000Pioneer DJ DJM-A9 4-channel DJ MixerAllen & Heath CQ-12T 12-channel Digital MixerShure SLXD24D+/SM58 Digital Wireless Handheld SystemRCF EVOX 12 Column Speaker Array System (15\")Stagehand: Setup/BreakdownA1 Lead Audio Engineer\n          {{ pkgBtn1 }}\n        \n          Large Room300 guests\n          $2,200+\n          Custom Black Acrylic FacadeProX XSQ-2X8 MK2 StageQ(2) RCF NX 945-A (15\")(2) RCF SUB 18-AX (18\")(2) Pioneer DJ CDJ-3000Pioneer DJ DJM-A9 4-channel DJ MixerAllen & Heath CQ-12T 12-channel Digital MixerShure SLXD24D+/SM58 Digital Wireless Handheld System(2) Stagehands: Setup/BreakdownA1 Lead Audio Engineer\n          {{ pkgBtn2 }}\n        \n          Huge Room800+ guests\n          $3,000+\n          Custom Black Acrylic FacadeProX XSQ-2X8 MK2 StageQ(8) RCF HDL6-A Compact Active Line Array(2) RCF SUB 8006-AS Dual Powered Sub (18\")(2) Pioneer DJ CDJ-3000Pioneer DJ DJM-A9 4-channel DJ MixerAllen & Heath CQ-1"
+}

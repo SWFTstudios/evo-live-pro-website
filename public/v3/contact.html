@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Evo Live Pro · v3 mockup</title>
+<meta name="description" content="Book a date with Evo Live Pro.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/logo-wordmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Instrument+Serif:ital@0;1&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/evo-ask.css?v=3">
+<link rel="stylesheet" href="/v3/v3.css?v=2">
+</head>
+<body data-theme="light" data-side="host">
+<a class="sr" href="#main">Skip to content</a>
+<header class="hdr"><div class="hdr-in">
+  <a class="logo" href="/v3/" aria-label="Evo Live Pro home"><img src="/assets/img/logo-wordmark.png" alt="Evo Live Pro"></a>
+  <nav aria-label="Pages"><a href="/v3/about.html">About</a><a href="/v3/events.html">Events</a><a href="/v3/rentals.html">Rentals</a><a href="/v3/photos.html">Photos</a><a href="/v3/contact.html" aria-current="page">Contact</a></nav>
+  <a class="btn btn-accent" href="/v3/contact.html">Book a date</a>
+  <button class="menu-btn" type="button" data-menu="open" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<div class="menu" id="menu" role="dialog" aria-label="Site menu">
+  <button class="close" type="button" data-menu="close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <ul><li><a href="/v3/">Home <i>01</i></a></li><li><a href="/v3/about.html">About <i>02</i></a></li><li><a href="/v3/events.html">Events <i>03</i></a></li><li><a href="/v3/rentals.html">Rentals <i>04</i></a></li><li><a href="/v3/photos.html">Photos <i>05</i></a></li><li><a href="/v3/contact.html">Contact <i>06</i></a></li></ul>
+  <p class="small" style="color:var(--bone-muted)">info@evolivepro.com · Lyndhurst, NJ · @evolivepro</p>
+</div>
+<main id="main">
+
+<section style="padding:clamp(130px,16vw,200px) 0 clamp(72px,9vw,128px)" data-theme-section="light">
+  <div class="wrap split2" style="align-items:start">
+    <div style="display:flex;flex-direction:column;gap:28px;position:sticky;top:120px">
+      <span class="eyebrow" data-reveal>Book a date</span>
+      <h1 class="display" data-split data-now>Let's plan<br><span class="i">your night.</span></h1>
+      <p class="lede" data-reveal>Tell us the date, the room and the vibe. It goes straight to Tim and Dom, and we'll come back with ideas and a quote.</p>
+      <ul class="rows" data-reveal style="max-width:420px"><li><span>Email</span><a href="mailto:info@evolivepro.com">info@evolivepro.com</a></li><li><span>Warehouse</span><span>Lyndhurst, NJ 07071</span></li><li><span>Instagram</span><a href="https://www.instagram.com/evolivepro/">@evolivepro</a></li></ul>
+    </div>
+    <form class="form" data-reveal onsubmit="event.preventDefault()">
+      <div><label for="f-name">Name *</label><input id="f-name" autocomplete="name" required></div>
+      <div><label for="f-email">Email *</label><input id="f-email" type="email" autocomplete="email" required></div>
+      <div><label for="f-type">Type of event</label><select id="f-type"><option>Wedding</option><option>Corporate event</option><option>Concert or live event</option><option>Private party</option><option>Rentals only</option><option>Set up rentals only</option></select></div>
+      <div><label for="f-date">Date *</label><input id="f-date" type="date" required></div>
+      <div><label for="f-venue">Venue *</label><input id="f-venue" placeholder="Venue, or pickup from the warehouse"></div>
+      <div><label for="f-guests">Guests</label><select id="f-guests"><option>Under 50</option><option>50 to 150</option><option>150 to 300</option><option>300 to 1,000</option><option>1,000+</option></select></div>
+      <div class="full"><label for="f-budget">Budget range</label><select id="f-budget"><option>Not sure yet</option><option>Under $2,500</option><option>$2,500 to $5,500</option><option>$5,500 to $8,500</option><option>$8,500 to $12,500</option><option>$12,500+</option></select></div>
+      <div class="full"><label for="f-vibe">The vibe</label><textarea id="f-vibe" placeholder="Sweet 16 in March, about 150 guests. DJ, lights and a cold spark entrance?"></textarea></div>
+      <div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px"><button class="btn btn-accent" type="submit" disabled aria-disabled="true">Send it ↗</button><span class="small">Mockup preview: this form isn't connected. The live site's form goes to Stagera.</span></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="ftr" data-theme-section="dark">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div><img src="/assets/img/logo-wordmark.png" alt="Evo Live Pro" style="height:22px;width:auto;margin-bottom:16px"><p class="small" style="max-width:34ch;margin:0">Event hosting, curation and rentals. DJ, production and audio/video across NYC, NJ and beyond.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="/v3/">Home</a></li><li><a href="/v3/about.html">About</a></li><li><a href="/v3/events.html">Events</a></li><li><a href="/v3/rentals.html">Rentals</a></li><li><a href="/v3/photos.html">Photos</a></li><li><a href="/v3/contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@evolivepro.com">info@evolivepro.com</a></li><li>Lyndhurst, NJ 07071</li><li><a href="https://www.instagram.com/evolivepro/">@evolivepro</a></li></ul></div>
+      <div><h4>Two ways</h4><ul><li><a href="/v3/events.html">Host it with Evo</a></li><li><a href="/v3/rentals.html">Build your own</a></li></ul></div>
+    </div>
+    <p class="outline-word" aria-hidden="true">Evo Live Pro</p>
+    <p class="small" style="margin:24px 0 0">© 2026 Evo Live Pro</p>
+  </div>
+</footer>
+<div class="hover-img" aria-hidden="true"><img alt=""></div>
+<p class="mock-flag" aria-hidden="true">v3 mockup</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script src="/assets/evo-ask.js?v=3" defer></script>
+<script src="/assets/evo-gallery.js?v=2" defer></script>
+<script src="/v3/v3.js?v=1" defer></script>
+</body>
+</html>
