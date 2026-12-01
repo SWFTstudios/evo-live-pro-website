@@ -106,6 +106,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 .e-navlink{transition:background-color .3s ease,color .3s ease}.e-navlink:hover{color:#EDEBE6 !important}
+/* Hero: two paths, Host it with Evo / Build your own */
+.e-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.e-hero{position:relative;height:calc(100svh - 65px);min-height:580px;max-height:1100px;overflow:hidden;background:#0A0A0A}
+.e-slides{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.e-slides::-webkit-scrollbar{display:none}
+.e-slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;display:flex;align-items:flex-end}
+html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none!important}
+.e-slide-shade{position:absolute;inset:0}
+.e-slide-host .e-slide-shade{background:linear-gradient(180deg,rgba(29,26,22,0.05) 30%,rgba(29,26,22,0.55) 100%)}
+.e-slide-build .e-slide-shade{background:linear-gradient(180deg,rgba(10,10,10,0.15) 20%,rgba(10,10,10,0.92) 100%)}
+.e-slide-body{position:relative;width:min(640px,calc(100% - 32px));margin:0 0 clamp(20px,5vh,64px) clamp(16px,5vw,72px);padding:clamp(22px,3vw,40px);border-radius:26px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.e-slide-host .e-slide-body{background:rgba(243,239,231,0.94);color:#1D1A16;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.e-slide-build .e-slide-body{background:rgba(10,10,10,0.55);color:#EDEBE6;border:1px solid rgba(255,255,255,0.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.e-slide-eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.e-slide-host .e-slide-eyebrow{color:#8A6638}.e-slide-build .e-slide-eyebrow{color:#E8501E}
+.e-slide-title{margin:0;font-weight:900;font-size:clamp(48px,7vw,104px);line-height:.86}
+.e-slide-copy{margin:0;font-size:clamp(15px,1.3vw,18px);line-height:1.6}
+.e-slide-host .e-slide-copy{color:#5C554B}.e-slide-build .e-slide-copy{color:#C9C7C1}
+.e-slide-ctas{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
+.e-slide-cta,.e-slide-ghost{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.e-slide-host .e-slide-cta{background:#8A6638;color:#FBF8F2}.e-slide-host .e-slide-ghost{color:#1D1A16;border:1px solid #CFC6B6}
+.e-slide-build .e-slide-cta{background:#E8501E;color:#0A0A0A}.e-slide-build .e-slide-ghost{color:#EDEBE6;border:1px solid #3A3A3A}
+.e-slide-cta:hover{filter:brightness(1.08)}.e-slide-ghost:hover{border-color:currentColor}
+.e-switch{position:absolute;z-index:3;top:clamp(14px,3vh,28px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(10,10,10,0.62);border:1px solid rgba(255,255,255,0.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);max-width:calc(100% - 24px);box-sizing:border-box}
+.e-switch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#C9C7C1;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .3s ease,color .3s ease}
+.e-switch-dot{width:7px;height:7px;border-radius:999px;background:currentColor;opacity:.5}
+.e-hero[data-mode="host"] #tab-host{background:#F3EFE7;color:#1D1A16}
+.e-hero[data-mode="host"] #tab-host .e-switch-dot{background:#8A6638;opacity:1}
+.e-hero[data-mode="build"] #tab-build{background:#E8501E;color:#0A0A0A}
+.e-hero[data-mode="build"] #tab-build .e-switch-dot{background:#0A0A0A;opacity:1}
+.e-switch-btn:focus-visible{outline:2px solid #EDEBE6;outline-offset:2px}
+@media (max-width:420px){.e-switch-btn{padding:0 12px;font-size:13px}.e-slide-ghost{min-height:46px;padding:0 16px;font-size:14px}}
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=3">
@@ -149,16 +181,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 
   <!-- HERO -->
-  <section id="hero" style="position: relative; padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 40px) 0; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+  <section id="hero" class="e-hero" data-mode="host" aria-roledescription="carousel" aria-label="Two ways to work with Evo">
+    <h1 class="e-sr">Evo Live Pro: event hosting and curation, and gear rentals, across NYC, NJ and beyond</h1>
+    <div class="e-switch" role="tablist" aria-label="Choose your path">
+      <button type="button" role="tab" id="tab-host" aria-controls="slide-host" aria-selected="true" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Host it with Evo</button>
+      <button type="button" role="tab" id="tab-build" aria-controls="slide-build" aria-selected="false" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Build your own</button>
+    </div>
+    <div class="e-slides" id="e-slides">
+      <article class="e-slide e-slide-host" id="slide-host" role="tabpanel" aria-labelledby="tab-host" aria-roledescription="slide">
+        <video class="e-slide-media" src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoplay muted loop playsinline aria-hidden="true" style="object-position: center 40%"></video>
+        <div class="e-slide-shade" aria-hidden="true"></div>
+        <div class="e-slide-body">
+          <span class="e-slide-eyebrow">Event hosting &amp; curation</span>
+          <h2 class="e-disp e-slide-title">Let Evo host<br>your event.</h2>
+          <p class="e-slide-copy">Weddings, corporate nights and private parties. Tim, Dom and the crew plan it, curate it and run it, so you get to enjoy your own event.</p>
+          <div class="e-slide-ctas"><a href="/events" class="e-slide-cta">Plan my event</a><a href="/events#packages" class="e-slide-ghost">Wedding packages from $5,500</a></div>
+        </div>
+      </article>
+      <article class="e-slide e-slide-build" id="slide-build" role="tabpanel" aria-labelledby="tab-build" aria-roledescription="slide">
+        <img class="e-slide-media" src="/assets/gear/scene-rentals-rig.webp" alt="" aria-hidden="true" style="object-position: center 40%">
+        <div class="e-slide-shade" aria-hidden="true"></div>
+        <div class="e-slide-body">
+          <span class="e-slide-eyebrow">Rentals · build your own</span>
+          <h2 class="e-disp e-slide-title">Build your<br>own night.</h2>
+          <p class="e-slide-copy">Have a DJ or a planner already? Rent the same sound, lights, LED walls, staging and FX we run every weekend.</p>
+          <div class="e-slide-ctas"><a href="/rentals" class="e-slide-cta">Browse rentals</a><a href="/rentals#quote" class="e-slide-ghost">Build a quote</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="intro" style="position: relative; padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 40px) 0; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
     <div aria-hidden="true" class="e-orb" style="position: absolute; right: -10%; top: 6%; width: min(70vw, 900px); aspect-ratio: 1; border-radius: 999px; background: radial-gradient(circle, rgba(232,80,30,0.38) 0%, rgba(232,80,30,0) 62%); filter: blur(20px); pointer-events: none"></div>
     <div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8A8A86; margin-bottom: clamp(20px, 3vw, 36px); animation: eFade .8s ease 1s both">
       <span>DJ · Production · Rentals · Audio/Video Installations</span><span>NYC + NJ + Beyond</span>
     </div>
-    <h1 class="e-disp" style="position: relative; margin: 0; font-weight: 900; font-size: clamp(56px, 11.5vw, 190px); line-height: 0.86">
+    <h2 class="e-disp" style="position: relative; margin: 0; font-weight: 900; font-size: clamp(56px, 11.5vw, 190px); line-height: 0.86">
       <span class="e-line"><span style="animation-delay: 1.05s">We build the</span></span>
       <span class="e-line"><span style="animation-delay: 1.15s"><span aria-hidden="true" style="display: inline-block; width: 1.5em; height: 0.72em; border-radius: 999px; overflow: hidden; flex: 0 0 auto"><video src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block"></video></span>night you</span></span>
       <span class="e-line"><span style="animation-delay: 1.25s">remember<span style="color: #E8501E; text-shadow: 0 0 36px rgba(232,80,30,.55), 0 0 2px rgba(232,80,30,.4)">.</span><span aria-hidden="true" style="display: inline-block; width: 1.3em; height: 0.72em; border-radius: 999px; overflow: hidden; flex: 0 0 auto"><img src="/assets/img/dom-red.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block"></span></span></span>
-    </h1>
+    </h2>
 
     <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(24px, 4vw, 56px); align-items: end; margin-top: clamp(32px, 4vw, 56px)">
       <figure style="margin: 0; grid-column: span 2; position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; animation: eFade 1s cubic-bezier(.2,.8,.2,1) 1.4s both">
@@ -468,16 +530,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 
   <!-- HERO -->
-  <section id="hero" style="position: relative; padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 40px) 0; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
+  <section id="hero" class="e-hero" data-mode="{{ heroMode }}" aria-roledescription="carousel" aria-label="Two ways to work with Evo">
+    <h1 class="e-sr">Evo Live Pro: event hosting and curation, and gear rentals, across NYC, NJ and beyond</h1>
+    <div class="e-switch" role="tablist" aria-label="Choose your path">
+      <button type="button" role="tab" id="tab-host" aria-controls="slide-host" aria-selected="{{ hostSelected }}" onClick="{{ showHost }}" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Host it with Evo</button>
+      <button type="button" role="tab" id="tab-build" aria-controls="slide-build" aria-selected="{{ buildSelected }}" onClick="{{ showBuild }}" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Build your own</button>
+    </div>
+    <div class="e-slides" id="e-slides" ref="{{ slidesRef }}">
+      <article class="e-slide e-slide-host" id="slide-host" role="tabpanel" aria-labelledby="tab-host" aria-roledescription="slide">
+        <video class="e-slide-media" src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" ref="{{ videoRef }}" aria-hidden="true" style="object-position: center 40%"></video>
+        <div class="e-slide-shade" aria-hidden="true"></div>
+        <div class="e-slide-body">
+          <span class="e-slide-eyebrow">Event hosting &amp; curation</span>
+          <h2 class="e-disp e-slide-title">Let Evo host<br>your event.</h2>
+          <p class="e-slide-copy">Weddings, corporate nights and private parties. Tim, Dom and the crew plan it, curate it and run it, so you get to enjoy your own event.</p>
+          <div class="e-slide-ctas"><a href="/events" class="e-slide-cta">Plan my event</a><a href="/events#packages" class="e-slide-ghost">Wedding packages from $5,500</a></div>
+        </div>
+      </article>
+      <article class="e-slide e-slide-build" id="slide-build" role="tabpanel" aria-labelledby="tab-build" aria-roledescription="slide">
+        <img class="e-slide-media" src="/assets/gear/scene-rentals-rig.webp" alt="" aria-hidden="true" style="object-position: center 40%">
+        <div class="e-slide-shade" aria-hidden="true"></div>
+        <div class="e-slide-body">
+          <span class="e-slide-eyebrow">Rentals · build your own</span>
+          <h2 class="e-disp e-slide-title">Build your<br>own night.</h2>
+          <p class="e-slide-copy">Have a DJ or a planner already? Rent the same sound, lights, LED walls, staging and FX we run every weekend.</p>
+          <div class="e-slide-ctas"><a href="/rentals" class="e-slide-cta">Browse rentals</a><a href="/rentals#quote" class="e-slide-ghost">Build a quote</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="intro" style="position: relative; padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 40px) 0; max-width: 1400px; margin: 0 auto; box-sizing: border-box">
     <div aria-hidden="true" class="e-orb" style="position: absolute; right: -10%; top: 6%; width: min(70vw, 900px); aspect-ratio: 1; border-radius: 999px; background: radial-gradient(circle, {{ accentGlow }} 0%, rgba(232,80,30,0) 62%); filter: blur(20px); pointer-events: none"></div>
     <div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8A8A86; margin-bottom: clamp(20px, 3vw, 36px); animation: eFade .8s ease 1s both">
       <span>DJ · Production · Rentals · Audio/Video Installations</span><span>NYC + NJ + Beyond</span>
     </div>
-    <h1 class="e-disp" style="position: relative; margin: 0; font-weight: 900; font-size: clamp(56px, 11.5vw, 190px); line-height: 0.86">
+    <h2 class="e-disp" style="position: relative; margin: 0; font-weight: 900; font-size: clamp(56px, 11.5vw, 190px); line-height: 0.86">
       <span class="e-line"><span style="animation-delay: 1.05s">We build the</span></span>
       <span class="e-line"><span style="animation-delay: 1.15s"><span aria-hidden="true" style="display: inline-block; width: 1.5em; height: 0.72em; border-radius: 999px; overflow: hidden; flex: 0 0 auto"><video src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" ref="{{ videoRef }}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block"></video></span>night you</span></span>
       <span class="e-line"><span style="animation-delay: 1.25s">remember<span style="color: {{ accent }}; text-shadow: 0 0 36px rgba(232,80,30,.55), 0 0 2px rgba(232,80,30,.4)">.</span><span aria-hidden="true" style="display: inline-block; width: 1.3em; height: 0.72em; border-radius: 999px; overflow: hidden; flex: 0 0 auto"><img src="/assets/img/dom-red.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block"></span></span></span>
-    </h1>
+    </h2>
 
     <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(24px, 4vw, 56px); align-items: end; margin-top: clamp(32px, 4vw, 56px)">
       <figure style="margin: 0; grid-column: span 2; position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; animation: eFade 1s cubic-bezier(.2,.8,.2,1) 1.4s both">
@@ -672,12 +764,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { active: -1, work: 0, searchOpen: false, query: '', sent: false, sending: false, error: '', showBar: false };
+    this.state = { active: -1, work: 0, searchOpen: false, query: '', sent: false, sending: false, error: '', showBar: false, slide: 0 };
     this.inq = window.EvoInquiry ? new window.EvoInquiry() : null;
     this.onScroll = this.onScroll.bind(this);
+    var self0 = this;
+    this.slidesRef = function (el) {
+      if (!el || el === self0.slidesEl) return;
+      self0.slidesEl = el;
+      var stop = function () { self0.stopAuto(); };
+      el.addEventListener('pointerdown', stop, { passive: true });
+      el.addEventListener('wheel', stop, { passive: true });
+      el.addEventListener('scroll', function () {
+        var i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+        if (i !== self0.state.slide) self0.setState({ slide: i });
+      }, { passive: true });
+    };
     this.videoRef = function (el) { if (el) { el.muted = true; var p = el.play && el.play(); if (p && p.catch) p.catch(function () {}); } };
   }
-  componentDidMount() { window.addEventListener('scroll', this.onScroll, true); this.onScroll(); }
+  componentDidMount() { window.addEventListener('scroll', this.onScroll, true); this.onScroll(); this.startAuto(); }
+  startAuto() {
+    var self = this;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.auto = setInterval(function () { if (document.hidden) return; self.goSlide(self.state.slide === 0 ? 1 : 0, true); }, 8000);
+  }
+  stopAuto() { if (this.auto) { clearInterval(this.auto); this.auto = null; } }
+  goSlide(i, fromAuto) {
+    if (!fromAuto) this.stopAuto();
+    var el = this.slidesEl;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+    if (this.state.slide !== i) this.setState({ slide: i });
+  }
   componentWillUnmount() { window.removeEventListener('scroll', this.onScroll, true); }
   onScroll() {
     var ids = ['services', 'work', 'crew', 'gear', 'reviews', 'book'];
@@ -743,7 +859,7 @@ class Component extends DCLogic {
     var results = list.map(function (x) { return { title: x[0], kind: x[1], desc: x[2], href: x[3], go: close }; });
 
     return Object.assign({
-      accent: accent, accentGlow: accentGlow, videoRef: this.videoRef,
+      accent: accent, accentGlow: accentGlow, videoRef: this.videoRef, slidesRef: this.slidesRef, heroMode: st.slide === 0 ? 'host' : 'build', hostSelected: st.slide === 0 ? 'true' : 'false', buildSelected: st.slide === 1 ? 'true' : 'false', showHost: function () { self.goSlide(0); }, showBuild: function () { self.goSlide(1); },
       tabs: tabs, works: works,
       workTitle: workDefs[st.work][0], workNum: (st.work < 9 ? '0' : '') + (st.work + 1),
       searchOpen: st.searchOpen, query: st.query, results: results,
