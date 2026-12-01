@@ -138,7 +138,7 @@ function json(status, obj) {
   });
 }
 
-const SORRY = 'We couldn\'t send that just now. Please call or text (201) 913-9558, or email evolivepro@gmail.com.';
+const SORRY = 'We couldn\'t send that just now. Please email info@evolivepro.com and we\'ll get right back to you.';
 
 // POST /api/inquiry
 export async function handleInquiry(request, env = {}, { fetchFn = fetch, log = console } = {}) {
