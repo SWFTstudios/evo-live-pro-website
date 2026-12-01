@@ -775,6 +775,7 @@ class Component extends DCLogic {
       el.addEventListener('pointerdown', stop, { passive: true });
       el.addEventListener('wheel', stop, { passive: true });
       el.addEventListener('scroll', function () {
+        if (self0.lockUntil && Date.now() < self0.lockUntil) return;
         var i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
         if (i !== self0.state.slide) self0.setState({ slide: i });
       }, { passive: true });
@@ -791,8 +792,17 @@ class Component extends DCLogic {
   goSlide(i, fromAuto) {
     if (!fromAuto) this.stopAuto();
     var el = this.slidesEl;
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
     if (this.state.slide !== i) this.setState({ slide: i });
+    if (!el) return;
+    // Scroll after the re-render, which would otherwise cancel a smooth scroll mid-way.
+    var self = this;
+    this.lockUntil = Date.now() + 1000;
+    setTimeout(function () {
+      var target = i * el.clientWidth;
+      var still = document.hidden || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      el.scrollTo({ left: target, behavior: still ? 'auto' : 'smooth' });
+      setTimeout(function () { if (Math.abs(el.scrollLeft - target) > 4) el.scrollLeft = target; self.lockUntil = 0; }, 900);
+    }, 40);
   }
   componentWillUnmount() { window.removeEventListener('scroll', this.onScroll, true); }
   onScroll() {
