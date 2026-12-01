@@ -2,7 +2,7 @@
    that header search buttons marked data-ea-search open (the home page keeps its own search).
    Other scripts can open the contact form with EvoAsk.open({ message: '...' }). */
 (function () {
-  var EMAIL = 'evolivepro@gmail.com', PHONE = '+12019139558';
+  var EMAIL = 'info@evolivepro.com';
 
   // Everything the site search knows about: [title, kind, description, link, extra keywords]
   var INDEX = [
@@ -25,10 +25,10 @@
     ['À la carte', 'Events', 'Add-ons you can pick one by one', '/events#alacarte', 'add on extras alacarte uplighting photo booth'],
     ['Corporate', 'Events', 'Brand events, activations, conferences', '/events#corporate', 'corporate brand company conference'],
     ['Live events', 'Events', 'Concerts, festivals, town events', '/events#live', 'concert festival stage live town'],
-    ['Private parties', 'Events', 'Sweet 16s, proms, birthdays, NYE', '/events#private', 'sweet 16 prom birthday party private'],
+    ['Private parties', 'Events', 'Birthdays, proms, sweet 16s, milestones', '/events#private', 'sweet 16 prom birthday party private milestone'],
     ['Venues', 'Events', 'Where we have worked', '/events#venues', 'venues halls ballroom'],
     ['Photos', 'Page', 'Real Evo setups and behind the scenes', '/photos', 'photos gallery pictures'],
-    ['Contact Us', 'Page', 'Phone, email, warehouse, booking form', '/contact', 'contact phone email address lyndhurst'],
+    ['Contact Us', 'Page', 'Email, warehouse, booking form', '/contact', 'contact email address lyndhurst info'],
     ['Book your date', 'Contact', 'Date, venue, guests, budget', '/contact#book', 'book booking date availability quote price']
   ];
   var POPULAR = ['The index', 'Wedding packages', 'Rental catalog', 'Tim & Dom', 'Book your date'];
@@ -65,8 +65,7 @@
       '<div class="ea-field"><label for="ea-from">Email or phone</label><input id="ea-from" name="from" autocomplete="email" placeholder="you@email.com"></div></div>' +
       '<div class="ea-field"><label for="ea-msg">Message</label><textarea id="ea-msg" name="body" required placeholder="Sweet 16 in March, about 150 guests. Can you do DJ, lights and a cold spark entrance?"></textarea></div>' +
       '<button type="submit" class="ea-send">Send message</button>' +
-      '<div class="ea-or">or reach us directly</div>' +
-      '<div class="ea-quick"><a href="tel:' + PHONE + '">Call</a><a href="sms:' + PHONE + '">Text</a><a href="mailto:' + EMAIL + '">Email</a></div>' +
+      '<p class="ea-direct">Or email us directly at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
       '</form></div>';
 
     document.body.appendChild(pill);

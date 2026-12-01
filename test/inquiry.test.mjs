@@ -125,7 +125,7 @@ test('without an API key it says so and calls nothing', async () => {
   const s = fakeStagera(ok());
   const res = await handleInquiry(req(good), {}, { fetchFn: s.fetchFn, log: quiet });
   assert.equal(res.status, 503);
-  assert.match((await res.json()).message, /913-9558/);
+  assert.match((await res.json()).message, /info@evolivepro\.com/);
   assert.equal(s.calls.length, 0);
 });
 

@@ -38,11 +38,9 @@
 .ea-modal input:focus,.ea-modal textarea:focus{border-color:#E8501E;outline:2px solid #E8501E;outline-offset:1px}
 .ea-send{min-height:52px;border:0;border-radius:999px;background:#E8501E;color:#0A0A0A;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
 .ea-send:hover{background:#F0602E}
-.ea-or{display:flex;align-items:center;gap:12px;color:#8A8A86;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.ea-or::before,.ea-or::after{content:"";flex:1;height:1px;background:#2A2A2A}
-.ea-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ea-quick a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid #333;color:#EDEBE6;text-decoration:none;font:700 14px Inter,system-ui,sans-serif}
-.ea-quick a:hover{border-color:#EDEBE6}
+.ea-direct{margin:0;text-align:center;font-size:14px;color:#8A8A86}
+.ea-direct a{color:#EDEBE6;font-weight:600;text-underline-offset:3px}
+.ea-direct a:hover{color:#E8501E}
 /* ---------- Site search (header button) ---------- */
 .ea-search-modal{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(20px,8vh,96px) clamp(16px,4vw,64px);box-sizing:border-box;border:0;background:rgba(10,10,10,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#EDEBE6;font:400 16px Inter,system-ui,sans-serif;overflow-y:auto}
 .ea-search-modal:popover-open{display:block;animation:ea-fade .3s ease both}
