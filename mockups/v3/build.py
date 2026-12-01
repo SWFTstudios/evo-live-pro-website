@@ -11,6 +11,7 @@ OUT = os.path.join(ROOT, '..', '..', 'public', 'v3')
 D = json.load(open(os.path.join(ROOT, 'content.json')))
 e = lambda s: html.escape(s, quote=True)
 IMG = '/assets/img/'
+WED = '/assets/img/wed/'  # full-resolution originals from Tim's Drive (Past Production Pictures)
 GEAR = '/assets/gear/'
 
 PAGES = [('index', 'Home'), ('about', 'About'), ('events', 'Events'), ('rentals', 'Rentals'), ('photos', 'Photos'), ('contact', 'Contact')]
@@ -146,7 +147,7 @@ def reviews_block():
       <div style="display:flex;align-items:center;gap:20px"><span class="small" data-count>01 / {len(REVIEWS):02d}</span><div class="rv-nav"><button type="button" data-prev aria-label="Previous review">←</button><button type="button" data-next aria-label="Next review">→</button></div></div></div>
     <div class="split2" style="align-items:start">
       <div aria-live="polite">{slides}</div>
-      <div class="media ratio-45" data-mask><img src="{IMG}wedding-dancefloor.webp" alt="Bride and friend singing on a packed wedding dance floor" data-parallax="10"></div>
+      <div class="media ratio-45" data-mask><img src="{WED}bride-singing.webp" alt="Bride and friend singing on a packed wedding dance floor" data-parallax="10"></div>
     </div>
     <p class="small" style="margin:36px 0 0;max-width:60ch">From couples and hosts Tim DJed for during his years with Flare Entertainment, on Google.</p>
   </div>
@@ -170,7 +171,7 @@ def page(name, title, theme, side, desc, content):
 # ---------------------------------------------------------------- HOME
 def home():
     venues = ''.join(f'<li>{e(n)} — {e(t.split(",")[0])}</li>' for n, t in FEATURED)
-    services = [('01', 'Weddings', 'Ceremony, cocktail hour and a reception that never empties the floor.', 'wedding-entrance.webp', '/v3/events.html'),
+    services = [('01', 'Weddings', 'Ceremony, cocktail hour and a reception that never empties the floor.', 'wed/grand-entrance-sm.webp', '/v3/events.html'),
                 ('02', 'Corporate', 'Brand activations, launches, galas and holiday parties.', 'install-nba.webp', '/v3/events.html'),
                 ('03', 'Concerts & live', 'Outdoor stages, club nights, town events and festivals.', 'concert-ledwall.webp', '/v3/events.html'),
                 ('04', 'Private parties', 'Birthdays, proms, sweet 16s and milestone celebrations.', 'private-nye.webp', '/v3/events.html'),
@@ -218,7 +219,7 @@ def home():
 <section class="pad" data-theme-section="light">
   <div class="wrap">
     <span class="eyebrow" data-reveal>Evo Live Pro · NYC + NJ + Beyond</span>
-    <p class="statement" data-split style="margin-top:32px">We build the <span class="i">nights</span> <span class="pic"><img src="{IMG}dom-red.webp" alt=""></span> people talk about <span class="i">for years</span> <span class="pic"><img src="{IMG}wedding-dancefloor.webp" alt=""></span> after.</p>
+    <p class="statement" data-split style="margin-top:32px">We build the <span class="i">nights</span> <span class="pic"><img src="{IMG}dom-red.webp" alt=""></span> people talk about <span class="i">for years</span> <span class="pic"><img src="{WED}bride-singing-sm.webp" alt=""></span> after.</p>
     <div class="statement-grid">
       <div class="media ratio-169" data-mask><img src="{IMG}duo-hero.webp" alt="Dom and Tim, the founders of Evo Live Pro" data-parallax="12"></div>
       <div style="display:flex;flex-direction:column;gap:24px" data-reveal>
@@ -247,7 +248,7 @@ def home():
   <div class="wrap">
     <div class="hs-head"><h2 class="h2" data-split>Two ways <span class="i">to work with us</span></h2></div>
     <div class="paths">
-      <a class="path host" href="/v3/events.html" data-reveal><img src="{IMG}wedding-entrance.webp" alt="Newlyweds making their grand entrance" loading="lazy"><div><span class="eyebrow tagline" style="color:var(--champagne)">Host it with Evo</span><span class="h2">We plan, curate <span class="i">and run it.</span></span><span class="link" style="align-self:flex-start;border-color:rgba(237,235,230,.4)">See events ↗</span></div></a>
+      <a class="path host" href="/v3/events.html" data-reveal><img src="{WED}grand-entrance.webp" alt="Newlyweds making their grand entrance" loading="lazy"><div><span class="eyebrow tagline" style="color:var(--champagne)">Host it with Evo</span><span class="h2">We plan, curate <span class="i">and run it.</span></span><span class="link" style="align-self:flex-start;border-color:rgba(237,235,230,.4)">See events ↗</span></div></a>
       <a class="path build" href="/v3/rentals.html" data-reveal data-delay=".12"><img src="{IMG}hero-crowd.webp" alt="Packed dance floor under a truss rig" loading="lazy"><div><span class="eyebrow tagline" style="color:var(--ember)">Build your own</span><span class="night" style="font-size:clamp(48px,6vw,96px)">Rent the rig.</span><span class="link" style="align-self:flex-start;border-color:rgba(237,235,230,.4)">Browse rentals ↗</span></div></a>
     </div>
   </div>
@@ -350,7 +351,7 @@ def about():
 
 # ---------------------------------------------------------------- EVENTS
 def events():
-    types = [('weddings', 'Weddings', 'Ceremony audio, cocktail hour and a reception that never empties the floor. We plan the timeline with you, learn your must-plays, and build the room around your first dance.', 'wedding-dancefloor.webp'),
+    types = [('weddings', 'Weddings', 'Ceremony audio, cocktail hour and a reception that never empties the floor. We plan the timeline with you, learn your must-plays, and build the room around your first dance.', 'wed/bride-singing.webp'),
              ('corporate', 'Corporate events', 'Brand activations, launches, galas and holiday parties. LED walls, speech and presentation audio, and a DJ who keeps the energy right for the room.', 'install-nba.webp'),
              ('live', 'Concerts & live', 'Outdoor stages, club nights, town events and festivals. Line arrays, truss, lasers and an engineering crew that runs the show.', 'concert-ledwall.webp'),
              ('private', 'Private parties', 'Birthdays, proms, sweet 16s and milestone celebrations. Big production for any size room, with a custom TV booth that shows your graphic.', 'private-nye.webp')]
@@ -370,7 +371,7 @@ def events():
     brands = ' · '.join(e(b) for b in D['brands'])
     content = f'''
 <section class="hero" data-theme-section="dark" style="height:92svh">
-  <img class="hero-media" src="{IMG}wedding-entrance.webp" alt="" aria-hidden="true" data-parallax="10">
+  <img class="hero-media" src="{WED}grand-entrance.webp" alt="" aria-hidden="true" data-parallax="10" style="object-position:center 30%">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-body"><div style="display:flex;flex-direction:column;gap:22px">
     <span class="eyebrow" style="color:rgba(237,235,230,.75)">Host it with Evo</span>
@@ -473,7 +474,11 @@ def rentals():
 def photos():
     cats = [('all', 'All'), ('weddings', 'Weddings'), ('live', 'Live & club'), ('private', 'Private'), ('corporate', 'Corporate'), ('bts', 'Behind the scenes')]
     chips = ''.join(f'<button type="button" class="chip" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>' for k, n in cats)
-    figs = ''.join(f'<figure data-cat="{c}" data-title="{e(t)}"><div class="media"><img src="{src}" alt="{e(a)}" loading="lazy"></div><figcaption><span>{e(t)}</span><span>{dict(cats).get(c, "")}</span></figcaption></figure>' for src, a, c, t in D['photos'])
+    upgrade = {'/assets/img/wedding-entrance.webp': WED + 'grand-entrance.webp', '/assets/img/wedding-dancefloor.webp': WED + 'bride-singing.webp',
+               '/assets/img/wedding-groomsmen.webp': WED + 'groomsmen-huddle.webp'}
+    plist = [[upgrade.get(src, src), a, c, t] for src, a, c, t in D['photos']]
+    plist.insert(3, [WED + 'groomsmen-dance.webp', 'Groomsmen dancing under blue light, arms up on a packed floor', 'weddings', 'The groomsmen'])
+    figs = ''.join(f'<figure data-cat="{c}" data-title="{e(t)}"><div class="media"><img src="{src}" alt="{e(a)}" loading="lazy"></div><figcaption><span>{e(t)}</span><span>{dict(cats).get(c, "")}</span></figcaption></figure>' for src, a, c, t in plist)
     content = f'''
 <section style="padding:clamp(130px,16vw,200px) 0 clamp(40px,5vw,64px)" data-theme-section="light">
   <div class="wrap">
