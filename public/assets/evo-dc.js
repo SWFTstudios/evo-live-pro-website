@@ -79,6 +79,21 @@
     return new C(props);
   }
 
+  var FX_PROPS = ['transform', 'opacity', 'clip-path', 'visibility', 'translate', 'rotate', 'scale', 'filter', 'will-change'];
+  function keepFxStyle(from, to) {
+    for (var i = 0; i < FX_PROPS.length; i++) {
+      var v = from.style.getPropertyValue(FX_PROPS[i]);
+      if (v) to.style.setProperty(FX_PROPS[i], v);
+    }
+  }
+  // Copy the template's attributes (except style) onto an element whose children we leave alone.
+  function syncAttrs(from, to) {
+    for (var i = 0; i < to.attributes.length; i++) {
+      var a = to.attributes[i];
+      if (a.name !== 'style' && from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+    }
+  }
+
   function mount(el, tpl, logicSrc, props) {
     var morphdom = window.morphdom, H = [];
     var c = makeComponent(logicSrc, props, { window: window, document: document, setTimeout: window.setTimeout.bind(window) });
@@ -98,6 +113,14 @@
           if (from.tagName === 'VIDEO' && from.isEqualNode(to)) return false;
           // Form fields marked data-keep hold what the visitor typed; re-renders leave them alone.
           if (from.hasAttribute && from.hasAttribute('data-keep')) return false;
+          // Motion layer (evo-fx.js): a heading split into animated lines stays split while its
+          // text is unchanged, and styles GSAP owns (transform, opacity, clip-path) survive re-renders.
+          if (from.__fxLock) {
+            if ((to.textContent || '').replace(/\s+/g, ' ').trim() === from.__fxLock) { syncAttrs(from, to); return false; }
+            from.__fxLock = null;
+            if (from.__fxRevert) from.__fxRevert();
+          }
+          if (from.__fxStyle) keepFxStyle(from, to);
           return true;
         }
       });
@@ -107,6 +130,7 @@
       var af = el.querySelector('[data-autofocus]');
       if (af && af !== document.activeElement && af.offsetParent !== null) af.focus();
       if (first) { first = false; if (c.componentDidMount) c.componentDidMount(); }
+      try { document.dispatchEvent(new CustomEvent('evo:paint', { detail: { root: el } })); } catch (e) {}
     }
     c._schedule = function () { if (!queued) { queued = true; (window.queueMicrotask || setTimeout)(paint); } };
     function handler(type) {

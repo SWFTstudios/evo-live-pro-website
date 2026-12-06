@@ -23,10 +23,14 @@ public/
                                             (search, rentals quote, filters, forms)
   assets/evo-inquiry.js                     Sends the booking form to /api/inquiry
   assets/morphdom.min.js                    DOM patching used by the runtime
+  assets/evo-fx.js, evo-fx.css              Motion layer: gradient backdrop, GSAP scroll reveals,
+                                            smooth scroll, mega dropdown, Stagera embed slots
+  assets/vendor/                            GSAP, ScrollTrigger, SplitText and Lenis (self-hosted)
   assets/img/, assets/gear/                 Photos (WebP), hero video and gear cutouts
   preview/                                  Older wireframes, not linked from the site
 src/worker.mjs   Worker entry: static pages, plus POST /api/inquiry
 src/inquiry.mjs  Booking form -> Stagera (validation, spam checks, the two API calls)
+tools/prerender.mjs  Rebuilds each page's pre-rendered HTML from its template
 test/            node:test suites (Stagera is mocked; nothing calls the live API)
 wrangler.jsonc   Cloudflare Worker config (name: evo-live-pro-website)
 ```
@@ -34,6 +38,34 @@ wrangler.jsonc   Cloudflare Worker config (name: evo-live-pro-website)
 Each page ships pre-rendered HTML for a fast first paint, plus the design template and
 logic, which `evo-dc.js` uses to keep the page live. Pages are generated from the design
 canvas files, so edit the design first and rebuild rather than editing the HTML by hand.
+
+## Motion layer
+
+`evo-fx.js` runs on every page after the runtime. It adds the scroll-driven gradient backdrop
+(WebGL, with a CSS fallback), masked heading reveals, fade-ups, image parallax, the word-by-word
+color fill (`data-fx="fill"`), the marquee, the header that tucks away on scroll, and the mega
+dropdown for Rentals and Events. Mark elements in a template with `data-fx="up"`, `"media"`,
+`"stagger"`, `"fill"` or `"magnet"` to opt them in. Section colors are set in `PAGE_TONES`, or per
+section with `data-fx-tone="ember|night|aurora|champagne|mono"`. Visitors who prefer reduced motion
+get the static site.
+
+The runtime re-renders pages with morphdom, so `evo-dc.js` keeps the styles GSAP owns and leaves
+split headings alone while their text is unchanged.
+
+After editing a page's template (`dc-tpl`) or logic, run `node tools/prerender.mjs` so the first
+paint matches, and `node tools/prerender.mjs --check` to confirm nothing is stale.
+
+### Stagera embed forms
+
+The home page's "Host my event" and "Rent equipment" tabs each have an embed slot. Paste the
+Stagera embed URLs into `STAGERA` at the top of `public/assets/evo-fx.js`; until then the site's
+own forms are shown (the event form already posts to Stagera through `/api/inquiry`).
+
+### 3D stage builder
+
+`/rentals#stage-builder` holds a wireframe preview. When `/stage-builder/` is deployed, `evo-fx.js`
+swaps the preview for an iframe of it (lazy-loaded, about 80vh tall) inside `#stage-builder-mount`
+(marked `data-keep`, so page re-renders leave it alone).
 
 ## Hosting
 
