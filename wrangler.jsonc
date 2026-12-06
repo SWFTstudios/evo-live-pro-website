@@ -10,8 +10,18 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "STAGERA_API_BASE": "https://app.stagera.ai/api/v2"
+    "STAGERA_API_BASE": "https://app.stagera.ai/api/v2",
+    // Inquiry notification emails (src/notify.mjs). INQUIRY_TO takes a comma-separated list.
+    // Testing: sent to Elombe. Switch INQUIRY_TO to Tim's inbox when it goes live.
+    "INQUIRY_TO": "elombe@swftstudios.com",
+    // Must be on a domain onboarded to Cloudflare Email Sending (swftstudios.com for now;
+    // move to an @evolivepro.com address once that domain is onboarded).
+    "INQUIRY_FROM": "inquiries@swftstudios.com"
   },
+  // Cloudflare Email Service binding used to send the inquiry emails.
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
   // STAGERA_API_KEY is a secret: set it with `npx wrangler secret put STAGERA_API_KEY`
   // (or in the Cloudflare dashboard), never in this file.
   "observability": {
