@@ -181,9 +181,12 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=3">
-<link rel="stylesheet" href="/assets/evo-fx.css?v=3">
+<link rel="stylesheet" href="/assets/evo-fx.css?v=4">
+<link rel="preload" as="image" href="/assets/img/logo-wordmark.png">
+<script>(function(){try{var d=document.documentElement;if(!sessionStorage.getItem('evoIntro')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('fx-intro','fx-nowipe');sessionStorage.setItem('evoIntro','1');setTimeout(function(){d.classList.remove('fx-intro');var e=document.getElementById('fx-intro');if(e)e.remove();},2600);}}catch(e){}})();</script>
 </head>
 <body>
+<div id="fx-intro" aria-hidden="true"><div class="fx-in-ember"></div><div class="fx-in-black"><div class="fx-in-mark"><img src="/assets/img/logo-wordmark.png" alt=""><div class="fx-in-sheen"></div><i class="fx-in-line"></i></div></div></div>
 <div id="dc-root">
 
 <div id="top" style="background: #0A0A0A; color: #EDEBE6; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
@@ -232,7 +235,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
     </div>
     <div class="e-slides" id="e-slides">
       <article class="e-slide e-slide-host" id="slide-host" role="tabpanel" aria-labelledby="tab-host" aria-roledescription="slide">
-        <video class="e-slide-media" src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoplay muted loop playsinline aria-hidden="true" style="object-position: center 40%"></video>
+        <div class="e-slide-media fx-show" aria-hidden="true"><img src="/assets/img/hero-crowd.webp" alt="" fetchpriority="high" style="object-position: center 45%"><img src="/assets/img/wedding-groomsmen.webp" alt="" loading="lazy" style="object-position: center 30%"><img src="/assets/img/concert-ledwall.webp" alt="" loading="lazy" style="object-position: center 40%"><img src="/assets/img/private-nye.webp" alt="" loading="lazy" style="object-position: center 45%"></div>
         <div class="e-slide-shade" aria-hidden="true"></div>
         <div class="e-slide-body">
           <span class="e-slide-eyebrow">Event hosting &amp; curation</span>
@@ -619,7 +622,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
     </div>
     <div class="e-slides" id="e-slides" ref="{{ slidesRef }}">
       <article class="e-slide e-slide-host" id="slide-host" role="tabpanel" aria-labelledby="tab-host" aria-roledescription="slide">
-        <video class="e-slide-media" src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" ref="{{ videoRef }}" aria-hidden="true" style="object-position: center 40%"></video>
+        <div class="e-slide-media fx-show" aria-hidden="true"><img src="/assets/img/hero-crowd.webp" alt="" fetchpriority="high" style="object-position: center 45%"><img src="/assets/img/wedding-groomsmen.webp" alt="" loading="lazy" style="object-position: center 30%"><img src="/assets/img/concert-ledwall.webp" alt="" loading="lazy" style="object-position: center 40%"><img src="/assets/img/private-nye.webp" alt="" loading="lazy" style="object-position: center 45%"></div>
         <div class="e-slide-shade" aria-hidden="true"></div>
         <div class="e-slide-body">
           <span class="e-slide-eyebrow">Event hosting &amp; curation</span>
@@ -1016,6 +1019,6 @@ class Component extends DCLogic {
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=3" defer></script>
+<script src="/assets/evo-fx.js?v=4" defer></script>
 </body>
 </html>
