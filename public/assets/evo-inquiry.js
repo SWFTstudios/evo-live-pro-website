@@ -1,5 +1,5 @@
 /* Evo Live Pro: sends the "Tell us about your event" booking form to /api/inquiry, which puts it
-   into Stagera as a new inquiry. Used by the page logic on Home and Contact. */
+   into Stagera as a new inquiry and emails it to the Evo inbox. Used by the page logic on Home and Contact. */
 (function () {
   var FIELDS = ['name', 'email', 'phone', 'company', 'event_type', 'event_name', 'start_date', 'end_date',
     'start_time', 'end_time', 'venue', 'venue_address', 'guests', 'budget', 'notes', 'website'];
@@ -20,6 +20,7 @@
       data[FIELDS[i]] = el ? String(el.value || '') : '';
     }
     data.submission_id = this.id;
+    data.source = 'booking-form';
     data.elapsed_ms = Date.now() - this.started;
     return fetch('/api/inquiry', {
       method: 'POST',
