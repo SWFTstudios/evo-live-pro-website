@@ -373,7 +373,7 @@
   function fillText(p) {
     if (!Split || !once(p)) return;
     var text = (p.textContent || '').replace(/\s+/g, ' ').trim();
-    var s = new Split(p, { type: 'words', wordsClass: 'fx-word', aria: 'auto' });
+    var s = new Split(p, { type: 'words', wordsClass: 'fx-word', aria: 'none' }); // words stay readable to screen readers
     p.__fxLock = text;
     p.__fxRevert = function () { try { s.revert(); } catch (e) {} };
     var words = s.words.map(own);
