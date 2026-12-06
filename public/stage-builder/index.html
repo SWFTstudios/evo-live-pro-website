@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Your Stage | Evo Live Pro</title>
+<meta name="description" content="Build your event setup from Evo Live Pro's real rental inventory on a live 3D stage, then send it to Evo for a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a production manager's console. Calm, exact, confident; the stage is the hero.
+IDEA: Evo's warehouse floor at night: real gear, real sizes, lights up when you hit "Show".
+PICTURE: the live 3D stage itself, filling the screen, beams in haze.
+COLOUR and TYPE: Evo black #0A0A0A, bone #EDEBE6, Ember #E8501E; Big Shoulders Display + Inter.
+LAYOUT: gear rail left, stage centre, your setup + quote right; stacks to stage-then-tabs on phones.
+*/
+:root{color-scheme:dark;--bg:#0A0A0A;--panel:#121212;--line:#262626;--line2:#2E2E2E;--ink:#EDEBE6;--mute:#8A8A86;--dim:#6A6A66;--ember:#E8501E;--ember2:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;grid-template-rows:64px minmax(0,1fr);height:100dvh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:#0a0a0a}
+header::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:320px;background:radial-gradient(closest-side,rgba(34,211,166,.20),rgba(31,140,255,.14) 45%,rgba(232,80,30,.10) 70%,transparent);filter:blur(8px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-160px) translateY(30px) rotate(12deg)}}
+.logo{height:22px;width:auto;display:block}
+.ttl{font:800 26px/1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.01em;white-space:nowrap}
+.sep{width:1px;height:28px;background:var(--line)}
+.hgroup{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.grow{flex:1}
+.chip{height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line2);background:#141414;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .2s,background .2s}
+.chip:hover{border-color:#4a4a4a}
+.chip[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #0a0a0a;box-shadow:0 0 0 1px #3a3a3a;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#141414;display:grid;place-items:center}
+.ibtn svg{width:18px;height:18px}
+.ibtn:disabled{opacity:.35;cursor:default}
+aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+#gear{border-right:1px solid var(--line)}
+#setup{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ph{padding:18px 18px 10px}
+.ph h2{margin:0;font:800 22px/1.05 'Big Shoulders Display',Impact,sans-serif}
+.ph p{margin:6px 0 0;color:var(--mute);font-size:13px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 12px;position:sticky;top:0;background:var(--panel);z-index:2;border-bottom:1px solid var(--line)}
+.cats .chip{height:30px;font-size:12px;padding:0 10px}
+.items{padding:8px 10px 24px;display:grid;gap:4px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;width:100%}
+.it:hover{background:#1a1a1a;border-color:var(--line2)}
+.it img{width:64px;height:64px;border-radius:8px;background:radial-gradient(circle at 50% 35%,#2a2a2a,#151515);object-fit:contain}
+.it b{display:block;font-weight:600;font-size:13px;line-height:1.3}
+.it small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.it .plus{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ember);font-size:18px;line-height:1}
+.it:hover .plus{background:var(--ember);color:#0a0a0a;border-color:var(--ember)}
+.stage{position:relative;background:#050505;overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;pointer-events:none;transition:opacity .6s}
+.load b{display:block;font:800 40px/1 'Big Shoulders Display',sans-serif;color:var(--ink);margin-bottom:8px;text-align:center}
+.views{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
+.views .chip{background:rgba(18,18,18,.78);backdrop-filter:blur(8px);height:32px;font-size:12px}
+.views .chip[aria-pressed=true]{background:var(--ink)}
+.hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border:1px solid var(--line2);padding:8px 14px;border-radius:20px;font-size:13px;color:var(--ink);white-space:nowrap;transition:opacity .4s;pointer-events:none;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.sel{position:absolute;left:14px;bottom:14px;width:300px;max-width:calc(100% - 28px);background:rgba(16,16,16,.92);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:14px;padding:14px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sel.on{display:block}
+.sel h3{margin:0 0 2px;font:800 20px/1.1 'Big Shoulders Display',sans-serif}
+.sel .dims{color:var(--mute);font-size:12px}
+.sel .ph2{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.sel .ph2 img{width:56px;height:56px;border-radius:8px;object-fit:contain;background:#1c1c1c;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.opts label{font-size:12px;color:var(--mute);width:100%}
+.opts .chip{height:30px;font-size:12px}
+.acts{display:flex;gap:6px}
+.acts button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line2);background:#1a1a1a;font-size:13px;font-weight:500}
+.acts button:hover{border-color:#4a4a4a}
+.acts .del{color:#ff8a6a}
+.list{padding:4px 18px;flex:1;overflow:auto}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row .n{font:800 18px/1.1 'Big Shoulders Display',sans-serif;color:var(--ember);text-align:right}
+.row small{display:block;color:var(--mute);font-size:12px}
+.empty{color:var(--mute);font-size:13px;padding:18px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.stats div{background:#181818;border-radius:10px;padding:10px}
+.stats b{display:block;font:800 22px/1 'Big Shoulders Display',sans-serif;white-space:nowrap}
+.stats small{color:var(--mute);font-size:11px}
+.cta{padding:12px 18px 18px;display:grid;gap:8px}
+.primary{height:48px;border-radius:12px;border:0;background:var(--ember);color:#0a0a0a;font-weight:600;font-size:15px;position:relative;overflow:hidden}
+.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.ghost{height:40px;border-radius:12px;border:1px solid var(--line2);background:none;font-size:13px}
+.note{color:var(--dim);font-size:12px;margin:0}
+.tabs{display:none}
+dialog{background:#121212;color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.dl{padding:22px;display:grid;gap:12px;overflow:auto}
+.dl h2{margin:0;font:800 30px/1.05 'Big Shoulders Display',sans-serif}
+.dl p{margin:0;color:var(--mute);font-size:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:grid;gap:4px;font-size:12px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{height:44px;border-radius:10px;border:1px solid var(--line2);background:#0c0c0c;padding:0 12px;font-size:16px;color:var(--ink)}
+.fld textarea{height:150px;padding:10px 12px;font-size:13px;line-height:1.5;resize:vertical}
+.fld .err{color:#ff8a6a;font-size:12px}
+.hp{position:absolute;left:-9999px}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:#1a1a1a;display:none}
+.msg.on{display:block}
+@media (max-width:1100px){.app{grid-template-columns:260px minmax(0,1fr) 280px}.hgroup.moods{display:none}}
+@media (max-width:860px){
+  body{overflow:auto}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:56px 58dvh auto auto;grid-template-areas:'h' 's' 't' 'p';height:auto;min-height:100dvh}
+  header{grid-area:h}.stage{grid-area:s}.tabs{grid-area:t}aside{grid-area:p}
+  .hint{top:auto;bottom:14px}.sel.on~.hint{opacity:0!important}
+  header{gap:10px;padding:0 12px}.ttl{font-size:20px}.sep,.hide-s{display:none}
+  .tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .tabs .chip{flex:1;justify-content:center}
+  aside{border:0!important}
+  #gear.off,#setup.off{display:none}
+  .sel{width:auto;right:14px}
+  .views{right:14px}
+}
+@media (max-width:600px){.f2{grid-template-columns:1fr}.logo{height:16px}}
+@media (prefers-reduced-motion:reduce){header::after,.primary::after{animation:none}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <img class="logo" id="logo" alt="Evo Live Pro">
+    <span class="sep"></span>
+    <span class="ttl">Build your stage</span>
+    <span class="grow"></span>
+    <div class="hgroup moods" role="group" aria-label="Lighting colour">
+      <span class="hide-s" style="font-size:12px;color:var(--mute)">Lighting</span>
+      <div id="moods" style="display:flex;gap:6px"></div>
+    </div>
+    <span class="sep"></span>
+    <div class="hgroup">
+      <button class="ibtn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button class="chip" id="show" aria-pressed="true">Show lights</button>
+    </div>
+  </header>
+
+  <aside id="gear">
+    <div class="ph"><h2>Evo's rental inventory</h2><p>Tap any piece to add it. Drag it on the stage. Drop lights on a truss tower or deck to mount them.</p></div>
+    <div class="cats" id="cats" role="group" aria-label="Category"></div>
+    <div class="items" id="items"></div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="load" id="load"><div><b>Loading the stage</b>Setting up truss, speakers and lights</div></div>
+    <div class="views" id="views" role="group" aria-label="Camera"></div>
+    <div class="sel" id="sel" aria-live="polite"></div>
+    <div class="hint" id="hint">Drag gear to move it. Drag empty space to look around.</div>
+  </main>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="chip" data-t="gear" aria-pressed="true">Add gear</button>
+    <button class="chip" data-t="setup" aria-pressed="false">Your setup <span id="tabn"></span></button>
+  </nav>
+
+  <aside id="setup">
+    <div class="ph"><h2>Start from a real Evo setup</h2><p>These match packages Evo runs. Change anything.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px" id="presets"></div>
+    <div class="ph" style="padding-top:6px;border-top:1px solid var(--line)"><h2>Your setup</h2></div>
+    <div class="list" id="list"></div>
+    <div class="stats" id="stats"></div>
+    <div class="cta">
+      <button class="primary" id="quote">Send this setup to Evo</button>
+      <button class="ghost" id="clear">Clear the stage</button>
+      <p class="note">Gear sizes are close to real life. Evo confirms every setup, delivery and crew before your event.</p>
+    </div>
+  </aside>
+</div>
+
+<dialog id="dlg">
+  <form class="dl" id="qform" novalidate>
+    <h2>Get a quote for this setup</h2>
+    <p>Evo gets your stage list with your details and follows up, usually within a day.</p>
+    <div class="f2">
+      <label class="fld">Your name<input name="name" autocomplete="name" required><span class="err" data-e="name"></span></label>
+      <label class="fld">Email<input name="email" type="email" autocomplete="email" required><span class="err" data-e="email"></span></label>
+      <label class="fld">Phone (optional)<input name="phone" type="tel" autocomplete="tel"><span class="err" data-e="phone"></span></label>
+      <label class="fld">Event date<input name="start_date" type="date" required><span class="err" data-e="start_date"></span></label>
+      <label class="fld">Type of event<select name="event_type"><option>Rentals only</option><option>Weddings</option><option>Corporate Events</option><option>Concerts &amp; Live Events</option><option>Private Parties</option></select><span class="err" data-e="event_type"></span></label>
+      <label class="fld">Venue<input name="venue" placeholder='Venue name, or "pickup"' required><span class="err" data-e="venue"></span></label>
+    </div>
+    <label class="fld">Your setup (edit or add notes)<textarea name="notes"></textarea><span class="err" data-e="notes"></span></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="msg" id="qmsg"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary" type="submit" style="flex:1;min-width:180px" id="qsend">Send to Evo</button>
+      <button class="ghost" type="button" id="qcopy" style="padding:0 14px">Copy setup list</button>
+      <button class="ghost" type="button" id="qclose" style="padding:0 14px">Close</button>
+    </div>
+    <p class="note">Prefer to talk? Call or text (201) 913-9558, or email info@evolivepro.com.</p>
+  </form>
+</dialog>
+
+<script type="module" src="./builder.js"></script>
+</body>
+</html>
