@@ -26,11 +26,14 @@ public/
   assets/evo-fx.js, evo-fx.css              Motion layer: gradient backdrop, GSAP scroll reveals,
                                             smooth scroll, mega dropdown, Stagera embed slots
   assets/vendor/                            GSAP, ScrollTrigger, SplitText and Lenis (self-hosted)
+  assets/fonts/                             Self-hosted web fonts
+  _headers, robots.txt, sitemap.xml          Crawl rules, caching and staging noindex
   assets/img/, assets/gear/                 Photos (WebP), hero video and gear cutouts
   preview/                                  Older wireframes, not linked from the site
 src/worker.mjs   Worker entry: static pages, plus POST /api/inquiry
 src/inquiry.mjs  Booking form -> Stagera (validation, spam checks, the two API calls)
 tools/prerender.mjs  Rebuilds each page's pre-rendered HTML from its template
+tools/seo-head.mjs   Writes each page's SEO head block and the sitemap
 test/            node:test suites (Stagera is mocked; nothing calls the live API)
 wrangler.jsonc   Cloudflare Worker config (name: evo-live-pro-website)
 ```
@@ -49,6 +52,11 @@ dropdown for Rentals and Events. Mark elements in a template with `data-fx="up"`
 section with `data-fx-tone="ember|night|aurora|champagne|mono"`. Visitors who prefer reduced motion
 get the static site.
 
+An inline boot script at the top of each page's `<head>` adds `html.fx-pre` before first paint, and
+`evo-fx.css` holds everything the motion layer animates in its starting state until `evo-fx.js`
+adds `html.fx`. That keeps content from appearing, vanishing and animating back in. When you add a
+new animated element type, add its starting state to the `fx-pre` rules too.
+
 The runtime re-renders pages with morphdom, so `evo-dc.js` keeps the styles GSAP owns and leaves
 split headings alone while their text is unchanged.
 
@@ -66,6 +74,21 @@ own forms are shown (the event form already posts to Stagera through `/api/inqui
 `/rentals#stage-builder` holds a wireframe preview. When `/stage-builder/` is deployed, `evo-fx.js`
 swaps the preview for an iframe of it (lazy-loaded, about 80vh tall) inside `#stage-builder-mount`
 (marked `data-keep`, so page re-renders leave it alone).
+
+## SEO
+
+- Titles, descriptions, canonical URLs, social cards and structured data (JSON-LD) live in
+  `PAGES` in `tools/seo-head.mjs`. Edit there, then run `node tools/seo-head.mjs`; it rewrites the
+  block between `<!-- seo -->` markers in each page and regenerates `public/sitemap.xml`.
+  `node tools/seo-head.mjs --check` fails if anything is stale.
+- The canonical domain is `https://evolivepro.com` (`SITE` in that file). Change it there if the
+  site goes live on `www.` instead.
+- Pages are indexable. `public/_headers` sends `X-Robots-Tag: noindex` on `*.workers.dev`, so the
+  staging and preview URLs stay out of search results while the real domain does not.
+- Share images (`assets/img/og-*.jpg`) are 1200x630 JPGs; icons are `favicon.ico`,
+  `assets/img/icon-*.png` and `apple-touch-icon.png`.
+- Fonts are self-hosted in `assets/fonts/` (Latin subset, variable weights) and preloaded, so text
+  does not reflow when they arrive.
 
 ## Hosting
 

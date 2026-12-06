@@ -332,7 +332,12 @@
   }
 
   /* --------------------------------------------------------- no GSAP path */
-  if (!gsap || !ST) { document.addEventListener('evo:paint', function () { decorateNav(); fillStagera(); }); rentalsHash(); addEventListener('hashchange', rentalsHash); return; }
+  if (!gsap || !ST) {
+    html.classList.remove('fx-pre'); // nothing will animate, so show everything now
+    document.addEventListener('evo:paint', function () { decorateNav(); fillStagera(); });
+    rentalsHash(); addEventListener('hashchange', rentalsHash);
+    return;
+  }
 
   gsap.registerPlugin(ST);
   if (Split) gsap.registerPlugin(Split);
@@ -377,7 +382,8 @@
   /* ------------------------------------------------------------- reveals */
   var seen = typeof WeakSet === 'function' ? new WeakSet() : { has: function (e) { return e.__fxSeen; }, add: function (e) { e.__fxSeen = 1; } };
   function own(el) { el.__fxStyle = true; return el; }
-  function once(el) { if (seen.has(el)) return false; seen.add(el); return true; }
+  var fresh = 0; // counts elements set up so far, so a re-render that adds nothing skips the refresh
+  function once(el) { if (seen.has(el)) return false; seen.add(el); fresh++; return true; }
   function inHero(el) { return !!(el.closest && el.closest('#hero')); }
 
   function splitHeading(h) {
@@ -539,12 +545,25 @@
     fillStagera();
   }
 
+  // ScrollTrigger.refresh() re-measures every trigger, and running it mid-scroll makes scrubbed
+  // elements jump. The page re-renders often (section tabs, hover states, the hero slider), so only
+  // refresh when a re-render set up something new or the page actually changed height.
   var refreshT = 0;
+  function refreshSoon() { clearTimeout(refreshT); refreshT = setTimeout(function () { ST.refresh(); }, 250); }
   document.addEventListener('evo:paint', function () {
+    var before = fresh;
     scan();
-    clearTimeout(refreshT);
-    refreshT = setTimeout(function () { ST.refresh(); }, 250);
+    if (fresh !== before) refreshSoon();
   });
+  var dcRoot = document.getElementById('dc-root');
+  if (dcRoot && window.ResizeObserver) {
+    var lastH = dcRoot.offsetHeight, lastW = innerWidth;
+    new ResizeObserver(function () {
+      var h = dcRoot.offsetHeight;
+      if (innerWidth !== lastW) { lastW = innerWidth; lastH = h; return; } // window resizes: ScrollTrigger handles those
+      if (Math.abs(h - lastH) > 2) { lastH = h; refreshSoon(); }
+    }).observe(dcRoot);
+  }
   function start() {
     scan();
     rentalsHash();

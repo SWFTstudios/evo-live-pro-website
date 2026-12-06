@@ -76,6 +76,20 @@ html.fx-overlay-hdr.fx-at-top #dc-root > #top > header::before{content:"";positi
 html.fx-mega-open .e-navlink.is-mega .fx-nav-caret{transform:translateY(1px) rotate(225deg)}
 @media (max-width:1179px){.fx-mega{display:none}}
 
+/* ---------- first paint, before the motion layer is ready ----------
+   The inline boot script in each page's <head> adds html.fx-pre (unless the visitor prefers reduced
+   motion). Until evo-fx.js adds html.fx, everything it is about to animate sits in its starting
+   state, so nothing shows, vanishes and then animates back in. The boot script drops fx-pre after a
+   few seconds in case the motion layer never loads. !important beats the CSS scroll animations. */
+html.fx-pre:not(.fx) #dc-root :is(.rv,[data-fx="up"]):not(.e-hero *),
+html.fx-pre:not(.fx) #dc-root [data-fx="stagger"] > *,
+html.fx-pre:not(.fx) #dc-root :is(h1,h2).e-disp:not(.e-hero *):not(.e-tk-wrap *):not([aria-hidden="true"]),
+html.fx-pre:not(.fx) .e-hero .e-slide-host :is(.e-slide-eyebrow,.e-slide-title,.e-slide-copy),
+html.fx-pre:not(.fx) .e-hero .e-slide-host .e-slide-ctas > *,
+html.fx-pre:not(.fx) .e-hero :is(.e-switch,.fx-cue,.fx-hero-word){opacity:0 !important}
+html.fx-pre:not(.fx) #dc-root [data-fx="media"]{clip-path:inset(12% 6% 12% 6% round 20px)}
+html.fx-pre:not(.fx) .e-hero .e-slide-media{transform:scale(1.25)}
+
 /* ---------- reveals (GSAP takes these over) ---------- */
 html.fx .rv,html.fx .rv-scale,html.fx .rv-x{animation:none !important}
 html.fx .fx-line{display:block}

@@ -934,7 +934,15 @@ form.addEventListener('submit', async (e) => {
 
 /* ---------- animate ---------- */
 const t0 = performance.now(); let frame = 0;
+// Only draw while the stage is on screen. Embedded on /rentals this runs in the page's own process,
+// so a loop left running offscreen (shadows + bloom every frame) makes the whole page stutter.
+let onScreen = true, running = false, booted = false;
+function wake() { if (booted && onScreen && !running) { running = true; requestAnimationFrame(tick); } }
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; wake(); }).observe(stageEl);
+}
 function tick() {
+  if (!onScreen) { running = false; return; }
   const t = (performance.now() - t0) / 1000; TIME.value = t;
   if (fly) { const k = Math.min(1, (performance.now() - fly.s) / 900), e = 1 - (1 - k) ** 3; camera.position.lerpVectors(fly.p0, fly.p, e); controls.target.lerpVectors(fly.t0, fly.t, e); if (k >= 1) fly = null; }
   controls.update();
@@ -976,5 +984,5 @@ function tick() {
   if (!seen) setTimeout(() => $('#coach').showModal(), 900);
   setShow(true); camera.position.set(7, 5, 15); flyTo('front');
   $('#load').style.opacity = 0; setTimeout(() => $('#load').remove(), 700);
-  tick();
+  booted = true; wake();
 })();
