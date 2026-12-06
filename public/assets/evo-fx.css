@@ -119,3 +119,8 @@ html.fx.fx-hdr-hide:not(.fx-mega-open) [style*="position: sticky; top: 65px"]{to
 .e-sb-steps li b{color:#EDEBE6;font-weight:700}
 .e-sb-steps li span:first-child{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#22C7FF;min-width:26px}
 @media (max-width:960px){.e-sb{grid-template-columns:1fr}}
+
+/* live builder (when /stage-builder/ is deployed) */
+html.fx-builder-live .e-sb{grid-template-columns:1fr}
+html.fx-builder-live .e-sb-stage{aspect-ratio:auto;height:min(80vh,860px);min-height:520px}
+html.fx-builder-live .e-sb-tag{display:none}

@@ -63,8 +63,9 @@ own forms are shown (the event form already posts to Stagera through `/api/inqui
 
 ### 3D stage builder
 
-`/rentals#stage-builder` holds a wireframe preview. The live builder mounts into
-`#stage-builder-mount` (marked `data-keep`, so page re-renders leave it alone).
+`/rentals#stage-builder` holds a wireframe preview. When `/stage-builder/` is deployed, `evo-fx.js`
+swaps the preview for an iframe of it (lazy-loaded, about 80vh tall) inside `#stage-builder-mount`
+(marked `data-keep`, so page re-renders leave it alone).
 
 ## Hosting
 
