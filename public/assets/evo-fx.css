@@ -1,0 +1,121 @@
+/* Evo Live Pro motion layer. Loaded on every page with evo-fx.js.
+   Everything here is scoped to html.fx (set by evo-fx.js once GSAP is ready), so the
+   site still looks right if the script never runs. */
+
+:root{
+  --fx-ember:#E8501E;
+  --fx-amber:#FFB547;
+  --fx-cyan:#22C7FF;
+  --fx-cobalt:#2B45FF;
+  --fx-champagne:#C9A26B;
+  --fx-ease:cubic-bezier(.2,.8,.2,1);
+  --fx-hdr:65px;
+}
+
+/* ---------- animated gradient backdrop ---------- */
+.fx-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0A0A0A}
+.fx-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.fx-bg.is-on canvas{opacity:1}
+.fx-bg-css{position:absolute;inset:-20%;opacity:.55;
+  background:
+    radial-gradient(40% 38% at 85% 12%, var(--fx-c2,rgba(34,199,255,.35)), transparent 70%),
+    radial-gradient(45% 40% at 10% 90%, var(--fx-c1,rgba(232,80,30,.35)), transparent 70%),
+    radial-gradient(35% 35% at 60% 60%, var(--fx-c3,rgba(43,69,255,.18)), transparent 70%);
+  filter:blur(40px)}
+.fx-bg.is-gl .fx-bg-css{display:none}
+.fx-grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:fxGrain 1s steps(4) infinite}
+@keyframes fxGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+html.fx #dc-root{position:relative;z-index:1}
+html.fx #top{background:transparent !important}
+
+/* ---------- scroll progress ---------- */
+.fx-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:90;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--fx-cobalt),var(--fx-cyan) 35%,var(--fx-amber) 70%,var(--fx-ember))}
+
+/* ---------- header ---------- */
+html.fx #dc-root > #top > header{transition:transform .5s var(--fx-ease),background-color .4s ease,border-color .4s ease,backdrop-filter .4s ease}
+html.fx.fx-hdr-hide:not(.fx-mega-open) #dc-root > #top > header{transform:translateY(-101%)}
+html.fx-overlay-hdr.fx-at-top #dc-root > #top > header{background:transparent !important;border-bottom-color:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html.fx-overlay-hdr.fx-at-top #dc-root > #top > header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+
+/* ---------- mega dropdown ---------- */
+.fx-mega{position:fixed;left:0;right:0;top:var(--fx-hdr);z-index:59;pointer-events:none;visibility:hidden}
+.fx-mega.is-open{pointer-events:auto;visibility:visible}
+.fx-mega-scrim{position:fixed;inset:var(--fx-hdr) 0 0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.fx-mega.is-open .fx-mega-scrim{opacity:1}
+.fx-mega-panel{position:relative;margin:0 auto;max-width:1400px;padding:0 clamp(16px,3vw,40px);box-sizing:border-box}
+.fx-mega-card{position:relative;overflow:hidden;border-radius:0 0 28px 28px;border:1px solid rgba(255,255,255,.08);border-top:0;
+  background:rgba(12,12,12,.86);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:0 40px 80px rgba(0,0,0,.5);clip-path:inset(0 0 100% 0 round 0 0 28px 28px)}
+.fx-mega-card::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;pointer-events:none;opacity:.5;
+  background:radial-gradient(closest-side,var(--fx-glow,rgba(232,80,30,.35)),transparent)}
+.fx-mega-grp{display:none;grid-template-columns:minmax(0,2fr) minmax(300px,.9fr);gap:clamp(16px,2vw,28px);padding:clamp(20px,2.4vw,32px);position:relative}
+.fx-mega-grp.is-on{display:grid}
+.fx-mega-label{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A8A86}
+.fx-mega-label a{color:#EDEBE6;text-decoration:none;letter-spacing:.08em}
+.fx-mega-label a:hover{color:var(--fx-ember)}
+.fx-mega-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.fx-tile{position:relative;display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 14px 10px 10px;border-radius:16px;text-decoration:none;color:#EDEBE6;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:background-color .25s ease,border-color .25s ease,transform .35s var(--fx-ease)}
+.fx-tile:hover,.fx-tile:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);transform:translateY(-2px)}
+.fx-tile img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:radial-gradient(circle at 50% 60%,#262626,#111);flex:0 0 auto;filter:none !important}
+.fx-tile b{display:block;font:700 15px/1.2 Inter,system-ui,sans-serif}
+.fx-tile small{display:block;margin-top:3px;font:500 12px/1.35 Inter,system-ui,sans-serif;color:#8A8A86}
+.fx-tile .fx-tile-dot{position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:9px;background:var(--fx-ember);opacity:0;transition:opacity .25s ease}
+.fx-tile:hover .fx-tile-dot{opacity:1}
+.fx-feature{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:22px;border-radius:20px;overflow:hidden;text-decoration:none;color:#EDEBE6;isolation:isolate;border:1px solid rgba(255,255,255,.1)}
+.fx-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--fx-ease)}
+.fx-feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85))}
+.fx-feature:hover img{transform:scale(1.05)}
+.fx-feature em{font:700 11px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--fx-amber)}
+.fx-feature strong{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(30px,2.6vw,42px);line-height:.9;text-transform:uppercase}
+.fx-feature span{font:500 14px/1.5 Inter,system-ui,sans-serif;color:#C9C7C1}
+.fx-nav-caret{display:inline-block;margin-left:2px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s ease;opacity:.6}
+html.fx-mega-open .e-navlink.is-mega .fx-nav-caret{transform:translateY(1px) rotate(225deg)}
+@media (max-width:1179px){.fx-mega{display:none}}
+
+/* ---------- reveals (GSAP takes these over) ---------- */
+html.fx .rv,html.fx .rv-scale,html.fx .rv-x{animation:none !important}
+html.fx .fx-line{display:block}
+html.fx .fx-word{display:inline-block;will-change:color}
+.fx-mag{will-change:transform}
+
+/* ---------- statement scrub (color fill) ---------- */
+html.fx .fx-fill .fx-word{color:#2A2A2A;transition:none}
+
+/* ---------- marquee ---------- */
+html.fx .e-tk{animation:none !important}
+
+/* ---------- cursor glow on cards ---------- */
+.fx-spot{position:relative;isolation:isolate}
+.fx-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.08),transparent 45%)}
+.fx-spot:hover::after{opacity:1}
+
+/* ---------- Stagera embed slots ---------- */
+.fx-embed-frame{display:block;width:100%;min-height:720px;border:0;border-radius:18px;background:#F3EFE7}
+
+@media (prefers-reduced-motion:reduce){
+  .e-wipe{display:none !important} /* its reveal animation is switched off, so it would cover the page */
+  .fx-grain{animation:none}
+  .fx-bg canvas{transition:none}
+}
+
+/* sticky sub-bars follow the header when it tucks away */
+html.fx [style*="position: sticky; top: 65px"]{transition:top .5s var(--fx-ease)}
+html.fx.fx-hdr-hide:not(.fx-mega-open) [style*="position: sticky; top: 65px"]{top:0 !important}
+
+/* ---------- 3D stage builder teaser (rentals) ---------- */
+.e-sb{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.e-sb-stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:10/7;background:radial-gradient(80% 70% at 50% 100%,#0F1B3A 0%,#070A14 60%,#05060A 100%);border:1px solid #1B2233}
+.e-sb-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(143,227,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,transparent 0%,#000 70%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%)}
+.e-sb-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.e-sb-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(7,10,20,.72);border:1px solid rgba(143,227,255,.25);font:600 12px Inter,system-ui,sans-serif;color:#CFEFFF;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.e-sb-tag i{width:6px;height:6px;border-radius:9px;background:#22C7FF;box-shadow:0 0 10px #22C7FF}
+.e-sb-steps{list-style:none;margin:28px 0 32px;padding:0;display:grid;gap:2px}
+.e-sb-steps li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #1F1F1F;color:#BDBDB8;font-size:16px;line-height:1.5}
+.e-sb-steps li b{color:#EDEBE6;font-weight:700}
+.e-sb-steps li span:first-child{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#22C7FF;min-width:26px}
+@media (max-width:960px){.e-sb{grid-template-columns:1fr}}
