@@ -10,117 +10,151 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: a production manager's console. Calm, exact, confident; the stage is the hero.
-IDEA: Evo's warehouse floor at night: real gear, real sizes, lights up when you hit "Show".
-PICTURE: the live 3D stage itself, filling the screen, beams in haze.
-COLOUR and TYPE: Evo black #0A0A0A, bone #EDEBE6, Ember #E8501E; Big Shoulders Display + Inter.
-LAYOUT: gear rail left, stage centre, your setup + quote right; stacks to stage-then-tabs on phones.
+VOICE: a friendly production manager. Plain words, big buttons, no jargon a grandparent or a kid would trip on.
+IDEA: Evo's ballroom on show night: real room, real gear at real size, lights come up when you hit "Show".
+PICTURE: the live 3D venue fills the screen; three numbered steps frame it.
+COLOUR and TYPE: Evo black #0A0A0A, bone #EDEBE6, Ember #E8501E; Big Shoulders Display + Inter at 16px.
+LAYOUT: step 1/2 rail left, venue centre with camera pad, step 3 package right; phones stack venue then tabs.
 */
-:root{color-scheme:dark;--bg:#0A0A0A;--panel:#121212;--line:#262626;--line2:#2E2E2E;--ink:#EDEBE6;--mute:#8A8A86;--dim:#6A6A66;--ember:#E8501E;--ember2:#ff7a45}
+:root{color-scheme:dark;--bg:#0A0A0A;--panel:#121212;--card:#181818;--line:#262626;--line2:#333;--ink:#EDEBE6;--mute:#9a9a95;--ember:#E8501E}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-.app{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;grid-template-rows:64px minmax(0,1fr);height:100dvh}
-header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:#0a0a0a}
-header::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:320px;background:radial-gradient(closest-side,rgba(34,211,166,.20),rgba(31,140,255,.14) 45%,rgba(232,80,30,.10) 70%,transparent);filter:blur(8px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr) 330px;grid-template-rows:68px minmax(0,1fr);height:100dvh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:#0a0a0a}
+header::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:320px;background:radial-gradient(closest-side,rgba(34,211,166,.18),rgba(31,140,255,.13) 45%,rgba(232,80,30,.10) 70%,transparent);filter:blur(8px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(-160px) translateY(30px) rotate(12deg)}}
 .logo{height:22px;width:auto;display:block}
-.ttl{font:800 26px/1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.01em;white-space:nowrap}
-.sep{width:1px;height:28px;background:var(--line)}
-.hgroup{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.ttl{font:800 28px/1 'Big Shoulders Display',Impact,sans-serif;white-space:nowrap}
 .grow{flex:1}
-.chip{height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line2);background:#141414;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .2s,background .2s}
-.chip:hover{border-color:#4a4a4a}
+.hg{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.lab{font-size:13px;color:var(--mute);white-space:nowrap}
+.seg{display:inline-flex;background:#161616;border:1px solid var(--line2);border-radius:22px;padding:3px}
+.seg button{height:36px;padding:0 14px;border:0;border-radius:18px;background:none;font-size:14px;font-weight:500;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0a0a0a}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line2);background:#161616;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip:hover{border-color:#555}
 .chip[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
-.sw{width:22px;height:22px;border-radius:50%;border:2px solid #0a0a0a;box-shadow:0 0 0 1px #3a3a3a;padding:0}
-.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#141414;display:grid;place-items:center}
-.ibtn svg{width:18px;height:18px}
-.ibtn:disabled{opacity:.35;cursor:default}
+.chip svg{width:18px;height:18px;flex:none}
+.chip:disabled{opacity:.4;cursor:default}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid #0a0a0a;box-shadow:0 0 0 1px #444;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
-#gear{border-right:1px solid var(--line)}
+#left{border-right:1px solid var(--line);display:flex;flex-direction:column}
 #setup{border-left:1px solid var(--line);display:flex;flex-direction:column}
-.ph{padding:18px 18px 10px}
-.ph h2{margin:0;font:800 22px/1.05 'Big Shoulders Display',Impact,sans-serif}
-.ph p{margin:6px 0 0;color:var(--mute);font-size:13px}
-.cats{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 12px;position:sticky;top:0;background:var(--panel);z-index:2;border-bottom:1px solid var(--line)}
-.cats .chip{height:30px;font-size:12px;padding:0 10px}
-.items{padding:8px 10px 24px;display:grid;gap:4px}
-.it{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;width:100%}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:3}
+.step{height:52px;border-radius:12px;border:1px solid var(--line2);background:#161616;display:flex;align-items:center;gap:10px;padding:0 12px;font-weight:600;font-size:15px;text-align:left}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#262626;font-size:13px;flex:none}
+.step[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.step[aria-pressed=true] i{background:var(--ember);color:#0a0a0a}
+.pane.off{display:none}
+.ph{padding:16px 18px 8px}
+.ph h2{margin:0;font:800 26px/1.05 'Big Shoulders Display',Impact,sans-serif}
+.ph p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.looks{display:grid;gap:10px;padding:8px 12px 24px}
+.look{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line2);background:var(--card);text-align:left}
+.look:hover{border-color:#555}.look[aria-pressed=true]{border-color:var(--ember);box-shadow:inset 0 0 0 1px var(--ember)}
+.look img{width:76px;height:76px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#2a2a2a,#121212)}
+.look b{display:block;font:800 21px/1.1 'Big Shoulders Display',sans-serif}
+.look small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.search{display:block;margin:4px 12px 10px;position:relative}
+.search input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line2);background:#0c0c0c;padding:0 14px 0 42px;font-size:16px}
+.search svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px;border-bottom:1px solid var(--line)}
+.items{padding:8px 8px 24px;display:grid;gap:4px}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px;border-radius:12px;border:1px solid transparent;background:none;text-align:left;width:100%}
 .it:hover{background:#1a1a1a;border-color:var(--line2)}
-.it img{width:64px;height:64px;border-radius:8px;background:radial-gradient(circle at 50% 35%,#2a2a2a,#151515);object-fit:contain}
-.it b{display:block;font-weight:600;font-size:13px;line-height:1.3}
-.it small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.it .plus{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ember);font-size:18px;line-height:1}
-.it:hover .plus{background:var(--ember);color:#0a0a0a;border-color:var(--ember)}
+.it img{width:72px;height:72px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#2a2a2a,#151515);object-fit:contain}
+.it b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.it small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.add{height:40px;padding:0 14px;border-radius:20px;background:var(--ember);color:#0a0a0a;font-weight:600;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
+.none{color:var(--mute);padding:16px;font-size:15px}
 .stage{position:relative;background:#050505;overflow:hidden;touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;pointer-events:none;transition:opacity .6s}
-.load b{display:block;font:800 40px/1 'Big Shoulders Display',sans-serif;color:var(--ink);margin-bottom:8px;text-align:center}
-.views{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
-.views .chip{background:rgba(18,18,18,.78);backdrop-filter:blur(8px);height:32px;font-size:12px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none;transition:opacity .6s;z-index:5;background:#050505}
+.load b{display:block;font:800 44px/1 'Big Shoulders Display',sans-serif;color:var(--ink);margin-bottom:8px;text-align:center}
+.views{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.views .chip{background:rgba(18,18,18,.82);backdrop-filter:blur(8px);pointer-events:auto}
 .views .chip[aria-pressed=true]{background:var(--ink)}
-.hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border:1px solid var(--line2);padding:8px 14px;border-radius:20px;font-size:13px;color:var(--ink);white-space:nowrap;transition:opacity .4s;pointer-events:none;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
-.sel{position:absolute;left:14px;bottom:14px;width:300px;max-width:calc(100% - 28px);background:rgba(16,16,16,.92);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:14px;padding:14px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pad{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,auto);gap:6px;background:rgba(14,14,14,.86);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:16px;padding:8px}
+.pad button{width:64px;height:58px;border-radius:12px;border:1px solid var(--line2);background:#1b1b1b;display:grid;place-items:center;gap:2px;font-size:11px;color:var(--mute);padding:6px 0}
+.pad button svg{width:22px;height:22px;color:var(--ink)}
+.pad button:hover{border-color:#555}
+.hint{position:absolute;left:50%;top:66px;transform:translateX(-50%);background:rgba(18,18,18,.9);backdrop-filter:blur(8px);border:1px solid var(--line2);padding:10px 16px;border-radius:22px;font-size:15px;transition:opacity .4s;pointer-events:none;max-width:calc(100% - 28px);text-align:center}
+.sel{position:absolute;left:14px;bottom:14px;width:360px;max-width:calc(100% - 28px);background:rgba(16,16,16,.94);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:16px;padding:14px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .sel.on{display:block}
-.sel h3{margin:0 0 2px;font:800 20px/1.1 'Big Shoulders Display',sans-serif}
-.sel .dims{color:var(--mute);font-size:12px}
-.sel .ph2{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.sel .ph2 img{width:56px;height:56px;border-radius:8px;object-fit:contain;background:#1c1c1c;flex:none}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.opts label{font-size:12px;color:var(--mute);width:100%}
-.opts .chip{height:30px;font-size:12px}
-.acts{display:flex;gap:6px}
-.acts button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line2);background:#1a1a1a;font-size:13px;font-weight:500}
-.acts button:hover{border-color:#4a4a4a}
-.acts .del{color:#ff8a6a}
+.sel h3{margin:0 0 2px;font:800 22px/1.1 'Big Shoulders Display',sans-serif}
+.sel .dims{color:var(--mute);font-size:13px}
+.sel .top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.sel .top img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:#1c1c1c;flex:none}
+.sel .x{margin-left:auto;align-self:flex-start;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:#1b1b1b;font-size:20px;line-height:1;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.opts label{font-size:13px;color:var(--mute);width:100%}
+.mv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.arrows{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px}
+.arrows button{border-radius:10px;border:1px solid var(--line2);background:#1b1b1b;display:grid;place-items:center}
+.arrows button svg{width:20px;height:20px}
+.arrows .up{grid-column:2}.arrows .lf{grid-column:1;grid-row:2}.arrows .dn{grid-column:2;grid-row:2}.arrows .rt{grid-column:3;grid-row:2}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.acts button{height:44px;border-radius:12px;border:1px solid var(--line2);background:#1b1b1b;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px}
+.acts .del{color:#ff8a6a}.acts .ok{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
 .list{padding:4px 18px;flex:1;overflow:auto}
-.row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-.row .n{font:800 18px/1.1 'Big Shoulders Display',sans-serif;color:var(--ember);text-align:right}
-.row small{display:block;color:var(--mute);font-size:12px}
-.empty{color:var(--mute);font-size:13px;padding:18px 0}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .n{font:800 20px/1.1 'Big Shoulders Display',sans-serif;color:var(--ember);text-align:right}
+.row small{display:block;color:var(--mute);font-size:13px}
+.empty{color:var(--mute);font-size:15px;padding:18px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
-.stats div{background:#181818;border-radius:10px;padding:10px}
-.stats b{display:block;font:800 22px/1 'Big Shoulders Display',sans-serif;white-space:nowrap}
-.stats small{color:var(--mute);font-size:11px}
+.stats div{background:var(--card);border-radius:12px;padding:10px}
+.stats b{display:block;font:800 24px/1 'Big Shoulders Display',sans-serif;white-space:nowrap}
+.stats small{color:var(--mute);font-size:12px}
 .cta{padding:12px 18px 18px;display:grid;gap:8px}
-.primary{height:48px;border-radius:12px;border:0;background:var(--ember);color:#0a0a0a;font-weight:600;font-size:15px;position:relative;overflow:hidden}
+.primary{min-height:56px;border-radius:14px;border:0;background:var(--ember);color:#0a0a0a;font-weight:600;font-size:17px;position:relative;overflow:hidden}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 4.5s ease-in-out infinite}
 @keyframes sheen{60%,100%{transform:translateX(100%)}}
-.ghost{height:40px;border-radius:12px;border:1px solid var(--line2);background:none;font-size:13px}
-.note{color:var(--dim);font-size:12px;margin:0}
+.ghost{min-height:46px;border-radius:14px;border:1px solid var(--line2);background:none;font-size:15px}
+.note{color:#7a7a76;font-size:13px;margin:0}
 .tabs{display:none}
-dialog{background:#121212;color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
-.dl{padding:22px;display:grid;gap:12px;overflow:auto}
-.dl h2{margin:0;font:800 30px/1.05 'Big Shoulders Display',sans-serif}
-.dl p{margin:0;color:var(--mute);font-size:14px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fld{display:grid;gap:4px;font-size:12px;color:var(--mute)}
-.fld input,.fld select,.fld textarea{height:44px;border-radius:10px;border:1px solid var(--line2);background:#0c0c0c;padding:0 12px;font-size:16px;color:var(--ink)}
-.fld textarea{height:150px;padding:10px 12px;font-size:13px;line-height:1.5;resize:vertical}
-.fld .err{color:#ff8a6a;font-size:12px}
+dialog{background:#121212;color:var(--ink);border:1px solid var(--line2);border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.dl{padding:24px;display:grid;gap:14px;overflow:auto}
+.dl h2{margin:0;font:800 34px/1.05 'Big Shoulders Display',sans-serif}
+.dl p{margin:0;color:var(--mute);font-size:15px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{height:50px;border-radius:12px;border:1px solid var(--line2);background:#0c0c0c;padding:0 12px;font-size:16px;color:var(--ink)}
+.fld textarea{height:150px;padding:10px 12px;font-size:14px;line-height:1.5;resize:vertical}
+.fld .err{color:#ff8a6a;font-size:13px}
 .hp{position:absolute;left:-9999px}
-.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:#1a1a1a;display:none}
+.msg{font-size:15px;padding:12px 14px;border-radius:12px;background:#1a1a1a;display:none}
 .msg.on{display:block}
-@media (max-width:1100px){.app{grid-template-columns:260px minmax(0,1fr) 280px}.hgroup.moods{display:none}}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tips li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:14px;padding:14px}
+.tips li i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--ember);color:#0a0a0a;display:grid;place-items:center;font:800 24px/1 'Big Shoulders Display',sans-serif}
+.tips b{display:block;font-size:17px}
+.tips span{color:var(--mute);font-size:15px}
+@media (max-width:1200px){.app{grid-template-columns:290px minmax(0,1fr) 290px}.moods{display:none}}
+@media (max-width:980px){.room .lab,.lights .lab{display:none}}
 @media (max-width:860px){
   body{overflow:auto}
-  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:56px 58dvh auto auto;grid-template-areas:'h' 's' 't' 'p';height:auto;min-height:100dvh}
-  header{grid-area:h}.stage{grid-area:s}.tabs{grid-area:t}aside{grid-area:p}
-  .hint{top:auto;bottom:14px}.sel.on~.hint{opacity:0!important}
-  header{gap:10px;padding:0 12px}.ttl{font-size:20px}.sep,.hide-s{display:none}
-  .tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
-  .tabs .chip{flex:1;justify-content:center}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60dvh auto auto;grid-template-areas:'h' 's' 't' 'p';height:auto;min-height:100dvh}
+  header{grid-area:h;flex-wrap:wrap;padding:10px 12px;gap:8px}.ttl{font-size:22px}.grow{display:none}.hide-s{display:none}
+  .stage{grid-area:s}.tabs{grid-area:t}aside{grid-area:p}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:4}
+  .tabs .chip{justify-content:center}
+  #left .steps{display:none}
   aside{border:0!important}
-  #gear.off,#setup.off{display:none}
-  .sel{width:auto;right:14px}
-  .views{right:14px}
+  #left.off,#setup.off{display:none!important}
+  .sel{width:auto;right:14px;bottom:14px}
+  .sel.on~.pad{display:none}
+  .pad{grid-template-columns:repeat(6,auto)}.pad button{width:46px;height:46px;font-size:0}
+  .hint{top:auto;bottom:80px}
+  .seg button{height:34px;padding:0 10px;font-size:13px}
 }
-@media (max-width:600px){.f2{grid-template-columns:1fr}.logo{height:16px}}
+@media (max-width:860px){.views{display:none}.sel{padding:10px}.sel .top img{display:none}.sel h3{font-size:19px}.hint{font-size:14px}}
+@media (max-width:600px){.f2{grid-template-columns:1fr}.logo{height:16px}.ttl{display:none}}
 @media (prefers-reduced-motion:reduce){header::after,.primary::after{animation:none}}
 </style>
 <script type="importmap">
@@ -131,56 +165,81 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <div class="app">
   <header>
     <img class="logo" id="logo" alt="Evo Live Pro">
-    <span class="sep"></span>
     <span class="ttl">Build your stage</span>
     <span class="grow"></span>
-    <div class="hgroup moods" role="group" aria-label="Lighting colour">
-      <span class="hide-s" style="font-size:12px;color:var(--mute)">Lighting</span>
-      <div id="moods" style="display:flex;gap:6px"></div>
-    </div>
-    <span class="sep"></span>
-    <div class="hgroup">
-      <button class="ibtn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
-      <button class="chip" id="show" aria-pressed="true">Show lights</button>
+    <div class="hg room"><span class="lab">Room</span><div class="seg" id="room" role="group" aria-label="Room"><button data-r="ballroom" aria-pressed="true">Ballroom</button><button data-r="dark" aria-pressed="false">Dark stage</button></div></div>
+    <div class="hg lights"><span class="lab">Lights</span><div class="seg" id="lights" role="group" aria-label="Lights"><button data-l="show" aria-pressed="true">Show</button><button data-l="bright" aria-pressed="false">Bright</button></div></div>
+    <div class="hg moods" role="group" aria-label="Light colour"><span class="lab">Colour</span><div id="moods" style="display:flex;gap:6px"></div></div>
+    <div class="hg">
+      <button class="chip" id="undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="hide-s">Undo</span></button>
+      <button class="chip" id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="hide-s">How it works</span></button>
     </div>
   </header>
 
-  <aside id="gear">
-    <div class="ph"><h2>Evo's rental inventory</h2><p>Tap any piece to add it. Drag it on the stage. Drop lights on a truss tower or deck to mount them.</p></div>
-    <div class="cats" id="cats" role="group" aria-label="Category"></div>
-    <div class="items" id="items"></div>
+  <aside id="left">
+    <div class="steps" role="group" aria-label="Steps"><button class="step" data-s="looks" aria-pressed="true"><i>1</i>Pick a look</button><button class="step" data-s="gear" aria-pressed="false"><i>2</i>Add gear</button></div>
+    <div class="pane" id="pane-looks">
+      <div class="ph"><h2>Start from a real Evo setup</h2><p>Each one is a package Evo runs. Tap one, then change anything you like.</p></div>
+      <div class="looks" id="presets"></div>
+    </div>
+    <div class="pane off" id="pane-gear">
+      <div class="ph"><h2>Evo's rental gear</h2><p>Tap Add and it appears on the stage. Drop a light on top of a truss tower to mount it there.</p></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: speaker, light, sparks..." aria-label="Search gear"></label>
+      <div class="cats" id="cats" role="group" aria-label="Category"></div>
+      <div class="items" id="items"></div>
+    </div>
   </aside>
 
   <main class="stage" id="stage">
-    <div class="load" id="load"><div><b>Loading the stage</b>Setting up truss, speakers and lights</div></div>
+    <div class="load" id="load"><div><b>Setting the stage</b>Bringing in the truss, speakers and lights</div></div>
     <div class="views" id="views" role="group" aria-label="Camera"></div>
     <div class="sel" id="sel" aria-live="polite"></div>
-    <div class="hint" id="hint">Drag gear to move it. Drag empty space to look around.</div>
+    <div class="pad" id="pad" role="group" aria-label="Move the camera">
+      <button data-c="left" title="Turn left" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Turn left</button>
+      <button data-c="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-3.5-3.5"/></svg>Closer</button>
+      <button data-c="right" title="Turn right" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Turn right</button>
+      <button data-c="home" title="Reset the view" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Reset</button>
+      <button data-c="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-3.5-3.5"/></svg>Farther</button>
+      <button data-c="top" title="Look from above" aria-label="Look from above"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg>From above</button>
+    </div>
+    <div class="hint" id="hint">Tap any piece to move it. Use the buttons to look around.</div>
   </main>
 
-  <nav class="tabs" id="tabs" role="tablist">
-    <button class="chip" data-t="gear" aria-pressed="true">Add gear</button>
-    <button class="chip" data-t="setup" aria-pressed="false">Your setup <span id="tabn"></span></button>
+  <nav class="tabs" id="tabs" role="group" aria-label="Sections">
+    <button class="chip" data-t="looks" aria-pressed="true">1 Looks</button>
+    <button class="chip" data-t="gear" aria-pressed="false">2 Add gear</button>
+    <button class="chip" data-t="setup" aria-pressed="false">3 Package <span id="tabn"></span></button>
   </nav>
 
   <aside id="setup">
-    <div class="ph"><h2>Start from a real Evo setup</h2><p>These match packages Evo runs. Change anything.</p></div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px" id="presets"></div>
-    <div class="ph" style="padding-top:6px;border-top:1px solid var(--line)"><h2>Your setup</h2></div>
+    <div class="ph"><h2><span style="color:var(--ember)">3</span> Your package</h2><p>Everything on your stage. Send it to Evo for a price.</p></div>
     <div class="list" id="list"></div>
     <div class="stats" id="stats"></div>
     <div class="cta">
-      <button class="primary" id="quote">Send this setup to Evo</button>
-      <button class="ghost" id="clear">Clear the stage</button>
-      <p class="note">Gear sizes are close to real life. Evo confirms every setup, delivery and crew before your event.</p>
+      <button class="primary" id="quote">Send my setup to Evo</button>
+      <button class="ghost" id="clear">Start over with an empty room</button>
+      <p class="note">Gear is shown at close to real size. Evo checks every setup, delivery and crew with you before your event.</p>
     </div>
   </aside>
 </div>
 
+<dialog id="coach">
+  <div class="dl">
+    <h2>Build your stage in 3 steps</h2>
+    <ol class="tips">
+      <li><i>1</i><div><b>Pick a look</b><span>Start with one of Evo's real setups, like Wedding DJ or Main stage.</span></div></li>
+      <li><i>2</i><div><b>Add and move gear</b><span>Tap Add on any speaker or light. Drag it with your finger or mouse, or tap it and use the arrow buttons.</span></div></li>
+      <li><i>3</i><div><b>Send it to Evo</b><span>Your list goes straight to Evo and they get back to you with a price.</span></div></li>
+    </ol>
+    <p>To look around, drag on an empty spot, or use the Turn and Closer buttons in the corner.</p>
+    <button class="primary" id="coachgo" autofocus>Let's build</button>
+  </div>
+</dialog>
+
 <dialog id="dlg">
   <form class="dl" id="qform" novalidate>
-    <h2>Get a quote for this setup</h2>
-    <p>Evo gets your stage list with your details and follows up, usually within a day.</p>
+    <h2>Get a price for this setup</h2>
+    <p>Evo gets your gear list and your details, and usually replies within a day.</p>
     <div class="f2">
       <label class="fld">Your name<input name="name" autocomplete="name" required><span class="err" data-e="name"></span></label>
       <label class="fld">Email<input name="email" type="email" autocomplete="email" required><span class="err" data-e="email"></span></label>
@@ -189,13 +248,13 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
       <label class="fld">Type of event<select name="event_type"><option>Rentals only</option><option>Weddings</option><option>Corporate Events</option><option>Concerts &amp; Live Events</option><option>Private Parties</option></select><span class="err" data-e="event_type"></span></label>
       <label class="fld">Venue<input name="venue" placeholder='Venue name, or "pickup"' required><span class="err" data-e="venue"></span></label>
     </div>
-    <label class="fld">Your setup (edit or add notes)<textarea name="notes"></textarea><span class="err" data-e="notes"></span></label>
+    <label class="fld">Your setup (you can edit this or add notes)<textarea name="notes"></textarea><span class="err" data-e="notes"></span></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="msg" id="qmsg"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="primary" type="submit" style="flex:1;min-width:180px" id="qsend">Send to Evo</button>
-      <button class="ghost" type="button" id="qcopy" style="padding:0 14px">Copy setup list</button>
-      <button class="ghost" type="button" id="qclose" style="padding:0 14px">Close</button>
+      <button class="ghost" type="button" id="qcopy" style="padding:0 16px">Copy my list</button>
+      <button class="ghost" type="button" id="qclose" style="padding:0 16px">Close</button>
     </div>
     <p class="note">Prefer to talk? Call or text (201) 913-9558, or email info@evolivepro.com.</p>
   </form>
