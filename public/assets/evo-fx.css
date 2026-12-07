@@ -190,3 +190,5 @@ html.fx-intro #fx-intro{display:block;position:fixed;inset:0;z-index:2000;pointe
 .e-mm-feature strong{font:900 26px/1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase}
 .e-mm-all{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:12px;color:#F4F2EC;font:700 15px Inter,system-ui,sans-serif;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.e-mm-panel,.e-mm-chev{transition:none}}
+/* Visually hidden, still read by search engines and screen readers */
+.e-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}

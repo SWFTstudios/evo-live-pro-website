@@ -72,7 +72,8 @@ swaps the preview for an iframe of it (lazy-loaded, about 80vh tall) inside `#st
 
 ## Hosting
 
-The site runs on a Cloudflare Worker named `evo-live-pro-website`, serving `public/` as static assets. Pushes to `main` deploy automatically through Cloudflare Workers Builds once the repo is connected in the dashboard.
+The site runs on a Cloudflare Worker named `evo-live-pro-website`, serving `public/` as static assets. Workers Builds is connected to this repo (Dec 2026): every merge to `main` builds and deploys to
+https://evo-live-pro-website.elombe.workers.dev with `npx wrangler deploy`. Vercel is not used.
 
 ## Booking form and Stagera
 

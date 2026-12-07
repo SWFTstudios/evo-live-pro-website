@@ -376,6 +376,7 @@
   if (window.Lenis && !reduce) {
     lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true, anchors: false, allowNestedScroll: true, prevent: function (n) { return n.closest && (n.closest('#e-menu') || n.closest('.e-slides') || n.closest('[data-lenis-prevent]') || n.closest('[role="dialog"]')); } });
     html.style.scrollBehavior = 'auto';
+    window.EvoLenis = lenis;
     lenis.on('scroll', ST.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
