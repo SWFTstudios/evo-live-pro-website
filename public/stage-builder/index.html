@@ -37,7 +37,7 @@ header::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;h
 .seg{display:inline-flex;background:#161616;border:1px solid var(--line2);border-radius:var(--r-md);padding:3px}
 .seg button{height:36px;padding:0 14px;border:0;border-radius:var(--r-sm);background:none;font-size:14px;font-weight:500;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--ink);color:#0a0a0a}
-.chip{min-height:40px;padding:0 14px;border-radius:var(--r-md);border:1px solid var(--line2);background:#161616;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip{min-height:40px;padding:0 14px;border-radius:var(--r-md);text-decoration:none;color:inherit;border:1px solid var(--line2);background:#161616;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap}
 .chip:hover{border-color:#555}
 .chip[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
 .chip svg{width:18px;height:18px;flex:none}
@@ -72,7 +72,7 @@ aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color
 .it img{width:72px;height:72px;border-radius:var(--r-sm);background:radial-gradient(circle at 50% 35%,#2a2a2a,#151515);object-fit:contain}
 .it b{display:block;font-weight:600;font-size:15px;line-height:1.3}
 .it small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.add{height:40px;padding:0 14px;border-radius:var(--r-xl);background:var(--ember);color:#0a0a0a;font-weight:600;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
+.add{height:40px;padding:0 14px;border-radius:var(--r-sm);background:var(--ember);color:#0a0a0a;font-weight:600;font-size:14px;display:inline-flex;align-items:center;white-space:nowrap}
 .none{color:var(--mute);padding:16px;font-size:15px}
 .stage{position:relative;background:#050505;overflow:hidden;touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
@@ -85,7 +85,7 @@ aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color
 .pad button{width:64px;height:58px;border-radius:var(--r-md);border:1px solid var(--line2);background:#1b1b1b;display:grid;place-items:center;gap:2px;font-size:11px;color:var(--mute);padding:6px 0}
 .pad button svg{width:22px;height:22px;color:var(--ink)}
 .pad button:hover{border-color:#555}
-.hint{position:absolute;left:50%;top:66px;transform:translateX(-50%);background:rgba(18,18,18,.9);backdrop-filter:blur(8px);border:1px solid var(--line2);padding:10px 16px;border-radius:var(--r-xl);font-size:15px;transition:opacity .4s;pointer-events:none;max-width:calc(100% - 28px);text-align:center}
+.hint{position:absolute;left:50%;top:66px;transform:translateX(-50%);background:rgba(18,18,18,.9);backdrop-filter:blur(8px);border:1px solid var(--line2);padding:10px 16px;border-radius:var(--r-md);font-size:15px;transition:opacity .4s;pointer-events:none;max-width:calc(100% - 28px);text-align:center}
 .sel{position:absolute;left:14px;bottom:14px;width:360px;max-width:calc(100% - 28px);background:rgba(16,16,16,.94);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:var(--r-lg);padding:14px;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .sel.on{display:block}
 .sel h3{margin:0 0 2px;font:800 22px/1.1 'Big Shoulders Display',sans-serif}
@@ -119,6 +119,8 @@ aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color
 .ghost{min-height:46px;border-radius:var(--r-lg);border:1px solid var(--line2);background:none;font-size:15px}
 .note{color:#7a7a76;font-size:13px;margin:0}
 .tabs{display:none}
+.qt,.shut{display:none}
+.qt{width:40px;padding:0;justify-content:center}
 dialog{background:#121212;color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-lg);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 .dl{padding:24px;display:grid;gap:14px;overflow:auto}
@@ -140,23 +142,38 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 @media (max-width:1200px){.app{grid-template-columns:290px minmax(0,1fr) 290px}.moods{display:none}}
 @media (max-width:980px){.room .lab,.lights .lab{display:none}}
 @media (max-width:860px){
-  body{overflow:auto}
-  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 60dvh auto auto;grid-template-areas:'h' 's' 't' 'p';height:auto;min-height:100dvh}
-  header{grid-area:h;flex-wrap:wrap;padding:10px 12px;gap:8px}.ttl{font-size:22px}.grow{display:none}.hide-s{display:none}
-  .stage{grid-area:s}.tabs{grid-area:t}aside{grid-area:p}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:4}
-  .tabs .chip{justify-content:center}
+  /* phone: the venue fills the screen, steps live in a bottom bar, panels slide up as a sheet over the venue */
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:'h' 's' 't';height:100dvh}
+  header{grid-area:h;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));gap:6px;min-height:56px}
+  .ttl,.hg.room,.hg.lights,.hg.moods,.hide-s{display:none}
+  .qt{display:inline-flex}
+  .stage{grid-area:s}
+  .tabs{grid-area:t;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel);z-index:6}
+  .tabs .chip{justify-content:center;min-height:48px;font-size:15px;font-weight:600;padding:0 6px}
+  .tabs .chip[aria-pressed=true]{background:#161616;color:var(--ink);border-color:var(--line2)}
+  html.sheet .tabs .chip[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+  #tabn{color:var(--ember);font-weight:700}
+  aside{grid-area:s;align-self:end;z-index:5;max-height:78%;border:0!important;border-top:1px solid var(--line2)!important;border-radius:18px 18px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.6);display:none!important;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+  html.sheet #left:not(.off),html.sheet #setup:not(.off){display:flex!important}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
   #left .steps{display:none}
-  aside{border:0!important}
-  #left.off,#setup.off{display:none!important}
-  .sel{width:auto;right:14px;bottom:14px}
+  .shut{display:flex;position:sticky;top:0;z-index:4;width:100%;height:40px;align-items:center;justify-content:center;gap:8px;border:0;background:var(--panel);color:var(--mute);font-size:13px;flex:none}
+  .shut::before{content:"";width:40px;height:5px;border-radius:5px;background:#3a3a3a}
+  .ph{padding:2px 16px 6px}.ph h2{font-size:22px}
+  html.sheet .pad,html.sheet .sel,html.sheet .hint{visibility:hidden}
+  .views{display:none}
+  .pad{right:10px;bottom:10px;padding:5px;gap:4px;border-radius:var(--r-lg);grid-template-columns:repeat(3,auto)}
+  .pad button{width:44px;height:40px;font-size:0;gap:0;border-radius:var(--r-sm);padding:0}
+  .pad button svg{width:20px;height:20px}
+  .sel{width:auto;left:10px;right:10px;bottom:10px;padding:10px}
   .sel.on~.pad{display:none}
-  .pad{grid-template-columns:repeat(6,auto)}.pad button{width:46px;height:46px;font-size:0}
-  .hint{top:auto;bottom:80px}
+  .sel .top{margin-bottom:6px}.sel .top img{display:none}.sel h3{font-size:19px}
+  .hint{top:10px;font-size:14px;padding:8px 12px}
   .seg button{height:34px;padding:0 10px;font-size:13px}
+  .look{grid-template-columns:60px minmax(0,1fr)}.look img{width:60px;height:60px}
+  .it{grid-template-columns:56px minmax(0,1fr) auto}.it img{width:56px;height:56px}
 }
-@media (max-width:860px){.views{display:none}.sel{padding:10px}.sel .top img{display:none}.sel h3{font-size:19px}.hint{font-size:14px}}
-@media (max-width:600px){.f2{grid-template-columns:1fr}.logo{height:16px}.ttl{display:none}}
+@media (max-width:600px){.f2{grid-template-columns:1fr}.logo{height:18px}}
 @media (prefers-reduced-motion:reduce){header::after,.primary::after{animation:none}}
 </style>
 <script type="importmap">
@@ -166,19 +183,23 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 <body>
 <div class="app">
   <header>
-    <img class="logo" id="logo" alt="Evo Live Pro">
+    <a class="chip back" href="/rentals" aria-label="Back to rentals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span class="hide-s">Rentals</span></a>
+    <a href="/" aria-label="Evo Live Pro home"><img class="logo" id="logo" alt="Evo Live Pro"></a>
     <span class="ttl">Build your stage</span>
     <span class="grow"></span>
     <div class="hg room"><span class="lab">Room</span><div class="seg" id="room" role="group" aria-label="Room"><button data-r="ballroom" aria-pressed="true">Ballroom</button><button data-r="dark" aria-pressed="false">Dark stage</button></div></div>
     <div class="hg lights"><span class="lab">Lights</span><div class="seg" id="lights" role="group" aria-label="Lights"><button data-l="show" aria-pressed="true">Show</button><button data-l="bright" aria-pressed="false">Bright</button></div></div>
     <div class="hg moods" role="group" aria-label="Light colour"><span class="lab">Colour</span><div id="moods" style="display:flex;gap:6px"></div></div>
     <div class="hg">
+      <button class="chip qt" id="roomT" aria-label="Switch room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></button>
+      <button class="chip qt" id="lightT" aria-label="Turn the room lights up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="chip" id="undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="hide-s">Undo</span></button>
       <button class="chip" id="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span class="hide-s">How it works</span></button>
     </div>
   </header>
 
   <aside id="left">
+    <button class="shut" type="button">Show the stage</button>
     <div class="steps" role="group" aria-label="Steps"><button class="step" data-s="looks" aria-pressed="true"><i>1</i>Pick a look</button><button class="step" data-s="gear" aria-pressed="false"><i>2</i>Add gear</button></div>
     <div class="pane" id="pane-looks">
       <div class="ph"><h2>Start from a real Evo setup</h2><p>Each one is a package Evo runs. Tap one, then change anything you like.</p></div>
@@ -208,12 +229,13 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   </main>
 
   <nav class="tabs" id="tabs" role="group" aria-label="Sections">
-    <button class="chip" data-t="looks" aria-pressed="true">1 Looks</button>
-    <button class="chip" data-t="gear" aria-pressed="false">2 Add gear</button>
-    <button class="chip" data-t="setup" aria-pressed="false">3 Package <span id="tabn"></span></button>
+    <button class="chip" data-t="looks" aria-pressed="true">Looks</button>
+    <button class="chip" data-t="gear" aria-pressed="false">Add gear</button>
+    <button class="chip" data-t="setup" aria-pressed="false">Package <span id="tabn"></span></button>
   </nav>
 
   <aside id="setup">
+    <button class="shut" type="button">Show the stage</button>
     <div class="ph"><h2><span style="color:var(--ember)">3</span> Your package</h2><p>Everything on your stage. Send it to Evo for a price.</p></div>
     <div class="list" id="list"></div>
     <div class="stats" id="stats"></div>

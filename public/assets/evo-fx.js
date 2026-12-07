@@ -175,7 +175,7 @@
         ['Power & Cable', 'Distro, power stations, cable ramps', '/rentals#cat-power', '/assets/gear/weighted-base-plates.webp'],
         ['Packages', 'Ready-to-go rigs, priced together', '/rentals#packages', '/assets/gear/scene-rentals-card.webp']
       ],
-      feature: ['/rentals#stage-builder', '/assets/gear/scene-rentals-rig.webp', 'Coming soon', 'Build your stage in 3D', 'Lay out Evo’s real truss, speakers and lights and see it before you book.']
+      feature: ['/stage-builder/', '/assets/gear/scene-rentals-rig.webp', 'New', 'Build your stage in 3D', 'Lay out Evo’s real truss, speakers and lights and see it before you book.']
     },
     '/events': {
       label: 'Events', all: 'All events', allHref: '/events', glow: 'rgba(201,162,107,.4)',
@@ -294,31 +294,7 @@
   fillStagera();
 
   /* --------------------------------------------------- 3D stage builder */
-  // Once /stage-builder/ is deployed, it replaces the wireframe preview on /rentals. Until then the
-  // wireframe stays, so this works whichever ships first.
-  function stageBuilder() {
-    var mount = document.getElementById('stage-builder-mount');
-    if (!mount || mount.__fxBuilder || !window.fetch) return;
-    mount.__fxBuilder = true;
-    fetch('/stage-builder/', { method: 'HEAD' }).then(function (r) {
-      if (!r.ok || !/text\/html/.test(r.headers.get('content-type') || '')) return;
-      var load = function () {
-        var f = document.createElement('iframe');
-        f.src = '/stage-builder/'; f.title = 'Evo 3D stage builder'; f.loading = 'lazy';
-        f.setAttribute('allow', 'fullscreen');
-        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block';
-        mount.textContent = '';
-        mount.appendChild(f);
-        html.classList.add('fx-builder-live');
-        if (ST) ST.refresh();
-      };
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
-        io.observe(mount);
-      } else load();
-    }).catch(function () {});
-  }
-  stageBuilder();
+  // The builder is its own full page at /stage-builder/; /rentals#stage-builder shows a preview that links to it.
 
   /* ------------------------------------------------------------- rentals */
   // /rentals#cat-lighting opens the catalog on that category (used by the mega menu).
