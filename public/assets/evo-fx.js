@@ -37,7 +37,7 @@
     mono:      [[0.35, 0.35, 0.38], [0.20, 0.22, 0.30], [0.12, 0.12, 0.14]]
   };
   var PAGE_TONES = {
-    home: { hero: 'aurora', intro: 'ember', services: 'night', work: 'ember', events: 'mono', reviews: 'night', book: 'ember' },
+    home: { hero: 'aurora', intro: 'aurora', services: 'night', work: 'ember', events: 'mono', reviews: 'night', book: 'ember' },
     events: { weddings: 'mono', corporate: 'night', live: 'ember', private: 'aurora', packages: 'mono', alacarte: 'ember', venues: 'night' },
     rentals: { 'stage-builder': 'night', catalog: 'ember', packages: 'aurora' },
     about: { origins: 'ember', crew: 'aurora', capabilities: 'night' }
