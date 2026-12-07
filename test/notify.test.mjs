@@ -38,6 +38,7 @@ test('with only email set up, an event inquiry is emailed and succeeds', async (
   assert.equal(EMAIL.sent.length, 1);
   const m = EMAIL.sent[0];
   assert.deepEqual(m.to, ['elombe@swftstudios.com', 'tim@example.com']);
+  assert.equal(m.cc, undefined);
   assert.deepEqual(m.from, { email: 'inquiries@swftstudios.com', name: 'Evo Live Pro Website' });
   assert.deepEqual(m.replyTo, { email: 'jordan@example.com', name: 'Jordan Rivera' });
   assert.equal(m.subject, '[Event inquiry] Wedding for Jordan Rivera · Sat, Jun 12, 2027');
@@ -107,4 +108,15 @@ test('helpers', () => {
   assert.equal(niceTime('12:00'), '12:00 PM');
   assert.equal(niceDate('2027-01-01'), 'Fri, Jan 1, 2027');
   assert.deepEqual(splitNotes('hi\n- 3 x Hazer').gear, [{ qty: 3, item: 'Hazer' }]);
+});
+
+test('INQUIRY_CC is sent as cc, skipping anyone already in To', async () => {
+  const EMAIL = fakeEmail();
+  const env = { EMAIL, INQUIRY_TO: 'elombe@swftstudios.com', INQUIRY_CC: ' tim@example.com , Elombe@swftstudios.com ', INQUIRY_FROM: 'inquiries@swftstudios.com' };
+  const res = await handleInquiry(req(rental), env, { log: quiet });
+  assert.equal(res.status, 200);
+  const m = EMAIL.sent[0];
+  assert.deepEqual(m.to, ['elombe@swftstudios.com']);
+  assert.deepEqual(m.cc, ['tim@example.com']);
+  assert.deepEqual(m.replyTo, { email: 'jordan@example.com', name: 'Jordan Rivera' });
 });
