@@ -46,7 +46,7 @@ for (const file of ['contact.html', 'index.html']) {
     const { names, form } = fakeForm(html);
     for (const n of ['name', 'email', 'phone', 'company', 'event_type', 'event_name', 'start_date', 'end_date', 'start_time', 'end_time', 'venue', 'venue_address', 'guests', 'budget', 'notes', 'website'])
       assert.ok(names.includes(n), n + ' field is on the form');
-    assert.match(html, /Send it/);
+    assert.match(html, /Send It/);
 
     c.renderVals().submit({ preventDefault() {}, target: form });
     assert.equal(c.state.sending, true);
