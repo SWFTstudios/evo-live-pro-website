@@ -42,6 +42,8 @@ html{scroll-behavior:smooth}
 /* buttons */
 .e-btn{transition:transform .2s ease, box-shadow .3s ease}
 .e-btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(232,80,30,.35)}
+.e-hdr-book{transition:transform .2s ease,box-shadow .3s ease,background-color .3s ease}
+.e-hdr-book:hover{box-shadow:0 10px 32px rgba(244,242,236,.22);background:#FFFFFF !important}
 .e-ghost{transition:background-color .2s ease,color .2s ease}
 .e-ghost:hover{background:#EDEBE6 !important;color:#0A0A0A !important}
 
@@ -148,7 +150,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       </nav>
       
       <button type="button" data-ea-search aria-label="Search the site" class="e-ghost" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--r-md); border: 1px solid #2E2E2E; background: transparent; color: #EDEBE6; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
-      <a href="/contact" class="e-btn" style="flex: 0 0 auto; height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: var(--r-md); background: #E8501E; color: #0A0A0A; text-decoration: none; font-weight: 700; font-size: 14px">Book</a>
+      <a href="/contact" class="e-btn e-hdr-book" style="flex: 0 0 auto; height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: var(--r-md); background: #F4F2EC; color: #0A0A0A; text-decoration: none; font-weight: 700; font-size: 14px">Book</a>
     <button type="button" class="e-menubtn" popovertarget="e-menu" aria-label="Open menu"><span class="e-menubtn-label">Menu</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"></path></svg></button>
     </div>
   </header>
@@ -266,7 +268,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       </nav>
       
       <button type="button" data-ea-search aria-label="Search the site" class="e-ghost" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--r-md); border: 1px solid #2E2E2E; background: transparent; color: #EDEBE6; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
-      <a href="/contact" class="e-btn" style="flex: 0 0 auto; height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: var(--r-md); background: {{ accent }}; color: #0A0A0A; text-decoration: none; font-weight: 700; font-size: 14px">Book</a>
+      <a href="/contact" class="e-btn e-hdr-book" style="flex: 0 0 auto; height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: var(--r-md); background: #F4F2EC; color: #0A0A0A; text-decoration: none; font-weight: 700; font-size: 14px">Book</a>
     <button type="button" class="e-menubtn" popovertarget="e-menu" aria-label="Open menu"><span class="e-menubtn-label">Menu</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"></path></svg></button>
     </div>
   </header>
