@@ -1,5 +1,6 @@
 // Website inquiry -> notification email (Cloudflare Email Service, `send_email` binding named EMAIL).
-// One email per inquiry, to INQUIRY_TO (comma-separated list allowed), from INQUIRY_FROM, with
+// One email per inquiry, to INQUIRY_TO and cc INQUIRY_CC (each a comma-separated list; INQUIRY_CC is
+// optional), from INQUIRY_FROM, with
 // Reply-To set to the person who filled in the form so a reply goes straight to them.
 // Event inquiries and rental / stage-builder inquiries get different subjects and headers so they
 // are easy to tell apart and to filter in the inbox.
@@ -143,9 +144,13 @@ export function buildEmail(d, { source = 'booking-form', submissionId = '' } = {
 // Sends the notification. Throws on failure (the binding's error carries a `code`).
 export async function sendInquiryEmail(env, d, meta = {}) {
   const m = buildEmail(d, meta);
-  const to = String(env.INQUIRY_TO).split(',').map((s) => s.trim()).filter(Boolean);
+  const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const to = list(env.INQUIRY_TO);
+  const toSet = new Set(to.map((a) => a.toLowerCase()));
+  const cc = list(env.INQUIRY_CC).filter((a) => !toSet.has(a.toLowerCase()));
   const r = await env.EMAIL.send({
     to,
+    ...(cc.length ? { cc } : {}),
     from: { email: env.INQUIRY_FROM, name: FROM_NAME },
     replyTo: { email: d.email, name: oneLine(d.name, 120) },
     subject: m.subject,
