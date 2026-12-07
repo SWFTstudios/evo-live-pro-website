@@ -12,9 +12,9 @@
   "vars": {
     "STAGERA_API_BASE": "https://app.stagera.ai/api/v2",
     // Inquiry notification emails (src/notify.mjs). INQUIRY_TO and INQUIRY_CC take comma-separated lists.
-    // Every inquiry goes to Elombe with Tim's Gmail cc'd, until Stagera forms take over.
+    // Every inquiry goes to Elombe with both of Tim's addresses cc'd (testing which he reads), until Stagera forms take over.
     "INQUIRY_TO": "elombe@swftstudios.com",
-    "INQUIRY_CC": "evolivepro@gmail.com",
+    "INQUIRY_CC": "evolivepro@gmail.com, tim@evolivepro.com",
     // Must be on a domain onboarded to Cloudflare Email Sending (swftstudios.com for now;
     // move to an @evolivepro.com address once that domain is onboarded).
     "INQUIRY_FROM": "inquiries@swftstudios.com"
