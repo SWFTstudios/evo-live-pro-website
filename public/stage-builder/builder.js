@@ -690,7 +690,7 @@ function outline(it) {
   if (outlineObj) { outlineObj.parent && outlineObj.parent.remove(outlineObj); outlineObj = null; }
   if (!it) return;
   const b = it.box, s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-  outlineObj = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s.x + 0.06, s.y + 0.06, s.z + 0.06)), new THREE.LineBasicMaterial({ color: 0xE8501E, transparent: true, opacity: 0.9, depthTest: false }));
+  outlineObj = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s.x + 0.06, s.y + 0.06, s.z + 0.06)), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthTest: false }));
   outlineObj.position.copy(c); outlineObj.renderOrder = 10; outlineObj.raycast = noPick; outlineObj.userData.fx = true; it.g.add(outlineObj);
 }
 const fmt = (m) => { const i = Math.round(m / IN); return i >= 24 ? `${Math.floor(i / 12)}'${i % 12 ? ` ${i % 12}"` : ''}` : `${i}"`; };
@@ -780,12 +780,17 @@ function renderThumbs() {
 }
 
 /* ---------- summary ---------- */
+let groups = []; // [{ key, d, o, label, list: [items] }] for the package list
+const ICON = { minus: 'M5 12h14', plus: 'M12 5v14M5 12h14', bin: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3' };
+const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 function refresh() {
-  const groups = new Map();
-  for (const it of items) { const k = it.d.name + '|' + optLabel(it.d, it.o); groups.set(k, (groups.get(k) || 0) + 1); }
-  const rows = [...groups].sort((a, b) => b[1] - a[1]);
-  $('#list').innerHTML = rows.length ? rows.map(([k, n]) => { const [name, o] = k.split('|'); return `<div class="row"><span class="n">${n}</span><span>${name}${o ? `<small>${o}</small>` : ''}</span></div>`; }).join('')
-    : '<p class="empty">Your stage is empty. Pick a setup above, or add gear from the left.</p>';
+  const m = new Map();
+  for (const it of items) { const k = it.id + '|' + JSON.stringify(it.o); if (!m.has(k)) m.set(k, { key: k, d: it.d, o: it.o, label: optLabel(it.d, it.o), list: [] }); m.get(k).list.push(it); }
+  groups = [...m.values()].sort((a, b) => b.list.length - a.list.length || a.d.name.localeCompare(b.d.name));
+  const rows = groups.map((g) => [g.d.name + '|' + g.label, g.list.length]);
+  $('#list').innerHTML = (groups.length ? groups.map((g, i) => `<div class="row" data-g="${i}"><button class="who" data-a="show" aria-label="Show ${g.d.name} on the stage"><img alt="" src="${thumbs[g.d.id] || ''}"><span><b>${g.d.name}</b>${g.label ? `<small>${g.label}</small>` : ''}<u>Show on stage</u></span></button>
+    <div class="qty"><button data-a="less" aria-label="One less">${ico('minus')}</button><output aria-label="How many">${g.list.length}</output><button data-a="more" aria-label="One more">${ico('plus')}</button><button data-a="drop" class="del" aria-label="Remove all ${g.d.name}">${ico('bin')}</button></div></div>`).join('')
+    : '<p class="empty">Your stage is empty. Pick a look, or add gear.</p>') + '<button class="more" data-a="add">+ Add more gear</button>';
   $('#tabn').textContent = items.length ? `(${items.length})` : '';
   let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity, maxY = 0;
   for (const it of items) {
@@ -798,6 +803,21 @@ function refresh() {
   summaryText = rows.length ? 'Stage builder setup:\n' + rows.map(([k, n]) => { const [name, o] = k.split('|'); return `- ${n} x ${name}${o ? ` (${o})` : ''}`; }).join('\n') + `\nFootprint about ${w} ft wide x ${dd} ft deep, tallest point ${hh} ft.` : '';
 }
 let summaryText = '';
+function focusOn(it) { // swing the camera to an item, keeping the current viewing angle
+  const t = V(it.x, baseY(it) + it.h / 2, it.z), off = camera.position.clone().sub(controls.target);
+  off.setLength(THREE.MathUtils.clamp(Math.max(it.box.getSize(new THREE.Vector3()).length() * 2.6, 3.2), controls.minDistance, controls.maxDistance));
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p: t.clone().add(off), t, s: performance.now() };
+}
+$('#list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  if (b.dataset.a === 'add') { paneOn = 'gear'; showPane('gear'); return; }
+  const g = groups[+b.closest('[data-g]').dataset.g]; if (!g) return;
+  const last = g.list.filter((it) => !items.some((c) => c.on === it)).pop() || g.list[g.list.length - 1];
+  if (b.dataset.a === 'show') { select(last); focusOn(last); if (PHONE.matches) sheet(false); return; }
+  if (b.dataset.a === 'more') { const n = create(g.d.id, JSON.parse(JSON.stringify(g.o))); n.r = last.r; const [x, z] = freeSpot(last.x + 0.8, last.z); n.x = x; n.z = z; settle(n); place(); applyMood(); commit(); hint(`Added another ${g.d.name}.`); }
+  if (b.dataset.a === 'less') { remove(last); place(); commit(); hint(`Removed one ${g.d.name}. Undo brings it back.`); }
+  if (b.dataset.a === 'drop') { g.list.slice().forEach(remove); place(); commit(); hint(`Removed every ${g.d.name}. Undo brings them back.`); }
+});
 
 /* ---------- pointer: pick and drag ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
