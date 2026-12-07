@@ -181,11 +181,13 @@ html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;obj
 html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [data-stagera-fallback="rentals"]{display:none !important}
 @media (max-width:900px){.e-rent{grid-template-columns:1fr}.e-rent-3d{min-height:340px}}
 /* Intro: the section right after the full-screen hero. Starts on the hero's black and settles into the page. */
-.e-intro{position:relative;padding:clamp(64px,8vw,120px) 0 clamp(8px,2vw,24px);background:linear-gradient(180deg,#000 0,rgba(10,10,10,.9) clamp(120px,16vw,240px),rgba(10,10,10,.72) 80%,rgba(10,10,10,0) 100%)}
+.e-intro{position:relative;padding:clamp(40px,6vw,96px) 0 clamp(8px,2vw,24px);background:linear-gradient(180deg,#000 0,rgba(10,10,10,.9) clamp(120px,16vw,240px),rgba(10,10,10,.72) 80%,rgba(10,10,10,0) 100%)}
 .e-intro-in{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,40px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "copy";gap:clamp(24px,4vw,40px)}
-.e-intro-head{grid-area:head}
-.e-intro-title{margin:0;font-weight:900;font-size:clamp(44px,6.2vw,104px);line-height:.92;color:#F4F2EC;max-width:12ch}
-.e-intro-chip{display:inline-block;vertical-align:-.04em;width:1.45em;height:.7em;border-radius:var(--r-sm);overflow:hidden}
+.e-intro-head{grid-area:head;min-width:0}
+/* Two set lines ("We build the night" / photo chip + "you remember."), sized so line 1 fills the column on every screen. */
+.e-intro-title{margin:0;font-weight:900;font-size:clamp(36px,12vw,64px);line-height:.9;letter-spacing:-.005em;color:#F4F2EC}
+.e-intro-line{display:block}
+.e-intro-chip{display:inline-block;vertical-align:baseline;width:1.5em;height:.72em;margin-right:.14em;border-radius:var(--r-sm);overflow:hidden;background:#1A1A1A}
 .e-intro-chip video{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
 .e-intro-photo{grid-area:photo;margin:0;position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:3/2;background:#141414}
 .e-intro-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
@@ -195,9 +197,10 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
 .e-intro-copy p{margin:0;max-width:34em;font-size:clamp(17px,1.35vw,21px);line-height:1.6;color:#E4E2DC}
 .e-intro-ctas{display:flex;flex-wrap:wrap;gap:10px}
 @media (min-width:900px){
-  .e-intro-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"head photo" "copy photo";column-gap:clamp(40px,5vw,88px);row-gap:clamp(24px,3vw,40px);align-items:end}
-  .e-intro-head{align-self:end}
-  .e-intro-copy{align-self:start}
+  .e-intro-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"head photo" "copy photo";grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,88px);row-gap:clamp(32px,4vw,56px)}
+  .e-intro-head{align-self:start;padding-top:clamp(8px,1.5vw,24px)}
+  .e-intro-title{font-size:min(6.6vw,96px)}
+  .e-intro-copy{align-self:end}
   .e-intro-photo{aspect-ratio:4/5}
   .e-intro-photo img{object-position:52% 40%}
 }
@@ -284,7 +287,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
   <section id="intro" class="e-intro" aria-labelledby="intro-title">
     <div class="e-intro-in">
       <div class="e-intro-head" data-fx="up">
-        <h2 id="intro-title" class="e-disp e-intro-title">We build the <span class="e-intro-chip" aria-hidden="true"><video src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoplay muted loop playsinline></video></span> night you remember<span style="color: #E8501E">.</span></h2>
+        <h2 id="intro-title" class="e-disp e-intro-title" data-ea-avoid=""><span class="e-intro-line">We build the night</span> <span class="e-intro-line"><span class="e-intro-chip" aria-hidden="true"><video src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoplay muted loop playsinline></video></span>you remember<span style="color: #E8501E">.</span></span></h2>
       </div>
       <figure data-fx="media" class="e-intro-photo">
         <img class="rv-px" src="/assets/img/duo-hero.webp" alt="Dom and Tim, the founders of Evo Live Pro, standing in front of road cases and line array speakers">
@@ -662,7 +665,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
   <section id="intro" class="e-intro" aria-labelledby="intro-title">
     <div class="e-intro-in">
       <div class="e-intro-head" data-fx="up">
-        <h2 id="intro-title" class="e-disp e-intro-title">We build the <span class="e-intro-chip" aria-hidden="true"><video src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" ref="{{ videoRef }}"></video></span> night you remember<span style="color: {{ accent }}">.</span></h2>
+        <h2 id="intro-title" class="e-disp e-intro-title" data-ea-avoid=""><span class="e-intro-line">We build the night</span> <span class="e-intro-line"><span class="e-intro-chip" aria-hidden="true"><video src="/assets/img/clouds.mp4" poster="/assets/img/clouds-poster.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" ref="{{ videoRef }}"></video></span>you remember<span style="color: {{ accent }}">.</span></span></h2>
       </div>
       <figure data-fx="media" class="e-intro-photo">
         <img class="rv-px" src="/assets/img/duo-hero.webp" alt="Dom and Tim, the founders of Evo Live Pro, standing in front of road cases and line array speakers">

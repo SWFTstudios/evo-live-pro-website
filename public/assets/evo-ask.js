@@ -96,7 +96,14 @@
     function onScroll() {
       var book = document.getElementById('book') || document.getElementById('quote');
       var nearForm = book && book.getBoundingClientRect().top < (window.innerHeight || 800) * 0.6 && book.getBoundingClientRect().bottom > 0;
-      pill.classList.toggle('is-on', window.scrollY > 160 && !nearForm);
+      // Also step aside while a big headline marked data-ea-avoid sits in the strip the pill covers.
+      var vh = window.innerHeight || 800, band = vh - 96, covering = false;
+      var av = document.querySelectorAll('[data-ea-avoid]');
+      for (var i = 0; i < av.length; i++) {
+        var r = av[i].getBoundingClientRect();
+        if (r.bottom > band && r.top < vh) { covering = true; break; }
+      }
+      pill.classList.toggle('is-on', window.scrollY > 160 && !nearForm && !covering);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
