@@ -137,4 +137,8 @@
   });
 
   window.EvoGallery = { open: open, events: EVENTS };
+
+  // /?setup=<slug>#work (links from the site search) opens that setup's photos.
+  var want = /[?&]setup=([a-z0-9-]+)/.exec(location.search);
+  if (want) setTimeout(function () { open(want[1], document.querySelector('[data-event="' + want[1] + '"]')); }, 600);
 })();

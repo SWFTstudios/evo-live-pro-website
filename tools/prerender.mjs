@@ -10,7 +10,7 @@ const dir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'pu
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const files = args.filter(a => !a.startsWith('--'));
-const pages = files.length ? files : ['index.html', 'about.html', 'rentals.html', 'events.html', 'photos.html', 'contact.html'];
+const pages = files.length ? files : ['index.html', 'about.html', 'rentals.html', 'events.html', 'photos.html', 'contact.html', 'search.html'];
 const stub = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : stub), apply: () => stub, construct: () => stub });
 let changed = 0;
 for (const f of pages) {
