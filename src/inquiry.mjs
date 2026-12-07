@@ -1,4 +1,6 @@
-// Website inquiry -> Stagera. Validates a booking-form submission, then creates the client and an
+import { emailConfigured, sendInquiryEmail, SOURCES } from './notify.mjs';
+
+// Website inquiry -> Stagera and/or a notification email (see notify.mjs). Validates a booking-form submission, then creates the client and an
 // inquiry job in Stagera (two calls, in order, each with its own Idempotency-Key derived from the
 // submission id so a retried submission replays instead of creating duplicates).
 
@@ -167,19 +169,35 @@ export async function handleInquiry(request, env = {}, { fetchFn = fetch, log = 
   const v = validate(body);
   if (!v.ok) return json(422, { ok: false, message: 'Check the highlighted fields.', errors: v.errors });
 
-  if (!env.STAGERA_API_KEY) {
-    log.error('inquiry not sent: STAGERA_API_KEY is not set');
+  const toStagera = !!env.STAGERA_API_KEY;
+  const toEmail = emailConfigured(env);
+  if (!toStagera && !toEmail) {
+    log.error('inquiry not sent: neither STAGERA_API_KEY nor the EMAIL binding with INQUIRY_TO/INQUIRY_FROM is set');
     return json(503, { ok: false, message: SORRY });
   }
 
   const submissionId = ID_RE.test(str(body.submission_id)) ? str(body.submission_id) : crypto.randomUUID();
-  try {
-    const r = await createInquiry(v.data, submissionId, { apiKey: env.STAGERA_API_KEY, baseUrl: env.STAGERA_API_BASE || DEFAULT_BASE, fetchFn });
-    log.info && log.info('inquiry created in Stagera', { eventId: r.eventId });
-    return json(200, { ok: true });
-  } catch (e) {
-    // No personal details in logs: just where it failed and Stagera's code and request id.
-    log.error('inquiry failed', { step: e.step, status: e.status, code: e.code, requestId: e.requestId });
-    return json(502, { ok: false, message: SORRY });
+  const source = SOURCES.includes(str(body.source)) ? str(body.source) : 'booking-form';
+
+  // Both run at once. The inquiry counts as received if either one lands, so a Stagera outage
+  // still gets the lead to the inbox (and the reverse).
+  const [stagera, email] = await Promise.allSettled([
+    toStagera
+      ? createInquiry(v.data, submissionId, { apiKey: env.STAGERA_API_KEY, baseUrl: env.STAGERA_API_BASE || DEFAULT_BASE, fetchFn })
+      : Promise.resolve(null),
+    toEmail ? sendInquiryEmail(env, v.data, { source, submissionId }) : Promise.resolve(null)
+  ]);
+
+  // No personal details in logs: just where it failed and the service's code and request id.
+  if (toStagera) {
+    if (stagera.status === 'fulfilled') log.info && log.info('inquiry created in Stagera', { eventId: stagera.value.eventId });
+    else { const e = stagera.reason || {}; log.error('inquiry failed', { step: e.step, status: e.status, code: e.code, requestId: e.requestId }); }
   }
+  if (toEmail) {
+    if (email.status === 'fulfilled') log.info && log.info('inquiry email sent', { kind: email.value.kind, messageId: email.value.messageId });
+    else { const e = email.reason || {}; log.error('inquiry email failed', { code: e.code || (e.name === 'TypeError' ? 'type_error' : 'unknown') }); }
+  }
+
+  const landed = (toStagera && stagera.status === 'fulfilled') || (toEmail && email.status === 'fulfilled');
+  return landed ? json(200, { ok: true }) : json(502, { ok: false, message: SORRY });
 }
