@@ -28,7 +28,7 @@
   html.setAttribute('data-page', page);
 
   /* ------------------------------------------------------------------ tones */
-  // Each tone is three colors. Blue to orange comes from Tim's card; champagne is the wedding accent.
+  // Each tone is three colors. Blue to orange comes from Tim's card; weddings use mono now (no gold, Dec 2026).
   var TONES = {
     aurora:    [[0.13, 0.78, 1.00], [0.91, 0.31, 0.12], [0.17, 0.27, 1.00]],
     ember:     [[0.91, 0.31, 0.12], [1.00, 0.55, 0.20], [0.45, 0.10, 0.04]],
@@ -37,8 +37,8 @@
     mono:      [[0.35, 0.35, 0.38], [0.20, 0.22, 0.30], [0.12, 0.12, 0.14]]
   };
   var PAGE_TONES = {
-    home: { hero: 'aurora', intro: 'ember', services: 'night', work: 'ember', events: 'champagne', reviews: 'night', book: 'ember' },
-    events: { weddings: 'champagne', corporate: 'night', live: 'ember', private: 'aurora', packages: 'champagne', alacarte: 'ember', venues: 'night' },
+    home: { hero: 'aurora', intro: 'ember', services: 'night', work: 'ember', events: 'mono', reviews: 'night', book: 'ember' },
+    events: { weddings: 'mono', corporate: 'night', live: 'ember', private: 'aurora', packages: 'mono', alacarte: 'ember', venues: 'night' },
     rentals: { 'stage-builder': 'night', catalog: 'ember', packages: 'aurora' },
     about: { origins: 'ember', crew: 'aurora', capabilities: 'night' }
   };
