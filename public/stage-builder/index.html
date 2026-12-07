@@ -55,6 +55,8 @@ aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color
 .pane.off{display:none}
 .ph{padding:16px 18px 8px}
 .ph h2{margin:0;font:800 26px/1.05 'Big Shoulders Display',Impact,sans-serif}
+.ph h2 .badge{font:600 13px/1 Inter,system-ui,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#0a0a0a;display:inline-grid;place-items:center;margin-right:10px;vertical-align:4px}
+.scrim{display:none}
 .ph p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .looks{display:grid;gap:10px;padding:8px 12px 24px}
 .look{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:var(--r-lg);border:1px solid var(--line2);background:var(--card);text-align:left}
@@ -166,7 +168,12 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   html.sheet #left:not(.off),html.sheet #setup:not(.off){display:flex!important}
   @keyframes up{from{transform:translateY(40px);opacity:0}}
   #left .steps{display:none}
-  .shut{display:flex;position:sticky;top:0;z-index:4;width:100%;height:40px;align-items:center;justify-content:center;gap:8px;border:0;background:var(--panel);color:var(--mute);font-size:13px;flex:none}
+  .scrim{grid-area:s;z-index:4;background:rgba(0,0,0,.35);border:0;padding:0;margin:0;-webkit-tap-highlight-color:transparent}
+  html.sheet .scrim{display:block}
+  .ph h2 .badge{display:none}
+  aside.drag{animation:none;transition:none}
+  aside.back{transition:transform .2s ease}
+  .shut{touch-action:none;cursor:grab;display:flex;position:sticky;top:0;z-index:4;width:100%;height:40px;align-items:center;justify-content:center;gap:8px;border:0;background:var(--panel);color:var(--mute);font-size:13px;flex:none}
   .shut::before{content:"";width:40px;height:5px;border-radius:5px;background:#3a3a3a}
   .ph{padding:2px 16px 6px}.ph h2{font-size:22px}
   #setup{max-height:88%;overflow:auto}
@@ -244,6 +251,8 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
     <div class="hint" id="hint">Tap any piece to move it. Use the buttons to look around.</div>
   </main>
 
+  <button class="scrim" id="scrim" type="button" aria-label="Close the panel and show the stage" tabindex="-1"></button>
+
   <nav class="tabs" id="tabs" role="group" aria-label="Sections">
     <button class="chip" data-t="looks" aria-pressed="true">Looks</button>
     <button class="chip" data-t="gear" aria-pressed="false">Add gear</button>
@@ -252,7 +261,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 
   <aside id="setup">
     <button class="shut" type="button">Show the stage</button>
-    <div class="ph"><h2><span style="color:var(--accent)">3</span> Your package</h2><p>Everything on your stage. Change amounts here, or tap an item to see it and move it.</p></div>
+    <div class="ph"><h2><i class="badge" aria-hidden="true">3</i>Your package</h2><p>Everything on your stage. Change amounts here, or tap an item to see it and move it.</p></div>
     <div class="list" id="list"></div>
     <div class="stats" id="stats"></div>
     <div class="cta">
