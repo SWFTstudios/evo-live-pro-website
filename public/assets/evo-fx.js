@@ -479,13 +479,15 @@
       var bgword = h.querySelector('.fx-hero-word');
       if (bgword) own(bgword);
       if (!reduce) {
-        var tl = gsap.timeline({ delay: 0.6 });
+        // With the logo intro playing, start as its panels lift (about 1.5s after first paint).
+        var introOn = document.documentElement.classList.contains('fx-intro');
+        var tl = gsap.timeline({ delay: introOn ? Math.max(0.2, 1.5 - performance.now() / 1000) : 0.6 });
         tl.from(media, { scale: 1.25, duration: 2.4, ease: 'expo.out' }, 0);
         if (bgword) tl.from(bgword, { yPercent: 40, opacity: 0, duration: 1.8, ease: 'expo.out' }, 0.2);
         if (slide) tl.add(heroText(slide), 0.35);
         var sw = h.querySelector('.e-switch'); if (sw) { own(sw); tl.from(sw, { y: 30, opacity: 0, duration: 1, ease: 'expo.out' }, 0.9); }
         var cue = h.querySelector('.fx-cue'); if (cue) { own(cue); tl.from(cue, { opacity: 0, duration: 1 }, 1.4); }
-        // Scroll away: the video drifts and the copy lifts out.
+        // Scroll away: the photos drift and the copy lifts out.
         gsap.to(media, { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
         gsap.to(body, { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'center center', end: 'bottom top', scrub: true } });
         if (bgword) gsap.to(bgword, { xPercent: -12, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });

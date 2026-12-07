@@ -146,9 +146,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=3">
-<link rel="stylesheet" href="/assets/evo-fx.css?v=5">
+<link rel="stylesheet" href="/assets/evo-fx.css?v=6">
+<link rel="preload" as="image" href="/assets/img/logo-wordmark.png">
+<script>(function(){try{var d=document.documentElement;if(!sessionStorage.getItem('evoIntro')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('fx-intro','fx-nowipe');sessionStorage.setItem('evoIntro','1');setTimeout(function(){d.classList.remove('fx-intro');var e=document.getElementById('fx-intro');if(e)e.remove();},2600);}}catch(e){}})();</script>
 </head>
 <body>
+<div id="fx-intro" aria-hidden="true"><div class="fx-in-ember"></div><div class="fx-in-black"><div class="fx-in-mark"><img src="/assets/img/logo-wordmark.png" alt=""><div class="fx-in-sheen"></div><i class="fx-in-line"></i></div></div></div>
 <div id="dc-root">
 
 <div id="top" style="background: #0A0A0A; color: #EDEBE6; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
@@ -1779,6 +1782,6 @@ class Component extends DCLogic {
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=5" defer></script>
+<script src="/assets/evo-fx.js?v=6" defer></script>
 </body>
 </html>

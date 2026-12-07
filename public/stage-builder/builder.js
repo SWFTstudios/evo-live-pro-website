@@ -967,7 +967,7 @@ form.addEventListener('submit', async (e) => {
   const F = ['name', 'email', 'phone', 'company', 'event_type', 'event_name', 'start_date', 'end_date', 'start_time', 'end_time', 'venue', 'venue_address', 'guests', 'budget', 'notes', 'website'];
   const data = {}; F.forEach((k) => { const el = form.elements.namedItem(k); data[k] = el ? String(el.value || '') : ''; });
   data.event_name = 'Stage builder order ' + orderRef();
-  data.submission_id = subId; data.elapsed_ms = Date.now() - opened;
+  data.submission_id = subId; data.elapsed_ms = Date.now() - opened; data.source = 'stage-builder';
   const btn = $('#qsend'); btn.disabled = true; btn.textContent = 'Sending...';
   try {
     const res = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
