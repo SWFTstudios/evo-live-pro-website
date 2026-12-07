@@ -120,10 +120,11 @@ html.fx.fx-hdr-hide:not(.fx-mega-open) [style*="position: sticky; top: 65px"]{to
 .e-sb-steps li span:first-child{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#22C7FF;min-width:26px}
 @media (max-width:960px){.e-sb{grid-template-columns:1fr}}
 
-/* live builder (when /stage-builder/ is deployed) */
-html.fx-builder-live .e-sb{grid-template-columns:1fr}
-html.fx-builder-live .e-sb-stage{aspect-ratio:auto;height:min(80vh,860px);min-height:520px}
-html.fx-builder-live .e-sb-tag{display:none}
+/* builder preview: links to the full-page builder at /stage-builder/ */
+.e-sb-open{position:absolute;inset:0;display:block;color:inherit;text-decoration:none}
+.e-sb-open img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.e-sb-open:hover img{transform:scale(1.03)}
+.e-sb-go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:14px 22px;border-radius:14px;background:#E8501E;color:#0A0A0A;font:700 15px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 12px 40px rgba(232,80,30,.35)}
 
 /* intro: logo draws in, then two panels lift to reveal the page (once per session) */
 #fx-intro{display:none}
