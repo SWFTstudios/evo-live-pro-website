@@ -227,11 +227,16 @@ function humpter(withScreen) { // Humpter B3 performance console (approx. 66" x 
   const front = box(W - 0.12, H - 0.12, 0.04, M.glass, 0, 0.02, 0); front.position.z = D / 2 - 0.06; front.rotation.x = -0.12; g.add(front);
   const strip = new THREE.Mesh(new THREE.BoxGeometry(W, 0.018, 0.02), lensMat('#E8501E')); strip.position.set(0, H - 0.06, D / 2 + 0.005); g.add(strip);
   const base = new THREE.Mesh(new THREE.BoxGeometry(W, 0.018, 0.02), strip.material); base.position.set(0, 0.03, D / 2 - 0.02); g.add(base);
+  let panel = null;
   if (withScreen) {
     const s = new THREE.Mesh(new THREE.PlaneGeometry(1.11, 0.62), new THREE.MeshBasicMaterial({ map: LEDTEX }));
     s.position.set(0, 0.5, D / 2 - 0.035); s.rotation.x = -0.12; g.add(s);
+  } else { // no screen: the acrylic front is backlit in the show colour, so it never reads as a dead screen
+    panel = new THREE.MeshBasicMaterial({ map: washTexture(), transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.16, H - 0.16), panel); p.raycast = noPick;
+    p.position.set(0, (H - 0.12) / 2 + 0.02, D / 2 - 0.035); p.rotation.x = -0.12; g.add(p);
   }
-  g.userData.fixture = { lenses: [strip.material], beams: [], kind: 'strip' };
+  g.userData.fixture = { lenses: [strip.material], beams: [], kind: 'strip', panel };
   return g;
 }
 function portableBooth(white) {
@@ -856,11 +861,12 @@ function applyMood() {
   for (const it of items) {
     const f = it.g.userData.fixture; if (!f) continue;
     const col = new THREE.Color(f.warm ? '#ffb347' : mood.c[i++ % mood.c.length]);
-    f.lenses.forEach((m) => m.color.copy(col).multiplyScalar(show ? 3 : 0.6));
-    f.beams.forEach((b) => { b.material.uniforms.uColor.value.copy(col); b.visible = show; });
-    if (f.mats) f.mats.forEach((m) => { m.color.set(mood.c[0]); m.visible = show; });
-    if (f.scrim) f.scrim.emissive.copy(col).multiplyScalar(show ? 0.35 : 0);
-    if (f.wash) { f.wash.material.color.copy(col); f.wash.visible = show && f.washK > 0; f.wash.material.opacity = 0.85 * (f.washK || 0); }
+    f.lenses.forEach((m) => m.color.copy(col).multiplyScalar(show ? 3 : 2.4));
+    f.beams.forEach((b) => { b.material.uniforms.uColor.value.copy(col); b.visible = true; });
+    if (f.mats) f.mats.forEach((m) => { m.color.set(mood.c[0]); m.visible = true; });
+    if (f.scrim) f.scrim.emissive.copy(col).multiplyScalar(show ? 0.35 : 0.25);
+    if (f.panel) f.panel.color.copy(col).multiplyScalar(show ? 0.9 : 0.6);
+    if (f.wash) { f.wash.material.color.copy(col); f.wash.visible = f.washK > 0; f.wash.material.opacity = 0.85 * (f.washK || 0); }
   }
   glow.material.uniforms.uC.value.set(mood.c[0]);
 }
@@ -953,26 +959,25 @@ function tick() {
   if (fly) { const k = Math.min(1, (performance.now() - fly.s) / 900), e = 1 - (1 - k) ** 3; camera.position.lerpVectors(fly.p0, fly.p, e); controls.target.lerpVectors(fly.t0, fly.t, e); if (k >= 1) fly = null; }
   controls.update();
   const hazers = items.filter((i) => i.id === 'hazer').length;
-  HAZE.value += ((hazers ? 1.15 : 0.7) - HAZE.value) * 0.05;
+  HAZE.value += ((hazers ? 1.15 : 0.7) * (show ? 1 : 0.75) - HAZE.value) * 0.05;
   const gOp = drag || !show || controls.getPolarAngle() < 0.5 ? 0.55 : 0; g1.material.opacity += (gOp * 0.6 - g1.material.opacity) * 0.15; g5.material.opacity += (gOp - g5.material.opacity) * 0.15;
   if (frame++ % 2 === 0) drawLED(t);
   const mv = REDUCED ? 0 : 1;
   items.forEach((it, n) => {
     const f = it.g.userData.fixture; if (!f) return; const ph = n * 0.9;
     if (f.pan) {
-      if (show) { f.pan.rotation.y = Math.sin(t * 0.45 + ph) * 0.9 * mv; f.tilt.rotation.x = (0.15 + Math.sin(t * 0.7 + ph * 1.3) * 0.45) * mv - (mv ? 0 : 0.3); }
-      else { f.pan.rotation.y = 0; f.tilt.rotation.x = -0.3; }
+      f.pan.rotation.y = Math.sin(t * 0.45 + ph) * 0.9 * mv; f.tilt.rotation.x = (0.15 + Math.sin(t * 0.7 + ph * 1.3) * 0.45) * mv - (mv ? 0 : 0.3);
     }
-    if (f.kind === 'hex' && show) f.lenses.forEach((m, i) => { const k = 1.5 + 1.8 * (0.5 + 0.5 * Math.sin(t * 3 - i * 0.9)) * mv; m.color.set('#ffb347').multiplyScalar(k); });
-    if (f.kind === 'strobe') { const on = show && mv && Math.sin(t * 2.2 + ph) > 0.93 && (frame % 4 < 2); f.lenses[0].color.setScalar(on ? 6 : show ? 0.35 : 0.2); }
+    if (f.kind === 'hex') f.lenses.forEach((m, i) => { const k = 1.5 + 1.8 * (0.5 + 0.5 * Math.sin(t * 3 - i * 0.9)) * mv; m.color.set('#ffb347').multiplyScalar(k); });
+    if (f.kind === 'strobe') { const on = mv && Math.sin(t * 2.2 + ph) > 0.93 && (frame % 4 < 2); f.lenses[0].color.setScalar(on ? 6 : 0.35); }
     if (f.kind === 'laser') { f.fan.rotation.y = Math.sin(t * 0.8 + ph) * 0.6 * mv; f.fan.rotation.x = -0.12 + Math.sin(t * 0.5) * 0.08 * mv; }
-    if (f.kind === 'co2') { const c = ((t + ph) % 7) / 7, on = show && c < 0.18; f.plume.visible = on; if (on) { const k = c / 0.18; f.plume.scale.set(0.6 + k, Math.min(1, k * 3), 0.6 + k); f.plume.material.uniforms.uI.value = 1.3 * (1 - k); } }
+    if (f.kind === 'co2') { const c = ((t + ph) % 7) / 7, on = c < 0.18; f.plume.visible = on; if (on) { const k = c / 0.18; f.plume.scale.set(0.6 + k, Math.min(1, k * 3), 0.6 + k); f.plume.material.uniforms.uI.value = 1.3 * (1 - k); } }
     if (f.kind === 'spark') {
-      f.pts.visible = show; if (show) { const a = f.pts.geometry.attributes.position; for (let i = 0; i < f.seeds.length; i++) { const s = f.seeds[i], life = (t * 0.9 + s * 3) % 1.1, v = 6.6 + s * 0.8, ang = s * 40; const y = v * life - 4.9 * life * life; a.setXYZ(i, Math.cos(ang) * life * 0.18 * s, Math.max(0, y), Math.sin(ang) * life * 0.18 * s); } a.needsUpdate = true; }
+      f.pts.visible = true; { const a = f.pts.geometry.attributes.position; for (let i = 0; i < f.seeds.length; i++) { const s = f.seeds[i], life = (t * 0.9 + s * 3) % 1.1, v = 6.6 + s * 0.8, ang = s * 40; const y = v * life - 4.9 * life * life; a.setXYZ(i, Math.cos(ang) * life * 0.18 * s, Math.max(0, y), Math.sin(ang) * life * 0.18 * s); } a.needsUpdate = true; }
     }
-    if (f.kind === 'fog') f.layers.forEach((l, i) => { l.visible = show; l.material.map.offset.set(t * 0.01 * (i + 1) * mv, t * 0.006 * mv); });
+    if (f.kind === 'fog') f.layers.forEach((l, i) => { l.visible = true; l.material.map.offset.set(t * 0.01 * (i + 1) * mv, t * 0.006 * mv); });
     if (f.kind === 'disco') f.ball.rotation.y = t * 0.3 * mv;
-    if (f.wash && show) f.wash.material.opacity = 0.85 * (f.washK || 0);
+    if (f.wash) f.wash.material.opacity = 0.85 * (f.washK || 0);
   });
   candles.forEach((c, i) => { c.scale.y = 1 + Math.sin(t * 9 + i * 1.7) * 0.06 * mv; });
   composer.render(); requestAnimationFrame(tick);
