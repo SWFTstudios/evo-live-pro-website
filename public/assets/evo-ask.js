@@ -10,7 +10,7 @@
     ['DJ', 'Service', 'Open format DJs and MCs', '/#services', 'dj music mc wedding'],
     ['Production', 'Service', 'Lighting, rigging, line arrays, FX', '/#services', 'production lighting rigging truss'],
     ['AV installs', 'Service', 'LED walls, displays, playback', '/#services', 'install av led screens'],
-    ['The Index', 'Work', 'Every event and the gear behind it', '/#work', 'work portfolio events prom nba club festival sweet 16 kearny new year'],
+    ['Our Setups', 'Work', 'Every event and the gear behind it', '/#work', 'setups index work portfolio events prom nba club festival sweet 16 kearny new year'],
     ['Reviews', 'Clients', 'What people said', '/#reviews', 'reviews testimonials'],
     ['About Us', 'Page', 'Origins, capabilities, Tim & Dom', '/about', 'about founders team tim dom story'],
     ['Tim & Dom', 'Crew', 'The two people behind Evo', '/about#crew', 'crew founders team tim dom'],
@@ -31,7 +31,7 @@
     ['Contact Us', 'Page', 'Email, warehouse, booking form', '/contact', 'contact email address lyndhurst info'],
     ['Book Your Date', 'Contact', 'Date, venue, guests, budget', '/contact#book', 'book booking date availability quote price']
   ];
-  var POPULAR = ['The Index', 'Wedding Packages', 'Rental Catalog', 'Tim & Dom', 'Book Your Date'];
+  var POPULAR = ['Our Setups', 'Wedding Packages', 'Rental Catalog', 'Tim & Dom', 'Book Your Date'];
 
   var ICON_CHAT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>';
   var ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
