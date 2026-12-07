@@ -930,7 +930,24 @@ $('#tabs').addEventListener('click', (e) => {
   if (open && paneOn === b.dataset.t) return sheet(false);
   paneOn = b.dataset.t; showPane(paneOn); sheet(true);
 });
-document.querySelectorAll('.shut').forEach((b) => b.addEventListener('click', () => sheet(false)));
+let dragged = false;
+document.querySelectorAll('.shut').forEach((b) => b.addEventListener('click', () => { if (dragged) { dragged = false; return; } sheet(false); }));
+$('#scrim').addEventListener('click', () => sheet(false)); // tap the stage above the panel to close it
+// Swipe the panel down by its handle (or its heading) to close it; a short drag springs back.
+document.querySelectorAll('#left, #setup').forEach((panel) => {
+  let y0 = null, dy = 0;
+  panel.addEventListener('pointerdown', (e) => {
+    if (!PHONE.matches || !e.target.closest('.shut, .ph') || e.target.closest('button:not(.shut), input, a')) return;
+    y0 = e.clientY; dy = 0; dragged = false; panel.classList.add('drag'); panel.classList.remove('back'); try { panel.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  panel.addEventListener('pointermove', (e) => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = `translateY(${dy}px)`; });
+  const end = () => {
+    if (y0 == null) return; y0 = null; panel.classList.remove('drag');
+    if (dy > 70) { panel.style.transform = ''; sheet(false); return; }
+    panel.classList.add('back'); panel.style.transform = ''; dragged = dy > 4;
+  };
+  panel.addEventListener('pointerup', end); panel.addEventListener('pointercancel', end);
+});
 $('#roomT').addEventListener('click', () => { setVenue(venue === 'ballroom' ? 'dark' : 'ballroom'); hint(venue === 'ballroom' ? 'Ballroom' : 'Dark stage'); });
 $('#lightT').addEventListener('click', () => { setShow(!show); hint(show ? 'Show lights' : 'Room lights up'); });
 if (PHONE.matches) $('#setup').classList.add('off');

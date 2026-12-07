@@ -159,3 +159,6 @@ html.fx-intro #fx-intro{display:block;position:fixed;inset:0;z-index:2000;pointe
 .fx-show img:nth-child(4){animation-delay:19.8s}
 @keyframes fxShow{0%{opacity:0;transform:scale(1.14)}6%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1.02)}100%{opacity:0;transform:scale(1.02)}}
 @media (prefers-reduced-motion:reduce){.fx-show img{animation:none}.fx-show img:first-child{opacity:1}}
+
+/* Visually hidden, still read by search engines and screen readers */
+.e-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
