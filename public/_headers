@@ -1,0 +1,23 @@
+# Cloudflare static asset headers (not applied to Worker responses such as /api/inquiry).
+
+# Keep the workers.dev staging and preview URLs out of search results. The real domain
+# (evolivepro.com) has no such header, so Google can index it.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Photos, gear cutouts and vendored libraries change rarely: let browsers reuse them for a day
+# and refresh in the background for a week. Pages themselves are always revalidated.
+/assets/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/gear/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/assets/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/stage-builder/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
