@@ -1,3 +1,5 @@
+/* radius scale: rounded rectangles only, no pills (Dec 2026) */
+:root{--r-sm:.5rem;--r-md:.75rem;--r-lg:1rem;--r-xl:1.5rem}
 /* Evo Live Pro motion layer. Loaded on every page with evo-fx.js.
    Everything here is scoped to html.fx (set by evo-fx.js once GSAP is ready), so the
    site still looks right if the script never runs. */
@@ -29,6 +31,7 @@
 @keyframes fxGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 html.fx #dc-root{position:relative;z-index:1}
 html.fx #top{background:transparent !important}
+html.fx #top.host-page{background:#F3EFE7 !important}
 
 /* ---------- scroll progress ---------- */
 .fx-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:90;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
@@ -57,15 +60,15 @@ html.fx-overlay-hdr.fx-at-top #dc-root > #top > header::before{content:"";positi
 .fx-mega-label a{color:#EDEBE6;text-decoration:none;letter-spacing:.08em}
 .fx-mega-label a:hover{color:var(--fx-ember)}
 .fx-mega-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.fx-tile{position:relative;display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 14px 10px 10px;border-radius:16px;text-decoration:none;color:#EDEBE6;
+.fx-tile{position:relative;display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 14px 10px 10px;border-radius:var(--r-lg);text-decoration:none;color:#EDEBE6;
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:background-color .25s ease,border-color .25s ease,transform .35s var(--fx-ease)}
 .fx-tile:hover,.fx-tile:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);transform:translateY(-2px)}
-.fx-tile img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:radial-gradient(circle at 50% 60%,#262626,#111);flex:0 0 auto;filter:none !important}
+.fx-tile img{width:52px;height:52px;object-fit:contain;border-radius:var(--r-md);background:radial-gradient(circle at 50% 60%,#262626,#111);flex:0 0 auto;filter:none !important}
 .fx-tile b{display:block;font:700 15px/1.2 Inter,system-ui,sans-serif}
 .fx-tile small{display:block;margin-top:3px;font:500 12px/1.35 Inter,system-ui,sans-serif;color:#8A8A86}
-.fx-tile .fx-tile-dot{position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:9px;background:var(--fx-ember);opacity:0;transition:opacity .25s ease}
+.fx-tile .fx-tile-dot{position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:var(--r-sm);background:var(--fx-ember);opacity:0;transition:opacity .25s ease}
 .fx-tile:hover .fx-tile-dot{opacity:1}
-.fx-feature{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:22px;border-radius:20px;overflow:hidden;text-decoration:none;color:#EDEBE6;isolation:isolate;border:1px solid rgba(255,255,255,.1)}
+.fx-feature{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:22px;border-radius:var(--r-xl);overflow:hidden;text-decoration:none;color:#EDEBE6;isolation:isolate;border:1px solid rgba(255,255,255,.1)}
 .fx-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--fx-ease)}
 .fx-feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85))}
 .fx-feature:hover img{transform:scale(1.05)}
@@ -95,7 +98,7 @@ html.fx .e-tk{animation:none !important}
 .fx-spot:hover::after{opacity:1}
 
 /* ---------- Stagera embed slots ---------- */
-.fx-embed-frame{display:block;width:100%;min-height:720px;border:0;border-radius:18px;background:#F3EFE7}
+.fx-embed-frame{display:block;width:100%;min-height:720px;border:0;border-radius:var(--r-lg);background:#F3EFE7}
 
 @media (prefers-reduced-motion:reduce){
   .e-wipe{display:none !important} /* its reveal animation is switched off, so it would cover the page */
@@ -109,11 +112,11 @@ html.fx.fx-hdr-hide:not(.fx-mega-open) [style*="position: sticky; top: 65px"]{to
 
 /* ---------- 3D stage builder teaser (rentals) ---------- */
 .e-sb{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.e-sb-stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:10/7;background:radial-gradient(80% 70% at 50% 100%,#0F1B3A 0%,#070A14 60%,#05060A 100%);border:1px solid #1B2233}
+.e-sb-stage{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:10/7;background:radial-gradient(80% 70% at 50% 100%,#0F1B3A 0%,#070A14 60%,#05060A 100%);border:1px solid #1B2233}
 .e-sb-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(143,227,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,transparent 0%,#000 70%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%)}
 .e-sb-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.e-sb-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(7,10,20,.72);border:1px solid rgba(143,227,255,.25);font:600 12px Inter,system-ui,sans-serif;color:#CFEFFF;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.e-sb-tag i{width:6px;height:6px;border-radius:9px;background:#22C7FF;box-shadow:0 0 10px #22C7FF}
+.e-sb-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:var(--r-md);background:rgba(7,10,20,.72);border:1px solid rgba(143,227,255,.25);font:600 12px Inter,system-ui,sans-serif;color:#CFEFFF;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.e-sb-tag i{width:6px;height:6px;border-radius:var(--r-sm);background:#22C7FF;box-shadow:0 0 10px #22C7FF}
 .e-sb-steps{list-style:none;margin:28px 0 32px;padding:0;display:grid;gap:2px}
 .e-sb-steps li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #1F1F1F;color:#BDBDB8;font-size:16px;line-height:1.5}
 .e-sb-steps li b{color:#EDEBE6;font-weight:700}
