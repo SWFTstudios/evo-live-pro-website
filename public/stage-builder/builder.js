@@ -227,11 +227,16 @@ function humpter(withScreen) { // Humpter B3 performance console (approx. 66" x 
   const front = box(W - 0.12, H - 0.12, 0.04, M.glass, 0, 0.02, 0); front.position.z = D / 2 - 0.06; front.rotation.x = -0.12; g.add(front);
   const strip = new THREE.Mesh(new THREE.BoxGeometry(W, 0.018, 0.02), lensMat('#E8501E')); strip.position.set(0, H - 0.06, D / 2 + 0.005); g.add(strip);
   const base = new THREE.Mesh(new THREE.BoxGeometry(W, 0.018, 0.02), strip.material); base.position.set(0, 0.03, D / 2 - 0.02); g.add(base);
+  let panel = null;
   if (withScreen) {
     const s = new THREE.Mesh(new THREE.PlaneGeometry(1.11, 0.62), new THREE.MeshBasicMaterial({ map: LEDTEX }));
     s.position.set(0, 0.5, D / 2 - 0.035); s.rotation.x = -0.12; g.add(s);
+  } else { // no screen: the acrylic front is backlit in the show colour, so it never reads as a dead screen
+    panel = new THREE.MeshBasicMaterial({ map: washTexture(), transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.16, H - 0.16), panel); p.raycast = noPick;
+    p.position.set(0, (H - 0.12) / 2 + 0.02, D / 2 - 0.035); p.rotation.x = -0.12; g.add(p);
   }
-  g.userData.fixture = { lenses: [strip.material], beams: [], kind: 'strip' };
+  g.userData.fixture = { lenses: [strip.material], beams: [], kind: 'strip', panel };
   return g;
 }
 function portableBooth(white) {
@@ -685,7 +690,7 @@ function outline(it) {
   if (outlineObj) { outlineObj.parent && outlineObj.parent.remove(outlineObj); outlineObj = null; }
   if (!it) return;
   const b = it.box, s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-  outlineObj = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s.x + 0.06, s.y + 0.06, s.z + 0.06)), new THREE.LineBasicMaterial({ color: 0xE8501E, transparent: true, opacity: 0.9, depthTest: false }));
+  outlineObj = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s.x + 0.06, s.y + 0.06, s.z + 0.06)), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthTest: false }));
   outlineObj.position.copy(c); outlineObj.renderOrder = 10; outlineObj.raycast = noPick; outlineObj.userData.fx = true; it.g.add(outlineObj);
 }
 const fmt = (m) => { const i = Math.round(m / IN); return i >= 24 ? `${Math.floor(i / 12)}'${i % 12 ? ` ${i % 12}"` : ''}` : `${i}"`; };
@@ -775,12 +780,17 @@ function renderThumbs() {
 }
 
 /* ---------- summary ---------- */
+let groups = []; // [{ key, d, o, label, list: [items] }] for the package list
+const ICON = { minus: 'M5 12h14', plus: 'M12 5v14M5 12h14', bin: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3' };
+const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 function refresh() {
-  const groups = new Map();
-  for (const it of items) { const k = it.d.name + '|' + optLabel(it.d, it.o); groups.set(k, (groups.get(k) || 0) + 1); }
-  const rows = [...groups].sort((a, b) => b[1] - a[1]);
-  $('#list').innerHTML = rows.length ? rows.map(([k, n]) => { const [name, o] = k.split('|'); return `<div class="row"><span class="n">${n}</span><span>${name}${o ? `<small>${o}</small>` : ''}</span></div>`; }).join('')
-    : '<p class="empty">Your stage is empty. Pick a setup above, or add gear from the left.</p>';
+  const m = new Map();
+  for (const it of items) { const k = it.id + '|' + JSON.stringify(it.o); if (!m.has(k)) m.set(k, { key: k, d: it.d, o: it.o, label: optLabel(it.d, it.o), list: [] }); m.get(k).list.push(it); }
+  groups = [...m.values()].sort((a, b) => b.list.length - a.list.length || a.d.name.localeCompare(b.d.name));
+  const rows = groups.map((g) => [g.d.name + '|' + g.label, g.list.length]);
+  $('#list').innerHTML = (groups.length ? groups.map((g, i) => `<div class="row" data-g="${i}"><button class="who" data-a="show" aria-label="Show ${g.d.name} on the stage"><img alt="" src="${thumbs[g.d.id] || ''}"><span><b>${g.d.name}</b>${g.label ? `<small>${g.label}</small>` : ''}<u>Show on stage</u></span></button>
+    <div class="qty"><button data-a="less" aria-label="One less">${ico('minus')}</button><output aria-label="How many">${g.list.length}</output><button data-a="more" aria-label="One more">${ico('plus')}</button><button data-a="drop" class="del" aria-label="Remove all ${g.d.name}">${ico('bin')}</button></div></div>`).join('')
+    : '<p class="empty">Your stage is empty. Pick a look, or add gear.</p>') + '<button class="more" data-a="add">+ Add more gear</button>';
   $('#tabn').textContent = items.length ? `(${items.length})` : '';
   let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity, maxY = 0;
   for (const it of items) {
@@ -793,6 +803,21 @@ function refresh() {
   summaryText = rows.length ? 'Stage builder setup:\n' + rows.map(([k, n]) => { const [name, o] = k.split('|'); return `- ${n} x ${name}${o ? ` (${o})` : ''}`; }).join('\n') + `\nFootprint about ${w} ft wide x ${dd} ft deep, tallest point ${hh} ft.` : '';
 }
 let summaryText = '';
+function focusOn(it) { // swing the camera to an item, keeping the current viewing angle
+  const t = V(it.x, baseY(it) + it.h / 2, it.z), off = camera.position.clone().sub(controls.target);
+  off.setLength(THREE.MathUtils.clamp(Math.max(it.box.getSize(new THREE.Vector3()).length() * 2.6, 3.2), controls.minDistance, controls.maxDistance));
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p: t.clone().add(off), t, s: performance.now() };
+}
+$('#list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  if (b.dataset.a === 'add') { paneOn = 'gear'; showPane('gear'); return; }
+  const g = groups[+b.closest('[data-g]').dataset.g]; if (!g) return;
+  const last = g.list.filter((it) => !items.some((c) => c.on === it)).pop() || g.list[g.list.length - 1];
+  if (b.dataset.a === 'show') { select(last); focusOn(last); if (PHONE.matches) sheet(false); return; }
+  if (b.dataset.a === 'more') { const n = create(g.d.id, JSON.parse(JSON.stringify(g.o))); n.r = last.r; const [x, z] = freeSpot(last.x + 0.8, last.z); n.x = x; n.z = z; settle(n); place(); applyMood(); commit(); hint(`Added another ${g.d.name}.`); }
+  if (b.dataset.a === 'less') { remove(last); place(); commit(); hint(`Removed one ${g.d.name}. Undo brings it back.`); }
+  if (b.dataset.a === 'drop') { g.list.slice().forEach(remove); place(); commit(); hint(`Removed every ${g.d.name}. Undo brings them back.`); }
+});
 
 /* ---------- pointer: pick and drag ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
@@ -856,11 +881,12 @@ function applyMood() {
   for (const it of items) {
     const f = it.g.userData.fixture; if (!f) continue;
     const col = new THREE.Color(f.warm ? '#ffb347' : mood.c[i++ % mood.c.length]);
-    f.lenses.forEach((m) => m.color.copy(col).multiplyScalar(show ? 3 : 0.6));
-    f.beams.forEach((b) => { b.material.uniforms.uColor.value.copy(col); b.visible = show; });
-    if (f.mats) f.mats.forEach((m) => { m.color.set(mood.c[0]); m.visible = show; });
-    if (f.scrim) f.scrim.emissive.copy(col).multiplyScalar(show ? 0.35 : 0);
-    if (f.wash) { f.wash.material.color.copy(col); f.wash.visible = show && f.washK > 0; f.wash.material.opacity = 0.85 * (f.washK || 0); }
+    f.lenses.forEach((m) => m.color.copy(col).multiplyScalar(show ? 3 : 2.4));
+    f.beams.forEach((b) => { b.material.uniforms.uColor.value.copy(col); b.visible = true; });
+    if (f.mats) f.mats.forEach((m) => { m.color.set(mood.c[0]); m.visible = true; });
+    if (f.scrim) f.scrim.emissive.copy(col).multiplyScalar(show ? 0.35 : 0.25);
+    if (f.panel) f.panel.color.copy(col).multiplyScalar(show ? 0.9 : 0.6);
+    if (f.wash) { f.wash.material.color.copy(col); f.wash.visible = f.washK > 0; f.wash.material.opacity = 0.85 * (f.washK || 0); }
   }
   glow.material.uniforms.uC.value.set(mood.c[0]);
 }
@@ -953,26 +979,25 @@ function tick() {
   if (fly) { const k = Math.min(1, (performance.now() - fly.s) / 900), e = 1 - (1 - k) ** 3; camera.position.lerpVectors(fly.p0, fly.p, e); controls.target.lerpVectors(fly.t0, fly.t, e); if (k >= 1) fly = null; }
   controls.update();
   const hazers = items.filter((i) => i.id === 'hazer').length;
-  HAZE.value += ((hazers ? 1.15 : 0.7) - HAZE.value) * 0.05;
+  HAZE.value += ((hazers ? 1.15 : 0.7) * (show ? 1 : 0.75) - HAZE.value) * 0.05;
   const gOp = drag || !show || controls.getPolarAngle() < 0.5 ? 0.55 : 0; g1.material.opacity += (gOp * 0.6 - g1.material.opacity) * 0.15; g5.material.opacity += (gOp - g5.material.opacity) * 0.15;
   if (frame++ % 2 === 0) drawLED(t);
   const mv = REDUCED ? 0 : 1;
   items.forEach((it, n) => {
     const f = it.g.userData.fixture; if (!f) return; const ph = n * 0.9;
     if (f.pan) {
-      if (show) { f.pan.rotation.y = Math.sin(t * 0.45 + ph) * 0.9 * mv; f.tilt.rotation.x = (0.15 + Math.sin(t * 0.7 + ph * 1.3) * 0.45) * mv - (mv ? 0 : 0.3); }
-      else { f.pan.rotation.y = 0; f.tilt.rotation.x = -0.3; }
+      f.pan.rotation.y = Math.sin(t * 0.45 + ph) * 0.9 * mv; f.tilt.rotation.x = (0.15 + Math.sin(t * 0.7 + ph * 1.3) * 0.45) * mv - (mv ? 0 : 0.3);
     }
-    if (f.kind === 'hex' && show) f.lenses.forEach((m, i) => { const k = 1.5 + 1.8 * (0.5 + 0.5 * Math.sin(t * 3 - i * 0.9)) * mv; m.color.set('#ffb347').multiplyScalar(k); });
-    if (f.kind === 'strobe') { const on = show && mv && Math.sin(t * 2.2 + ph) > 0.93 && (frame % 4 < 2); f.lenses[0].color.setScalar(on ? 6 : show ? 0.35 : 0.2); }
+    if (f.kind === 'hex') f.lenses.forEach((m, i) => { const k = 1.5 + 1.8 * (0.5 + 0.5 * Math.sin(t * 3 - i * 0.9)) * mv; m.color.set('#ffb347').multiplyScalar(k); });
+    if (f.kind === 'strobe') { const on = mv && Math.sin(t * 2.2 + ph) > 0.93 && (frame % 4 < 2); f.lenses[0].color.setScalar(on ? 6 : 0.35); }
     if (f.kind === 'laser') { f.fan.rotation.y = Math.sin(t * 0.8 + ph) * 0.6 * mv; f.fan.rotation.x = -0.12 + Math.sin(t * 0.5) * 0.08 * mv; }
-    if (f.kind === 'co2') { const c = ((t + ph) % 7) / 7, on = show && c < 0.18; f.plume.visible = on; if (on) { const k = c / 0.18; f.plume.scale.set(0.6 + k, Math.min(1, k * 3), 0.6 + k); f.plume.material.uniforms.uI.value = 1.3 * (1 - k); } }
+    if (f.kind === 'co2') { const c = ((t + ph) % 7) / 7, on = c < 0.18; f.plume.visible = on; if (on) { const k = c / 0.18; f.plume.scale.set(0.6 + k, Math.min(1, k * 3), 0.6 + k); f.plume.material.uniforms.uI.value = 1.3 * (1 - k); } }
     if (f.kind === 'spark') {
-      f.pts.visible = show; if (show) { const a = f.pts.geometry.attributes.position; for (let i = 0; i < f.seeds.length; i++) { const s = f.seeds[i], life = (t * 0.9 + s * 3) % 1.1, v = 6.6 + s * 0.8, ang = s * 40; const y = v * life - 4.9 * life * life; a.setXYZ(i, Math.cos(ang) * life * 0.18 * s, Math.max(0, y), Math.sin(ang) * life * 0.18 * s); } a.needsUpdate = true; }
+      f.pts.visible = true; { const a = f.pts.geometry.attributes.position; for (let i = 0; i < f.seeds.length; i++) { const s = f.seeds[i], life = (t * 0.9 + s * 3) % 1.1, v = 6.6 + s * 0.8, ang = s * 40; const y = v * life - 4.9 * life * life; a.setXYZ(i, Math.cos(ang) * life * 0.18 * s, Math.max(0, y), Math.sin(ang) * life * 0.18 * s); } a.needsUpdate = true; }
     }
-    if (f.kind === 'fog') f.layers.forEach((l, i) => { l.visible = show; l.material.map.offset.set(t * 0.01 * (i + 1) * mv, t * 0.006 * mv); });
+    if (f.kind === 'fog') f.layers.forEach((l, i) => { l.visible = true; l.material.map.offset.set(t * 0.01 * (i + 1) * mv, t * 0.006 * mv); });
     if (f.kind === 'disco') f.ball.rotation.y = t * 0.3 * mv;
-    if (f.wash && show) f.wash.material.opacity = 0.85 * (f.washK || 0);
+    if (f.wash) f.wash.material.opacity = 0.85 * (f.washK || 0);
   });
   candles.forEach((c, i) => { c.scale.y = 1 + Math.sin(t * 9 + i * 1.7) * 0.06 * mv; });
   composer.render(); requestAnimationFrame(tick);
