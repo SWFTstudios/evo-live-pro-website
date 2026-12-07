@@ -10,28 +10,28 @@
     ['DJ', 'Service', 'Open format DJs and MCs', '/#services', 'dj music mc wedding'],
     ['Production', 'Service', 'Lighting, rigging, line arrays, FX', '/#services', 'production lighting rigging truss'],
     ['AV installs', 'Service', 'LED walls, displays, playback', '/#services', 'install av led screens'],
-    ['The index', 'Work', 'Every event and the gear behind it', '/#work', 'work portfolio events prom nba club festival sweet 16 kearny new year'],
+    ['The Index', 'Work', 'Every event and the gear behind it', '/#work', 'work portfolio events prom nba club festival sweet 16 kearny new year'],
     ['Reviews', 'Clients', 'What people said', '/#reviews', 'reviews testimonials'],
     ['About Us', 'Page', 'Origins, capabilities, Tim & Dom', '/about', 'about founders team tim dom story'],
     ['Tim & Dom', 'Crew', 'The two people behind Evo', '/about#crew', 'crew founders team tim dom'],
     ['Rentals', 'Page', 'Sound, LED, staging, DJ gear and FX to rent', '/rentals', 'rent rental gear equipment'],
-    ['Rental catalog', 'Rentals', 'Every piece of gear, with photos', '/rentals#catalog', 'speakers rcf evox subs mic microphone audio led wall tv projector moving head uplight strobe laser cdj mixer booth facade'],
-    ['Rental packages', 'Rentals', 'Bundled sound and light kits', '/rentals#packages', 'package bundle kit'],
-    ['Rental quote', 'Rentals', 'Build a list and get a quote', '/rentals#quote', 'quote price cost estimate'],
+    ['Rental Catalog', 'Rentals', 'Every piece of gear, with photos', '/rentals#catalog', 'speakers rcf evox subs mic microphone audio led wall tv projector moving head uplight strobe laser cdj mixer booth facade'],
+    ['Rental Packages', 'Rentals', 'Bundled sound and light kits', '/rentals#packages', 'package bundle kit'],
+    ['Rental Quote', 'Rentals', 'Build a list and get a quote', '/rentals#quote', 'quote price cost estimate'],
     ['Special FX', 'Gear', 'Cold sparks, CO2, low fog, haze', '/rentals#catalog', 'sparks co2 fog haze clouds'],
     ['Events', 'Page', 'Weddings, corporate, live, private parties', '/events', 'events'],
     ['Weddings', 'Events', 'Ceremony, cocktail hour and reception', '/events#weddings', 'wedding bride ceremony reception first dance'],
-    ['Wedding packages', 'Events', 'Packages and pricing', '/events#packages', 'packages pricing price cost'],
+    ['Wedding Packages', 'Events', 'Packages and pricing', '/events#packages', 'packages pricing price cost'],
     ['À la carte', 'Events', 'Add-ons you can pick one by one', '/events#alacarte', 'add on extras alacarte uplighting photo booth'],
     ['Corporate', 'Events', 'Brand events, activations, conferences', '/events#corporate', 'corporate brand company conference'],
-    ['Live events', 'Events', 'Concerts, festivals, town events', '/events#live', 'concert festival stage live town'],
-    ['Private parties', 'Events', 'Birthdays, proms, sweet 16s, milestones', '/events#private', 'sweet 16 prom birthday party private milestone'],
+    ['Live Events', 'Events', 'Concerts, festivals, town events', '/events#live', 'concert festival stage live town'],
+    ['Private Parties', 'Events', 'Birthdays, proms, sweet 16s, milestones', '/events#private', 'sweet 16 prom birthday party private milestone'],
     ['Venues', 'Events', 'Where we have worked', '/events#venues', 'venues halls ballroom'],
     ['Photos', 'Page', 'Real Evo setups and behind the scenes', '/photos', 'photos gallery pictures'],
     ['Contact Us', 'Page', 'Email, warehouse, booking form', '/contact', 'contact email address lyndhurst info'],
-    ['Book your date', 'Contact', 'Date, venue, guests, budget', '/contact#book', 'book booking date availability quote price']
+    ['Book Your Date', 'Contact', 'Date, venue, guests, budget', '/contact#book', 'book booking date availability quote price']
   ];
-  var POPULAR = ['The index', 'Wedding packages', 'Rental catalog', 'Tim & Dom', 'Book your date'];
+  var POPULAR = ['The Index', 'Wedding Packages', 'Rental Catalog', 'Tim & Dom', 'Book Your Date'];
 
   var ICON_CHAT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>';
   var ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
@@ -64,7 +64,7 @@
       '<div class="ea-row2"><div class="ea-field"><label for="ea-name">Name</label><input id="ea-name" name="name" autocomplete="name" placeholder="Jordan"></div>' +
       '<div class="ea-field"><label for="ea-from">Email or phone</label><input id="ea-from" name="from" autocomplete="email" placeholder="you@email.com"></div></div>' +
       '<div class="ea-field"><label for="ea-msg">Message</label><textarea id="ea-msg" name="body" required placeholder="Sweet 16 in March, about 150 guests. Can you do DJ, lights and a cold spark entrance?"></textarea></div>' +
-      '<button type="submit" class="ea-send">Send message</button>' +
+      '<button type="submit" class="ea-send">Send Message</button>' +
       '<p class="ea-direct">Or email us directly at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
       '</form></div>';
 
