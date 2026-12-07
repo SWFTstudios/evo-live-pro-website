@@ -157,8 +157,8 @@ html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;obj
 .fx-hero-word{position:absolute;z-index:1;left:clamp(8px,2vw,32px);right:0;top:clamp(84px,13vh,140px);margin:0;pointer-events:none;white-space:nowrap;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(90px,19vw,360px);line-height:.8;letter-spacing:-.01em;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 85%);-webkit-background-clip:text;background-clip:text;mix-blend-mode:overlay}
 .fx-hero-glow{position:absolute;z-index:1;right:-12vw;top:-18vh;width:min(70vw,1000px);aspect-ratio:1;pointer-events:none;border-radius:50%;opacity:.55;mix-blend-mode:screen;filter:blur(50px);background:conic-gradient(from 210deg,rgba(43,69,255,.0),rgba(34,199,255,.75),rgba(140,255,170,.35),rgba(255,181,71,.6),rgba(232,80,30,.7),rgba(43,69,255,0));animation:fxGlow 18s ease-in-out infinite alternate}
 @keyframes fxGlow{0%{transform:rotate(0) scale(1)}100%{transform:rotate(40deg) scale(1.15)}}
-.e-switch{position:absolute;z-index:3;right:clamp(16px,5vw,72px);bottom:clamp(96px,14vh,150px);display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,10,10,.5);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.e-switch-btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:rgba(244,242,236,.72);font:700 14px Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background-color .4s ease,color .4s ease}
+.e-switch{position:absolute;z-index:3;right:clamp(16px,5vw,72px);bottom:clamp(96px,14vh,150px);display:flex;gap:4px;padding:6px;border-radius:14px;background:rgba(10,10,10,.5);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.e-switch-btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:transparent;color:rgba(244,242,236,.72);font:700 14px Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background-color .4s ease,color .4s ease}
 .e-switch-btn:hover{color:#F4F2EC}
 .e-switch-dot{width:7px;height:7px;border-radius:999px;background:currentColor;opacity:.5;transition:background-color .4s ease,box-shadow .4s ease}
 .e-hero[data-mode="host"] #tab-host{background:#F4F2EC;color:#0A0A0A}
@@ -182,8 +182,8 @@ html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;obj
 @media (max-width:520px){.e-way-btn small{display:none}}
 @media (max-width:420px){.e-switch-btn{padding:0 14px;font-size:13px}.e-slide-ghost{min-height:48px;padding:0 18px;font-size:14px}.e-slide-cta{min-height:50px}}
 /* Two ways to work with Evo (book section tabs) */
-.e-way{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid #242424;width:max-content;max-width:100%;box-sizing:border-box;margin:0 0 28px}
-.e-way-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:transparent;color:#B5B3AD;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .35s ease,color .35s ease}
+.e-way{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid #242424;width:max-content;max-width:100%;box-sizing:border-box;margin:0 0 28px}
+.e-way-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:10px;background:transparent;color:#B5B3AD;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .35s ease,color .35s ease}
 .e-way-btn[aria-selected="true"]{background:#EDEBE6;color:#0A0A0A}
 .e-way-btn small{font:600 12px Inter,system-ui,sans-serif;opacity:.6}
 .e-way-btn:focus-visible{outline:2px solid #EDEBE6;outline-offset:2px}
@@ -204,7 +204,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=3">
-<link rel="stylesheet" href="/assets/evo-fx.css?v=4">
+<link rel="stylesheet" href="/assets/evo-fx.css?v=5">
 </head>
 <body>
 <div id="dc-root">
@@ -271,7 +271,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
           <span class="e-slide-eyebrow">Rentals · Build your own</span>
           <h2 class="e-disp e-slide-title">Build your<br><em>own night.</em></h2>
           <p class="e-slide-copy">Have a DJ or a planner already? Rent the same sound, lights, LED walls, staging and FX we run every weekend.</p>
-          <div class="e-slide-ctas"><a href="/rentals" class="e-slide-cta">Browse rentals</a><a href="/rentals#stage-builder" class="e-slide-ghost">Design your stage</a></div>
+          <div class="e-slide-ctas"><a href="/rentals" class="e-slide-cta">Browse rentals</a><a href="/stage-builder/" class="e-slide-ghost">Design your stage in 3D</a></div>
         </div>
       </article>
     </div>
@@ -547,12 +547,12 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
               <a href="/rentals#packages" style="text-decoration: none; font-weight: 600; font-size: 15px; color: #0A0A0A; border: 1px solid #BDBAB2; border-radius: 999px; padding: 16px 24px">See packages</a>
             </div>
           </div>
-          <a href="/rentals#stage-builder" class="e-rent-card e-rent-3d">
+          <a href="/stage-builder/" class="e-rent-card e-rent-3d">
             <img src="/assets/gear/scene-rentals-rig.webp" alt="" loading="lazy">
-            <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(34,199,255,0.12); border: 1px solid rgba(34,199,255,0.35); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8FE3FF"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9px; background: #22C7FF; box-shadow: 0 0 10px #22C7FF"></span>Coming soon</span>
+            <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(34,199,255,0.12); border: 1px solid rgba(34,199,255,0.35); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8FE3FF"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9px; background: #22C7FF; box-shadow: 0 0 10px #22C7FF"></span>New · 3D stage builder</span>
             <h3 class="e-disp" style="margin: 16px 0 10px; font-weight: 900; font-size: clamp(40px, 4vw, 64px); line-height: 0.88">Design your<br>stage in 3D.</h3>
-            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #B8BCC8">Drop Evo's real truss, speakers, lights and LED walls onto a stage, see it from every angle, and send the layout with your quote.</p>
-            <span style="margin-top: 22px; font-weight: 700; font-size: 15px; color: #EDEBE6">Preview the builder &#8594;</span>
+            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #B8BCC8">Drop Evo's real truss, speakers, lights and LED walls onto a stage, see it from every angle, and send the build to Evo as an order.</p>
+            <span style="margin-top: 22px; font-weight: 700; font-size: 15px; color: #EDEBE6">Open the builder &#8594;</span>
           </a>
         </div>
       </div>
@@ -658,7 +658,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
           <span class="e-slide-eyebrow">Rentals · Build your own</span>
           <h2 class="e-disp e-slide-title">Build your<br><em>own night.</em></h2>
           <p class="e-slide-copy">Have a DJ or a planner already? Rent the same sound, lights, LED walls, staging and FX we run every weekend.</p>
-          <div class="e-slide-ctas"><a href="/rentals" class="e-slide-cta">Browse rentals</a><a href="/rentals#stage-builder" class="e-slide-ghost">Design your stage</a></div>
+          <div class="e-slide-ctas"><a href="/rentals" class="e-slide-cta">Browse rentals</a><a href="/stage-builder/" class="e-slide-ghost">Design your stage in 3D</a></div>
         </div>
       </article>
     </div>
@@ -873,12 +873,12 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
               <a href="/rentals#packages" style="text-decoration: none; font-weight: 600; font-size: 15px; color: #0A0A0A; border: 1px solid #BDBAB2; border-radius: 999px; padding: 16px 24px">See packages</a>
             </div>
           </div>
-          <a href="/rentals#stage-builder" class="e-rent-card e-rent-3d">
+          <a href="/stage-builder/" class="e-rent-card e-rent-3d">
             <img src="/assets/gear/scene-rentals-rig.webp" alt="" loading="lazy">
-            <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(34,199,255,0.12); border: 1px solid rgba(34,199,255,0.35); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8FE3FF"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9px; background: #22C7FF; box-shadow: 0 0 10px #22C7FF"></span>Coming soon</span>
+            <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(34,199,255,0.12); border: 1px solid rgba(34,199,255,0.35); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8FE3FF"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9px; background: #22C7FF; box-shadow: 0 0 10px #22C7FF"></span>New · 3D stage builder</span>
             <h3 class="e-disp" style="margin: 16px 0 10px; font-weight: 900; font-size: clamp(40px, 4vw, 64px); line-height: 0.88">Design your<br>stage in 3D.</h3>
-            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #B8BCC8">Drop Evo's real truss, speakers, lights and LED walls onto a stage, see it from every angle, and send the layout with your quote.</p>
-            <span style="margin-top: 22px; font-weight: 700; font-size: 15px; color: #EDEBE6">Preview the builder &#8594;</span>
+            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #B8BCC8">Drop Evo's real truss, speakers, lights and LED walls onto a stage, see it from every angle, and send the build to Evo as an order.</p>
+            <span style="margin-top: 22px; font-weight: 700; font-size: 15px; color: #EDEBE6">Open the builder &#8594;</span>
           </a>
         </div>
       </div>
@@ -1035,7 +1035,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/assets/evo-ask.js?v=3" defer></script>
+<script src="/assets/evo-ask.js?v=4" defer></script>
 <script src="/assets/evo-gallery.js?v=2" defer></script>
 <script src="/assets/evo-inquiry.js"></script>
 <script src="/assets/morphdom.min.js"></script>
@@ -1045,6 +1045,6 @@ class Component extends DCLogic {
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=4" defer></script>
+<script src="/assets/evo-fx.js?v=5" defer></script>
 </body>
 </html>

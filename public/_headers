@@ -21,7 +21,3 @@ https://:worker.:subdomain.workers.dev/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /stage-builder/vendor/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-# The 3D stage builder is embedded on /rentals; on its own it is not a useful search result.
-/stage-builder/*
-  X-Robots-Tag: noindex

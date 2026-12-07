@@ -71,9 +71,9 @@ own forms are shown (the event form already posts to Stagera through `/api/inqui
 
 ### 3D stage builder
 
-`/rentals#stage-builder` holds a wireframe preview. When `/stage-builder/` is deployed, `evo-fx.js`
-swaps the preview for an iframe of it (lazy-loaded, about 80vh tall) inside `#stage-builder-mount`
-(marked `data-keep`, so page re-renders leave it alone).
+The builder is its own page at `/stage-builder/` (see `public/stage-builder/README.md`). The home
+hero, the rentals hero, the Rentals mega menu and the `/rentals#stage-builder` preview all link to
+it. Opened from the Rentals page it shows a "Rentals" back button.
 
 ## SEO
 

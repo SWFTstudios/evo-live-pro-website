@@ -698,7 +698,7 @@ function select(it) {
   const ar = (c, l, d) => `<button class="${c}" data-m="${c}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`;
   el.innerHTML = `<div class="top">${it.d.photo ? `<img alt="" src="${ASSET}gear/${it.d.photo}.webp">` : `<img alt="" src="${thumbs[it.id] || ''}">`}<div><h3>${it.d.name}</h3><div class="dims">${fmt(s.x)} wide, ${fmt(s.y)} tall · ${where}</div></div><button class="x" data-a="done" aria-label="Done">&times;</button></div>${opts}
   <div class="mv"><div class="arrows" role="group" aria-label="Move">${ar('up', 'Move away from me', 'M12 19V5M5 12l7-7 7 7')}${ar('lf', 'Move left', 'M19 12H5M12 5l-7 7 7 7')}${ar('dn', 'Move toward me', 'M12 5v14M5 12l7 7 7-7')}${ar('rt', 'Move right', 'M5 12h14M12 5l7 7-7 7')}</div>
-  <div class="acts"><button data-a="rot">Turn</button><button data-a="dup">Copy</button><button data-a="del" class="del">Remove</button><button data-a="done" class="ok">Done</button></div></div>`;
+  <div class="acts"><button data-a="rot" data-tip="Turn it a quarter turn" data-key="R">Turn</button><button data-a="dup" data-tip="Add another one next to it" data-key="D">Copy</button><button data-a="del" class="del" data-tip="Take it off the stage" data-key="Delete">Remove</button><button data-a="done" class="ok" data-tip="Deselect it" data-key="Esc">Done</button></div></div>`;
   el.classList.add('on');
 }
 $('#sel').addEventListener('click', (e) => {
@@ -778,6 +778,8 @@ function refresh() {
   const groups = new Map();
   for (const it of items) { const k = it.d.name + '|' + optLabel(it.d, it.o); groups.set(k, (groups.get(k) || 0) + 1); }
   const rows = [...groups].sort((a, b) => b[1] - a[1]);
+  const pic = new Map(); for (const it of items) { const k = it.d.name + '|' + optLabel(it.d, it.o); if (!pic.has(k)) pic.set(k, it.d.photo ? ASSET + 'gear/' + it.d.photo + '.webp' : thumbs[it.id] || ''); }
+  orderRows = rows.map(([k, n]) => { const [name, o] = k.split('|'); return { name, opt: o, n, img: pic.get(k) }; });
   $('#list').innerHTML = rows.length ? rows.map(([k, n]) => { const [name, o] = k.split('|'); return `<div class="row"><span class="n">${n}</span><span>${name}${o ? `<small>${o}</small>` : ''}</span></div>`; }).join('')
     : '<p class="empty">Your stage is empty. Pick a setup above, or add gear from the left.</p>';
   $('#tabn').textContent = items.length ? `(${items.length})` : '';
@@ -789,9 +791,10 @@ function refresh() {
   }
   const ok = isFinite(minX), w = ok ? Math.ceil((maxX - minX) / FT) : 0, dd = ok ? Math.ceil((maxZ - minZ) / FT) : 0, hh = Math.ceil(maxY / FT);
   $('#stats').innerHTML = `<div><b>${items.length}</b><small>pieces</small></div><div><b>${w}x${dd} ft</b><small>footprint</small></div><div><b>${hh} ft</b><small>tallest point</small></div>`;
+  orderStats = { pieces: items.length, w, d: dd, h: hh };
   summaryText = rows.length ? 'Stage builder setup:\n' + rows.map(([k, n]) => { const [name, o] = k.split('|'); return `- ${n} x ${name}${o ? ` (${o})` : ''}`; }).join('\n') + `\nFootprint about ${w} ft wide x ${dd} ft deep, tallest point ${hh} ft.` : '';
 }
-let summaryText = '';
+let summaryText = '', orderRows = [], orderStats = { pieces: 0, w: 0, d: 0, h: 0 };
 
 /* ---------- pointer: pick and drag ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
@@ -877,7 +880,6 @@ $('#lights').addEventListener('click', (e) => { const b = e.target.closest('[dat
 $('#room').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) setVenue(b.dataset.r); });
 $('#moods').innerHTML = MOODS.map((m, i) => `<button class="sw" title="${m.name}" aria-label="${m.name}" aria-pressed="${i === 0}" style="background:linear-gradient(135deg,${m.c.join(',')})" data-m="${i}"></button>`).join('');
 $('#moods').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; mood = MOODS[+b.dataset.m]; document.querySelectorAll('.sw').forEach((s) => s.setAttribute('aria-pressed', s === b)); if (!show) setShow(true); applyMood(); });
-$('#help').addEventListener('click', () => $('#coach').showModal());
 $('#coachgo').addEventListener('click', () => { $('#coach').close(); try { localStorage.setItem('evo-stage-coach', '1'); } catch (e) {} });
 $('#undo').addEventListener('click', undo);
 $('#clear').addEventListener('click', () => { items.slice().forEach(remove); place(); commit(); hint('Stage cleared. Press undo to bring it back.'); });
@@ -899,37 +901,91 @@ let hintT;
 function hint(t) { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => { h.style.opacity = 0; }, 5000); }
 
 /* ---------- quote form -> /api/inquiry (Stagera) ---------- */
-const dlg = $('#dlg'), form = $('#qform'), qmsg = $('#qmsg');
-let subId = null, opened = 0;
-$('#quote').addEventListener('click', () => {
-  form.notes.value = summaryText || 'I\'d like help choosing a setup.';
-  subId = subId || (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
-  opened = Date.now(); qmsg.className = 'msg'; dlg.showModal();
-});
-$('#qclose').addEventListener('click', () => dlg.close());
+const dlg = $('#dlg'), form = $('#qform'), qmsg = $('#qmsg'), done = $('#qdone');
+const SHIP = { run: 'Evo delivers, sets up and runs it (tech on site)', deliver: 'Evo delivers, sets up and picks up', pickup: 'Customer picks up from the Lyndhurst warehouse' };
+const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let subId = null, opened = 0, lastRef = '';
+function newId() { return crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+function orderRef() { if (!subId) subId = newId(); return 'EVO-' + subId.replace(/[^a-z0-9]/gi, '').slice(0, 6).toUpperCase(); }
+function itemsHtml() {
+  return orderRows.length ? orderRows.map((r) => `<div class="o-line"><img alt="" src="${r.img}"><span>${escH(r.name)}${r.opt ? `<small>${escH(r.opt)}</small>` : ''}</span><span class="q">× ${r.n}</span></div>`).join('')
+    : '<p class="o-empty">No gear on the stage yet. Send it anyway and Evo will help you choose, or go back and pick a look.</p>';
+}
+function shipSync() {
+  const pickup = form.ship.value === 'pickup';
+  $('#o-venue').hidden = pickup;
+  form.venue.required = !pickup;
+}
+form.addEventListener('change', (e) => { if (e.target.name === 'ship') shipSync(); });
+function openOrder() {
+  hideTip(); endTour(false); select(null);
+  subId = subId || newId(); opened = Date.now();
+  $('#o-items').innerHTML = itemsHtml();
+  $('#o-stats').innerHTML = orderStats.pieces ? `<span><b>${orderStats.pieces}</b> pieces</span><span>about <b>${orderStats.w} x ${orderStats.d} ft</b> footprint</span><span><b>${orderStats.h} ft</b> tallest point</span><span>${venue === 'ballroom' ? 'Ballroom' : 'Dark stage'} · ${show ? 'show lights' : 'work lights'} · ${mood.name}</span>` : '';
+  form.hidden = false; done.hidden = true; qmsg.className = 'msg'; shipSync();
+  dlg.showModal();
+}
+$('#quote').addEventListener('click', openOrder);
+$('#qx').addEventListener('click', () => dlg.close());
+$('#qedit').addEventListener('click', () => dlg.close());
+$('#qback').addEventListener('click', () => dlg.close());
+
+// The order travels as the inquiry's notes (Stagera job notes, 4,000 characters max).
+function compileOrder() {
+  const lines = ['STAGE BUILDER ORDER ' + orderRef(), 'Service: ' + SHIP[form.ship.value], ''];
+  if (orderRows.length) {
+    lines.push('Gear:');
+    for (const r of orderRows) lines.push(`- ${r.n} x ${r.name}${r.opt ? ' (' + r.opt + ')' : ''}`);
+    lines.push(`Footprint about ${orderStats.w} ft wide x ${orderStats.d} ft deep, tallest point ${orderStats.h} ft.`);
+    lines.push(`Shown in: ${venue === 'ballroom' ? 'ballroom' : 'dark stage'}, ${show ? 'show lights' : 'work lights'}, ${mood.name} colour.`);
+  } else lines.push('No gear picked yet: wants help choosing a setup.');
+  const extra = form.extra.value.trim();
+  if (extra) lines.push('', 'Customer notes:', extra);
+  let text = lines.join('\n');
+  if (text.length > 3900) text = text.slice(0, 3860) + '\n[list shortened: ask for the full layout]';
+  return text;
+}
+function orderList() { return compileOrder(); }
 $('#qcopy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(form.notes.value); qmsg.textContent = 'Copied. Paste it into a text or email to Evo.'; }
-  catch (e) { form.notes.select(); qmsg.textContent = 'Select the list above and copy it.'; }
+  const t = orderList();
+  try { await navigator.clipboard.writeText(t); qmsg.textContent = 'Copied. Paste it into an email to info@evolivepro.com.'; }
+  catch (e) { qmsg.textContent = t; }
   qmsg.className = 'msg on';
 });
+function savePicture() {
+  composer.render(); // draw now so the canvas has the current frame to export
+  const a = document.createElement('a'); a.download = 'evo-stage' + (subId ? '-' + orderRef() : lastRef ? '-' + lastRef : '') + '.png';
+  a.href = renderer.domElement.toDataURL('image/png'); a.click();
+}
+$('#qshot').addEventListener('click', savePicture); $('#qshot2').addEventListener('click', savePicture);
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   form.querySelectorAll('.err').forEach((s) => { s.textContent = ''; });
+  if (form.ship.value === 'pickup' && !form.venue.value.trim()) form.venue.value = 'Pickup at the Lyndhurst warehouse';
+  form.notes.value = compileOrder();
   const F = ['name', 'email', 'phone', 'company', 'event_type', 'event_name', 'start_date', 'end_date', 'start_time', 'end_time', 'venue', 'venue_address', 'guests', 'budget', 'notes', 'website'];
   const data = {}; F.forEach((k) => { const el = form.elements.namedItem(k); data[k] = el ? String(el.value || '') : ''; });
+  data.event_name = 'Stage builder order ' + orderRef();
   data.submission_id = subId; data.elapsed_ms = Date.now() - opened;
   const btn = $('#qsend'); btn.disabled = true; btn.textContent = 'Sending...';
   try {
     const res = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const j = await res.json().catch(() => ({}));
-    if (res.ok && j.ok) { qmsg.textContent = 'Sent. Evo has your setup and will be in touch soon.'; qmsg.className = 'msg on'; subId = null; btn.textContent = 'Sent'; return; }
-    const errs = j.errors || {};
-    Object.entries(errs).forEach(([k, v]) => { const s = form.querySelector(`[data-e="${k}"]`); if (s) s.textContent = v; });
-    qmsg.textContent = j.message || 'That didn\'t go through. Call or text (201) 913-9558, or copy your setup list.';
+    if (res.ok && j.ok) {
+      lastRef = orderRef(); $('#qref').textContent = lastRef; $('#qemail').textContent = data.email; $('#qdone-items').innerHTML = itemsHtml();
+      form.hidden = true; done.hidden = false; $('#qback').focus();
+      subId = null; btn.disabled = false; btn.textContent = 'Send my order to Evo';
+      return;
+    }
+    const errs = j.errors || {}; let first = null;
+    Object.entries(errs).forEach(([k, v]) => { const s = form.querySelector(`[data-e="${k}"]`); if (s) s.textContent = v; const f = form.elements.namedItem(k); if (!first && f && f.focus && !f.hidden) first = f; });
+    if (first) first.focus();
+    qmsg.textContent = j.message || (Object.keys(errs).length ? 'A few details need a look (marked above).' : 'That didn\'t go through. Copy your list and email it to info@evolivepro.com.');
   } catch (err) {
-    qmsg.textContent = 'This preview can\'t send yet. On the live site this goes straight to Evo. Copy your setup list for now.';
+    qmsg.textContent = 'We couldn\'t reach Evo just now. Copy your list and email it to info@evolivepro.com.';
   }
-  qmsg.className = 'msg on'; btn.disabled = false; btn.textContent = 'Send to Evo';
+  qmsg.className = 'msg on'; btn.disabled = false; btn.textContent = 'Send my order to Evo';
 });
 
 /* ---------- animate ---------- */
@@ -972,6 +1028,211 @@ function tick() {
   composer.render(); requestAnimationFrame(tick);
 }
 
+/* ---------- view options, tooltips and the guided tour ---------- */
+const app = $('.app');
+let tipFor = null, tipT = 0, tipHide = 0, tourOn = false;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const PHONE = () => matchMedia('(max-width:860px)').matches;
+let EMBED = false; try { EMBED = window.top !== window; } catch (e) { EMBED = true; }
+// Inside the /rentals page on a phone the builder is a preview: the whole page has to keep scrolling,
+// so a tap opens the builder full screen instead (the design is autosaved, so nothing is lost).
+const PREVIEW = EMBED && (matchMedia('(pointer: coarse)').matches || PHONE());
+const params = new URLSearchParams(location.search);
+document.body.classList.toggle('standalone', !EMBED);
+document.body.classList.toggle('preview', PREVIEW);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+function openStandalone(extra) {
+  const url = '/stage-builder/?from=rentals' + (extra ? '&' + extra : '');
+  try { window.top.location.href = url; } catch (e) { window.open(url, '_blank'); }
+}
+$('#gate').addEventListener('click', () => openStandalone('expand=1'));
+if (PREVIEW && !REDUCED) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; }
+
+// Embedded on a desktop page: the wheel scrolls the page until the visitor clicks into the stage,
+// so nobody gets stuck on the builder while scrolling past it.
+let zoomLive = !EMBED;
+function setZoomLive(on) { zoomLive = on; controls.enableZoom = on; }
+if (EMBED && !PREVIEW) {
+  setZoomLive(false);
+  let noteT = 0;
+  renderer.domElement.addEventListener('pointerdown', () => setZoomLive(true));
+  document.documentElement.addEventListener('mouseleave', () => { if (!isExpanded()) setZoomLive(false); });
+  addEventListener('blur', () => { if (!isExpanded()) setZoomLive(false); });
+  renderer.domElement.addEventListener('wheel', () => {
+    if (zoomLive) return;
+    const n = $('#wheelnote'); n.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => n.classList.remove('on'), 1400);
+  }, { passive: true });
+}
+
+// Panels, controls, expand
+function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function isExpanded() { return isFs() || document.body.classList.contains('pseudo-full'); }
+const canFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+function setLabel(b, pressed, on, off, tipOn, tipOff) { b.setAttribute('aria-pressed', pressed); b.setAttribute('aria-label', pressed ? on : off); b.dataset.tip = pressed ? tipOn : tipOff; if (tipFor === b) showTip(b); }
+function syncTools() {
+  setLabel($('#t-panels'), app.classList.contains('no-panels'), 'Show panels', 'Hide panels', 'Bring back the side panels', 'Hide the side panels for a bigger stage');
+  setLabel($('#t-controls'), app.classList.contains('no-controls'), 'Show controls', 'Hide controls', 'Bring back the on-stage buttons', 'Hide the on-stage buttons and labels');
+  setLabel($('#t-expand'), isExpanded(), 'Exit full screen', 'Expand to full screen', 'Exit full screen (Esc)', 'Expand the builder to full screen');
+  if (EMBED && !PREVIEW && isExpanded()) setZoomLive(true);
+}
+function setPanels(hide) { app.classList.toggle('no-panels', hide); store.set('evo-stage-panels', hide ? 'hidden' : 'shown'); syncTools(); }
+function setControls(hide) { app.classList.toggle('no-controls', hide); store.set('evo-stage-controls', hide ? 'hidden' : 'shown'); syncTools(); }
+function toggleExpand() {
+  if (isExpanded()) {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+    document.body.classList.remove('pseudo-full'); syncTools(); return;
+  }
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  const pseudo = () => { if (EMBED) { openStandalone('expand=1'); return; } document.body.classList.add('pseudo-full'); syncTools(); };
+  if (canFs && req) { try { const r = req.call(el); if (r && r.catch) r.catch(pseudo); } catch (e) { pseudo(); } }
+  else pseudo();
+}
+document.addEventListener('fullscreenchange', syncTools); document.addEventListener('webkitfullscreenchange', syncTools);
+$('#t-panels').addEventListener('click', () => setPanels(!app.classList.contains('no-panels')));
+$('#t-controls').addEventListener('click', () => setControls(!app.classList.contains('no-controls')));
+$('#t-expand').addEventListener('click', toggleExpand);
+if (store.get('evo-stage-panels') === 'hidden') app.classList.add('no-panels');
+if (store.get('evo-stage-controls') === 'hidden') app.classList.add('no-controls');
+if (!EMBED && params.get('expand') === '1') document.body.classList.add('pseudo-full');
+if (!EMBED && (params.get('from') === 'rentals' || /\/rentals/.test(document.referrer))) $('#back').href = '/rentals#stage-builder';
+syncTools();
+
+addEventListener('keydown', (e) => {
+  if (e.target.closest('input,textarea,select,dialog') || e.metaKey || e.ctrlKey || e.altKey || tourOn) return;
+  const k = e.key.toLowerCase();
+  if (k === 'p') setPanels(!app.classList.contains('no-panels'));
+  else if (k === 'h') setControls(!app.classList.contains('no-controls'));
+  else if (k === 'f') toggleExpand();
+  else if (e.key === '?') openHelp();
+  else if (e.key === 'Escape' && !selected && document.body.classList.contains('pseudo-full')) toggleExpand();
+}, true); // capture: runs before the selection handler, so Esc deselects first and only then leaves full screen
+
+// Tooltips: hover or keyboard focus on desktop, press and hold on touch screens.
+const TIPS = {
+  '#undo': ['Undo your last change', MAC ? '⌘Z' : 'Ctrl Z'], '#help': ['How to use the builder', '?'],
+  '[data-r="ballroom"]': 'A lit ballroom, like a wedding venue', '[data-r="dark"]': 'A blacked-out stage, like a club or concert',
+  '[data-l="show"]': 'Show mode: house lights down, beams and effects on', '[data-l="bright"]': 'Work lights up so you can see every piece of gear',
+  '[data-v="front"]': 'See the whole stage from the front', '[data-v="audience"]': 'See it the way your guests will', '[data-v="top"]': 'Look straight down to line things up', '[data-v="side"]': 'Check depth and spacing from the side',
+  '.step[data-s="looks"]': 'Start from one of Evo’s real setups', '.step[data-s="gear"]': 'Browse Evo’s rental gear and add it to the stage',
+  '#tabs [data-t="looks"]': 'Start from one of Evo’s real setups', '#tabs [data-t="gear"]': 'Browse Evo’s rental gear', '#tabs [data-t="setup"]': 'Your gear list, and the button to send it to Evo',
+  '#quote': 'Send your gear list to Evo for a price', '#clear': 'Remove everything and start from an empty room'
+};
+for (const [sel, v] of Object.entries(TIPS)) document.querySelectorAll(sel).forEach((el) => { const [t, k] = Array.isArray(v) ? v : [v]; el.dataset.tip = t; if (k) el.dataset.key = k; });
+document.querySelectorAll('.sw').forEach((b) => { b.dataset.tip = 'Light colour: ' + b.getAttribute('aria-label'); });
+
+const tipEl = document.createElement('div'); tipEl.className = 'tip'; tipEl.id = 'tip'; tipEl.setAttribute('role', 'tooltip'); document.body.append(tipEl);
+const TIP_SEL = '[data-tip],[title],.pad button,.arrows button';
+function showTip(el) {
+  if (el.title) { if (!el.dataset.tip) el.dataset.tip = el.title; el.removeAttribute('title'); } // no double tooltips
+  const t = el.dataset.tip || el.getAttribute('aria-label'); if (!t) return;
+  tipFor = el; tipEl.textContent = t;
+  if (FINE && el.dataset.key) { const k = document.createElement('kbd'); k.textContent = el.dataset.key; tipEl.append(k); }
+  tipEl.classList.add('on'); el.setAttribute('aria-describedby', 'tip');
+  const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let top = r.top - h - 8; if (top < 6) top = r.bottom + 8;
+  const left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2));
+  tipEl.style.transform = ''; tipEl.style.left = left + 'px'; tipEl.style.top = top + 'px';
+}
+function hideTip() { clearTimeout(tipT); if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; tipEl.classList.remove('on'); }
+function tipTarget(n) { const el = n && n.closest && n.closest(TIP_SEL); return el && !el.closest('#tour') ? el : null; }
+if (FINE) {
+  document.addEventListener('pointerover', (e) => { const el = tipTarget(e.target); if (el === tipFor) return; hideTip(); if (!el) return; if (el.title) { el.dataset.tip = el.dataset.tip || el.title; el.removeAttribute('title'); } tipT = setTimeout(() => showTip(el), 380); });
+  document.addEventListener('pointerout', (e) => { const el = tipTarget(e.target); if (el && !el.contains(e.relatedTarget)) hideTip(); });
+}
+document.addEventListener('focusin', (e) => { const el = tipTarget(e.target); if (el && el.matches(':focus-visible')) showTip(el); });
+document.addEventListener('focusout', hideTip);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+addEventListener('scroll', hideTip, true);
+let pressT = 0, pressAt = null, swallow = false;
+document.addEventListener('pointerdown', (e) => {
+  if (FINE || e.pointerType === 'mouse') { hideTip(); return; }
+  const el = tipTarget(e.target); if (!el) return;
+  pressAt = [e.clientX, e.clientY];
+  pressT = setTimeout(() => { showTip(el); swallow = true; clearTimeout(tipHide); tipHide = setTimeout(hideTip, 2600); }, 450);
+});
+document.addEventListener('pointermove', (e) => { if (pressAt && Math.hypot(e.clientX - pressAt[0], e.clientY - pressAt[1]) > 10) { clearTimeout(pressT); pressAt = null; } });
+document.addEventListener('pointerup', () => { clearTimeout(pressT); pressAt = null; });
+document.addEventListener('pointercancel', () => { clearTimeout(pressT); pressAt = null; });
+document.addEventListener('click', (e) => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true); // a long press only explains, it doesn't press
+document.addEventListener('contextmenu', (e) => { if (!FINE && tipTarget(e.target)) e.preventDefault(); });
+
+// Help dialog: the 3 steps plus how to get around on this device
+const NAV = FINE ? [
+  ['Drag', 'Turn the camera around the stage'], ['Right-drag', 'Slide the view (or Shift + drag)'], ['Scroll', 'Zoom in and out' + (EMBED ? ' (click the stage first)' : '')],
+  ['Click a piece', 'Select it, then drag it to move'], ['R · D · Delete', 'Turn, copy or remove the selected piece'], [MAC ? '⌘Z' : 'Ctrl Z', 'Undo'],
+  ['P · H · F', 'Hide panels, hide controls, full screen'], ['Hover a button', 'See what it does']
+] : [
+  ['One finger', 'Drag an empty spot to turn the camera'], ['Pinch', 'Zoom in and out'], ['Two fingers', 'Slide the view'],
+  ['Tap a piece', 'Select it, then drag it to move'], ['Press and hold', 'Any button shows what it does'], ['Corner buttons', 'Hide panels, hide controls, full screen']
+];
+$('#nav-help').innerHTML = NAV.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+function openHelp() { hideTip(); endTour(false); $('#coach').showModal(); }
+$('#help').addEventListener('click', openHelp);
+$('#t-help').addEventListener('click', openHelp);
+$('#coachtour').addEventListener('click', () => { $('#coach').close(); store.set('evo-stage-coach', '1'); startTour(); });
+
+// Guided tour: a highlight ring and a card that points at each part in turn.
+const TOUR = [
+  { el: () => PHONE() ? $('#tabs [data-t="looks"]') : $('#presets'), pane: 'looks', t: 'Pick a look', p: (FINE ? 'Click' : 'Tap') + ' one of Evo’s real setups and it builds itself on the stage. Then change anything you like.' },
+  { el: () => PHONE() ? $('#tabs [data-t="gear"]') : $('.step[data-s="gear"]'), t: 'Add gear', p: 'Every speaker, light, screen and effect Evo rents. ' + (FINE ? 'Click' : 'Tap') + ' Add and it appears on the stage. Drop a light on a truss tower to mount it.' },
+  { el: () => stageEl, inside: true, t: 'Move around the stage', list: NAV.slice(0, 4) },
+  { el: () => $('#pad'), skip: () => app.classList.contains('no-controls'), t: 'Prefer buttons?', p: 'Turn, zoom, reset or look from above. With a piece selected, the arrow buttons nudge it one foot at a time.' },
+  { el: () => $('#tools'), t: 'Make room', list: [['Panels', 'Hide the side panels' + (FINE ? ' (P)' : '')], ['Eye', 'Hide the on-stage buttons' + (FINE ? ' (H)' : '')], ['Expand', 'Go full screen' + (FINE ? ' (F)' : '')], ['?', 'Bring this guide back']] },
+  { el: () => PHONE() ? $('#tabs [data-t="setup"]') : $('#quote'), t: 'Send it to Evo', p: 'When it looks right, send your setup. Evo checks it and replies with a price.' + (FINE ? '' : ' Tip: press and hold any button to see what it does.') }
+];
+let tourI = 0, ring, card;
+function visible(el) { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+function startTour() {
+  if (PREVIEW) return;
+  hideTip(); select(null);
+  if (app.classList.contains('no-panels')) setPanels(false);
+  if (!ring) {
+    ring = document.createElement('div'); ring.className = 'tour-ring';
+    card = document.createElement('div'); card.className = 'tour'; card.id = 'tour'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Guided tour');
+    card.addEventListener('click', (e) => { const a = e.target.closest('[data-tour]'); if (!a) return; const k = a.dataset.tour; if (k === 'next') stepTour(1); else if (k === 'back') stepTour(-1); else endTour(true); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Escape') endTour(true); else if (e.key === 'ArrowRight') stepTour(1); else if (e.key === 'ArrowLeft') stepTour(-1); });
+  }
+  document.body.append(ring, card); tourOn = true; tourI = -1; stepTour(1);
+}
+function stepTour(d) {
+  let i = tourI + d;
+  while (i >= 0 && i < TOUR.length && (TOUR[i].skip && TOUR[i].skip())) i += d;
+  if (i >= TOUR.length) { endTour(true); return; }
+  if (i < 0) return;
+  tourI = i; const s = TOUR[i];
+  if (s.pane) showPane(s.pane);
+  const el = s.el();
+  if (!visible(el)) { stepTour(d || 1); return; }
+  if (PHONE()) el.scrollIntoView({ block: s.inside ? 'start' : 'center' });
+  const shown = TOUR.filter((x) => !(x.skip && x.skip())), n = shown.indexOf(s) + 1;
+  card.innerHTML = `<span class="n">${n} of ${shown.length}</span><h3>${s.t}</h3>${s.p ? `<p>${s.p}</p>` : ''}${s.list ? `<ul>${s.list.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>` : ''}
+    <div class="row2"><button type="button" data-tour="skip">Skip</button><span class="sp"></span>${n > 1 ? '<button type="button" data-tour="back">Back</button>' : ''}<button type="button" class="go" data-tour="next">${n === shown.length ? 'Start building' : 'Next'}</button></div>`;
+  placeTour(); card.querySelector('.go').focus({ preventScroll: true });
+}
+function placeTour() {
+  if (!tourOn) return;
+  const s = TOUR[tourI], el = s.el(); if (!el) return;
+  const r = el.getBoundingClientRect(), pad = s.inside ? -8 : 6;
+  Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+  const w = card.offsetWidth, h = card.offsetHeight, gap = 14, W = innerWidth, H = innerHeight;
+  let x, y;
+  if (s.inside) { x = r.left + (r.width - w) / 2; y = Math.min(r.bottom, H) - h - 24; }
+  else if (r.bottom + gap + h < H) { x = r.left + r.width / 2 - w / 2; y = r.bottom + gap; }
+  else if (r.top - gap - h > 0) { x = r.left + r.width / 2 - w / 2; y = r.top - gap - h; }
+  else if (r.right + gap + w < W) { x = r.right + gap; y = r.top + r.height / 2 - h / 2; }
+  else if (r.left - gap - w > 0) { x = r.left - gap - w; y = r.top + r.height / 2 - h / 2; }
+  else { x = (W - w) / 2; y = H - h - 16; }
+  card.style.left = Math.max(12, Math.min(W - w - 12, x)) + 'px'; card.style.top = Math.max(12, Math.min(H - h - 12, y)) + 'px';
+}
+function endTour(done) {
+  if (!tourOn) return; tourOn = false; ring.remove(); card.remove();
+  if (done) { store.set('evo-stage-coach', '1'); if (PHONE()) stageEl.scrollIntoView({ block: 'start' }); }
+}
+addEventListener('resize', placeTour); addEventListener('scroll', placeTour, true);
+
 /* ---------- boot ---------- */
 (async () => {
   try { await document.fonts.load('800 40px "Big Shoulders Display"'); } catch (e) {}
@@ -981,7 +1242,7 @@ function tick() {
   if (saved && saved !== '[]') { lastSaved = saved; load(saved); hint('Welcome back. Your last stage is loaded.'); }
   else { lookOn = 2; loadPreset(PRESETS[2]); renderLooks(); hist.length = 0; $('#undo').disabled = true; }
   let seen = null; try { seen = localStorage.getItem('evo-stage-coach'); } catch (e) {}
-  if (!seen) setTimeout(() => $('#coach').showModal(), 900);
+  if (!seen && !PREVIEW) setTimeout(startTour, 900);
   setShow(true); camera.position.set(7, 5, 15); flyTo('front');
   $('#load').style.opacity = 0; setTimeout(() => $('#load').remove(), 700);
   booted = true; wake();

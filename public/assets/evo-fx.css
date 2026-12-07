@@ -134,7 +134,8 @@ html.fx.fx-hdr-hide:not(.fx-mega-open) [style*="position: sticky; top: 65px"]{to
 .e-sb-steps li span:first-child{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#22C7FF;min-width:26px}
 @media (max-width:960px){.e-sb{grid-template-columns:1fr}}
 
-/* live builder (when /stage-builder/ is deployed) */
-html.fx-builder-live .e-sb{grid-template-columns:1fr}
-html.fx-builder-live .e-sb-stage{aspect-ratio:auto;height:min(80vh,860px);min-height:520px}
-html.fx-builder-live .e-sb-tag{display:none}
+/* the wireframe preview links to the full builder */
+.e-sb-stage > a{color:inherit}
+.e-sb-stage > a:focus-visible{outline:3px solid #22C7FF;outline-offset:-3px;border-radius:28px}
+.e-sb-open{transition:background-color .25s ease,border-color .25s ease}
+.e-sb-stage:hover .e-sb-open{background:rgba(34,199,255,.18);border-color:rgba(143,227,255,.6)}

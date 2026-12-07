@@ -144,7 +144,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=3">
-<link rel="stylesheet" href="/assets/evo-fx.css?v=4">
+<link rel="stylesheet" href="/assets/evo-fx.css?v=5">
 </head>
 <body>
 <div id="dc-root">
@@ -187,17 +187,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px">
       <div role="group" aria-label="Filter photos" style="display: flex; flex-wrap: wrap; gap: 8px">
         
-          <button type="button" aria-pressed="true" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #EDEBE6; background: #EDEBE6; color: #0A0A0A; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">All</button>
+          <button type="button" aria-pressed="true" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #EDEBE6; background: #EDEBE6; color: #0A0A0A; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">All</button>
         
-          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Weddings</button>
+          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Weddings</button>
         
-          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Corporate Events</button>
+          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Corporate Events</button>
         
-          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Concerts &amp; Live Events</button>
+          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Concerts &amp; Live Events</button>
         
-          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Private Parties</button>
+          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Private Parties</button>
         
-          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Behind the scenes</button>
+          <button type="button" aria-pressed="false" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #3A3A3A; background: transparent; color: #EDEBE6; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Behind the scenes</button>
         
       </div>
       <span aria-live="polite" style="font-size: 14px; color: #8A8A86">21 photos</span>
@@ -375,7 +375,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px">
       <div role="group" aria-label="Filter photos" style="display: flex; flex-wrap: wrap; gap: 8px">
         <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
-          <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">{{ f.label }}</button>
+          <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" class="e-chip" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">{{ f.label }}</button>
         </sc-for>
       </div>
       <span aria-live="polite" style="font-size: 14px; color: #8A8A86">{{ countLabel }}</span>
@@ -462,7 +462,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/assets/evo-ask.js?v=3" defer></script>
+<script src="/assets/evo-ask.js?v=4" defer></script>
 <script src="/assets/morphdom.min.js"></script>
 <script src="/assets/evo-dc.js?v=3"></script>
 <script>EvoDC.mount(document.getElementById('dc-root'), document.getElementById('dc-tpl').textContent, document.getElementById('dc-logic').textContent, {"accent":"#E8501E"});</script>
@@ -470,6 +470,6 @@ class Component extends DCLogic {
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=4" defer></script>
+<script src="/assets/evo-fx.js?v=5" defer></script>
 </body>
 </html>

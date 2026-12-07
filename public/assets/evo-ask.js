@@ -18,6 +18,7 @@
     ['Rental catalog', 'Rentals', 'Every piece of gear, with photos', '/rentals#catalog', 'speakers rcf evox subs mic microphone audio led wall tv projector moving head uplight strobe laser cdj mixer booth facade'],
     ['Rental packages', 'Rentals', 'Bundled sound and light kits', '/rentals#packages', 'package bundle kit'],
     ['Rental quote', 'Rentals', 'Build a list and get a quote', '/rentals#quote', 'quote price cost estimate'],
+    ['3D stage builder', 'Rentals', 'Lay out real Evo gear in 3D and order it', '/stage-builder/', '3d stage builder design layout plan truss visualize order'],
     ['Special FX', 'Gear', 'Cold sparks, CO2, low fog, haze', '/rentals#catalog', 'sparks co2 fog haze clouds'],
     ['Events', 'Page', 'Weddings, corporate, live, private parties', '/events', 'events'],
     ['Weddings', 'Events', 'Ceremony, cocktail hour and reception', '/events#weddings', 'wedding bride ceremony reception first dance'],

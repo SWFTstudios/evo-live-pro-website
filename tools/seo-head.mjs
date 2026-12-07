@@ -44,7 +44,10 @@ export const PAGES = [
     description: 'Real Evo Live Pro setups from weddings, corporate events, concerts and private parties in NJ and NYC, plus behind the scenes with Tim and Dom.' },
   { file: 'contact.html', path: '/contact', image: 'og-home.jpg', crumb: 'Contact Us',
     title: 'Contact Evo Live Pro | Book a DJ or Event Production in NJ & NYC',
-    description: 'Tell Evo Live Pro about your event or rental: date, venue, guests and budget. Email info@evolivepro.com. Warehouse in Lyndhurst, NJ 07071.' }
+    description: 'Tell Evo Live Pro about your event or rental: date, venue, guests and budget. Email info@evolivepro.com. Warehouse in Lyndhurst, NJ 07071.' },
+  { file: 'stage-builder/index.html', path: '/stage-builder/', image: 'og-rentals.jpg', crumb: '3D Stage Builder',
+    title: '3D Stage Builder | Design Your Event Setup | Evo Live Pro',
+    description: 'Design your stage in 3D with Evo Live Pro\'s real rental gear: truss, line arrays, moving lights, LED walls and DJ booths. See it from every angle, then send it as an order.' }
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
