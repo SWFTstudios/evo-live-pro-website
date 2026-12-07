@@ -3,21 +3,21 @@
    To add media to an event, add entries to its `media` list: { src, alt } for a photo, { video, poster, alt } for a video. */
 (function () {
   var EVENTS = [
-    { slug: 'paramus-prom', title: 'Paramus Prom', type: 'Prom', gear: '65" TV booth · goal post truss · 8 movers · sparkulars · RCF 945 + 8003',
+    { slug: 'paramus-prom', title: 'Paramus Prom', type: 'Prom', gear: '65" TV Booth · Goal Post Truss · 8 Movers · Sparkulars · RCF 945 + 8003',
       media: [{ src: '/assets/img/setup-prom.webp', alt: 'White DJ booth with a 65 inch screen under goal post truss with eight moving lights in a chandelier ballroom' }] },
-    { slug: 'nba-tip-off', title: 'NBA Tip-Off', type: 'Corporate', gear: 'LED wall content · DJ facade · column speakers',
+    { slug: 'nba-tip-off', title: 'NBA Tip-Off', type: 'Corporate', gear: 'LED Wall Content · DJ Facade · Column Speakers',
       media: [{ src: '/assets/img/install-nba.webp', alt: 'Large LED video wall with flanking screens and a DJ facade in a corporate event space' }] },
-    { slug: 'dancing-on-the-clouds', title: 'Dancing on the clouds', type: 'Wedding', gear: 'Low fog · spotlight · first dance audio',
+    { slug: 'dancing-on-the-clouds', title: 'Dancing on the Clouds', type: 'Wedding', gear: 'Low Fog · Spotlight · First Dance Audio',
       media: [{ video: '/assets/img/clouds.mp4', poster: '/assets/img/clouds-poster.webp', alt: 'Video: couple sharing a first dance on low fog under a spotlight' }] },
-    { slug: 'club-night', title: 'Club night', type: 'Club', gear: 'CO2 blasters · strobe panels · beams on truss',
+    { slug: 'club-night', title: 'Club Night', type: 'Club', gear: 'CO2 Blasters · Strobe Panels · Beams on Truss',
       media: [{ src: '/assets/img/fx-co2.webp', alt: 'DJ firing a CO2 jet over a cheering crowd in a nightclub' }] },
-    { slug: 'festival-main-stage', title: 'Festival main stage', type: 'Festival', gear: 'LED video wall · LED booth facade · stage lighting',
+    { slug: 'festival-main-stage', title: 'Festival Main Stage', type: 'Festival', gear: 'LED Video Wall · LED Booth Facade · Stage Lighting',
       media: [{ src: '/assets/img/concert-ledwall.webp', alt: 'DJ on an outdoor stage in front of an LED wall and LED booth facade' }] },
-    { slug: 'ballroom-wedding', title: 'Ballroom wedding', type: 'Wedding', gear: 'Lit facade · truss uprights · 4 movers · uplighting · tops + subs',
+    { slug: 'ballroom-wedding', title: 'Ballroom Wedding', type: 'Wedding', gear: 'Lit Facade · Truss Uprights · 4 Movers · Uplighting · Tops + Subs',
       media: [{ src: '/assets/img/setup-ballroom.webp', alt: 'Blue lit DJ facade between truss uprights with moving heads and speakers in a gilded ballroom' }] },
-    { slug: 'kearny-tree-lighting', title: 'Kearny Tree Lighting', type: 'Town event', gear: 'Stage deck · PA · backline · uplighting',
+    { slug: 'kearny-tree-lighting', title: 'Kearny Tree Lighting', type: 'Town Event', gear: 'Stage Deck · PA · Backline · Uplighting',
       media: [{ src: '/assets/img/staging-kearny.webp', alt: 'Aluminum stage deck with mics and speakers lit for a town tree lighting festival' }] },
-    { slug: 'new-years-eve', title: "New Year's Eve", type: 'Private', gear: 'DJ · column speakers · mirror balls',
+    { slug: 'new-years-eve', title: "New Year's Eve", type: 'Private', gear: 'DJ · Column Speakers · Mirror Balls',
       media: [{ src: '/assets/img/private-nye.webp', alt: "DJ playing a New Year's Eve party" }] }
   ];
 
@@ -35,7 +35,7 @@
       '<button type="button" class="eg-nav eg-prev" data-eg="prev" aria-label="Previous">' + ARROW(-1) + '</button>' +
       '<button type="button" class="eg-nav eg-next" data-eg="next" aria-label="Next">' + ARROW(1) + '</button>' +
       '<div class="eg-bot"><span class="eg-count" id="eg-count"></span><div class="eg-thumbs" id="eg-thumbs"></div>' +
-      '<button type="button" class="eg-cta" data-eg="ask">Build something like this</button></div>';
+      '<button type="button" class="eg-cta" data-eg="ask">Build Something Like This</button></div>';
     document.body.appendChild(dlg);
     stage = dlg.querySelector('#eg-stage'); titleEl = dlg.querySelector('#eg-title'); kickerEl = dlg.querySelector('#eg-kicker');
     gearEl = dlg.querySelector('#eg-gear'); countEl = dlg.querySelector('#eg-count'); thumbsEl = dlg.querySelector('#eg-thumbs');

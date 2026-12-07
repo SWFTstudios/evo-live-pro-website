@@ -164,7 +164,7 @@
   /* ------------------------------------------------------------ mega menu */
   var MEGA = {
     '/rentals': {
-      label: 'Rentals', all: 'All gear', allHref: '/rentals#catalog', glow: 'rgba(232,80,30,.4)',
+      label: 'Rentals', all: 'All Gear', allHref: '/rentals#catalog', glow: 'rgba(232,80,30,.4)',
       tiles: [
         ['Sound Systems', 'RCF tops, columns, line arrays, subs, mics', '/rentals#cat-sound', '/assets/gear/rcf-evox-12.webp'],
         ['Visuals', 'LED video walls, media screens, projectors', '/rentals#cat-visuals', '/assets/gear/50-media-screen.webp'],
@@ -175,10 +175,10 @@
         ['Power & Cable', 'Distro, power stations, cable ramps', '/rentals#cat-power', '/assets/gear/weighted-base-plates.webp'],
         ['Packages', 'Ready-to-go rigs, priced together', '/rentals#packages', '/assets/gear/scene-rentals-card.webp']
       ],
-      feature: ['/stage-builder/', '/assets/gear/scene-rentals-rig.webp', 'New', 'Build your stage in 3D', 'Lay out Evo’s real truss, speakers and lights and see it before you book.']
+      feature: ['/stage-builder/', '/assets/gear/scene-rentals-rig.webp', 'New', 'Build Your Stage in 3D', 'Lay out Evo’s real truss, speakers and lights and see it before you book.']
     },
     '/events': {
-      label: 'Events', all: 'All events', allHref: '/events', glow: 'rgba(201,162,107,.4)',
+      label: 'Events', all: 'All Events', allHref: '/events', glow: 'rgba(201,162,107,.4)',
       tiles: [
         ['Weddings', 'Ceremony to last dance, planned with you', '/events#weddings', '/assets/img/wedding-dancefloor.webp'],
         ['Corporate', 'Galas, launches, brand activations', '/events#corporate', '/assets/img/install-nba.webp'],
@@ -187,7 +187,7 @@
         ['Packages', 'Wedding and event packages', '/events#packages', '/assets/img/setup-ballroom.webp'],
         ['Venues', 'Where we’ve worked across NY and NJ', '/events#venues', '/assets/img/wedding-entrance.webp']
       ],
-      feature: ['/contact', '/assets/img/wedding-dancefloor.webp', 'Host it with Evo', 'Let us run the night', 'Tim, Dom and the crew plan it, curate it and run it.']
+      feature: ['/contact', '/assets/img/wedding-dancefloor.webp', 'Host It With Evo', 'Let Us Run the Night', 'Tim, Dom and the crew plan it, curate it and run it.']
     }
   };
   var mega, megaKey = null, megaCloseT = 0;
@@ -486,7 +486,8 @@
         var cue = h.querySelector('.fx-cue'); if (cue) { own(cue); tl.from(cue, { opacity: 0, duration: 1 }, 1.4); }
         // Scroll away: the photos drift and the copy lifts out.
         gsap.to(media, { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
-        gsap.to(body, { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'center center', end: 'bottom top', scrub: true } });
+        // Hold the copy fully opaque until the hero is half scrolled away, so it never reads washed out.
+        gsap.to(body, { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'center top', end: 'bottom top', scrub: true } });
         if (bgword) gsap.to(bgword, { xPercent: -12, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
       }
     } else if (mode !== heroMode) {
