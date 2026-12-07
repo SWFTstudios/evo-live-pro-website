@@ -548,6 +548,7 @@ let venue = 'ballroom';
 function setVenue(v) {
   venue = v; room.ballroom.visible = v === 'ballroom'; room.dark.visible = v === 'dark';
   document.querySelectorAll('#room button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.r === v));
+  const rt = $('#roomT'); rt.setAttribute('aria-pressed', v === 'dark'); rt.setAttribute('aria-label', v === 'dark' ? 'Switch to the ballroom' : 'Switch to a dark stage');
   scene.fog.color.set(v === 'ballroom' ? 0x0b0907 : 0x050505); scene.background.copy(scene.fog.color);
   try { localStorage.setItem('evo-stage-room', v); } catch (e) {}
   setShow(show);
@@ -745,7 +746,7 @@ $('#items').addEventListener('click', (e) => {
   const b = e.target.closest('[data-id]'); if (!b) return;
   const it = create(b.dataset.id); const [x, z] = freeSpot(0, 1.2); it.x = x; it.z = z; settle(it); place(); applyMood(); commit(); select(it);
   hint(it.on ? `Added on top of the ${it.on.d.name}.` : 'Added. Drag it, or use the arrow buttons to move it.');
-  if (matchMedia('(max-width:860px)').matches) stageEl.scrollIntoView({ behavior: 'smooth' });
+  if (PHONE.matches) sheet(false);
 });
 function freeSpot(x0, z0) {
   for (let r = 0; r < 12; r++) for (let a = 0; a < Math.max(1, r * 6); a++) {
@@ -865,6 +866,7 @@ function applyMood() {
 }
 function setShow(on) {
   show = on; document.querySelectorAll('#lights button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.l === 'show') === on));
+  const lt = $('#lightT'); lt.setAttribute('aria-pressed', !on); lt.setAttribute('aria-label', on ? 'Turn the room lights up' : 'Back to show lights');
   const ball = venue === 'ballroom';
   hemi.intensity = on ? (ball ? 0.22 : 0.35) : 1.3; key.intensity = on ? 0.6 : 2.0; scene.environmentIntensity = on ? 0.3 : 0.75; glow.visible = on;
   chandLights.forEach((l) => { l.intensity = on ? 1.2 : 9; }); chandMat.color.setRGB(1, 0.72, 0.42).multiplyScalar(on ? 1.2 : 3.5);
@@ -884,17 +886,29 @@ $('#clear').addEventListener('click', () => { items.slice().forEach(remove); pla
 const LOOK_ICON = { main: 'tower', production: 'hex', wedding: 'b3s', video: 'ledwall', clouds: 'spark' };
 let lookOn = null;
 function renderLooks() { $('#presets').innerHTML = PRESETS.map((p, i) => `<button class="look" data-p="${i}" aria-pressed="${lookOn === i}"><img alt="" src="${thumbs[LOOK_ICON[p.id]] || ''}"><span><b>${p.name}</b><small>${p.note}</small></span></button>`).join(''); }
-$('#presets').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; lookOn = +b.dataset.p; loadPreset(PRESETS[lookOn]); renderLooks(); if (matchMedia('(max-width:860px)').matches) stageEl.scrollIntoView({ behavior: 'smooth' }); });
+$('#presets').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; lookOn = +b.dataset.p; loadPreset(PRESETS[lookOn]); renderLooks(); if (PHONE.matches) sheet(false); });
 function showPane(k) {
   document.querySelectorAll('.step').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === k));
   document.querySelectorAll('#tabs .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === k));
   $('#pane-looks').classList.toggle('off', k !== 'looks'); $('#pane-gear').classList.toggle('off', k !== 'gear');
   $('#left').classList.toggle('off', k === 'setup'); $('#setup').classList.toggle('off', k !== 'setup');
 }
+// Phones: the panels open as a sheet over the venue. Tapping the open tab again, or "Show the stage", closes it.
+const PHONE = matchMedia('(max-width:860px)');
+let paneOn = 'looks';
+function sheet(open) { document.documentElement.classList.toggle('sheet', open); resize(); }
 document.querySelector('.steps').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) showPane(b.dataset.s); });
-$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) showPane(b.dataset.t); });
-if (matchMedia('(max-width:860px)').matches) $('#setup').classList.add('off');
-matchMedia('(max-width:860px)').addEventListener('change', (e) => { if (!e.matches) { $('#setup').classList.remove('off'); $('#left').classList.remove('off'); } });
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const open = document.documentElement.classList.contains('sheet');
+  if (open && paneOn === b.dataset.t) return sheet(false);
+  paneOn = b.dataset.t; showPane(paneOn); sheet(true);
+});
+document.querySelectorAll('.shut').forEach((b) => b.addEventListener('click', () => sheet(false)));
+$('#roomT').addEventListener('click', () => { setVenue(venue === 'ballroom' ? 'dark' : 'ballroom'); hint(venue === 'ballroom' ? 'Ballroom' : 'Dark stage'); });
+$('#lightT').addEventListener('click', () => { setShow(!show); hint(show ? 'Show lights' : 'Room lights up'); });
+if (PHONE.matches) $('#setup').classList.add('off');
+PHONE.addEventListener('change', (e) => { sheet(false); if (!e.matches) { $('#setup').classList.remove('off'); $('#left').classList.remove('off'); } else showPane(paneOn); });
 let hintT;
 function hint(t) { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => { h.style.opacity = 0; }, 5000); }
 
