@@ -5,6 +5,8 @@
 /* ---------- Pill ---------- */
 .ea-pill{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:55;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 8px 8px 18px;border:1px solid #2A2A2A;border-radius:var(--r-md);background:rgba(14,14,14,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5);color:#EDEBE6;font:500 15px Inter,system-ui,sans-serif;text-align:left;cursor:pointer;opacity:0;translate:0 16px;pointer-events:none;transition:opacity .35s ease,translate .45s cubic-bezier(.2,.8,.2,1),border-color .2s ease}
 .ea-pill.is-on{opacity:1;translate:0 0;pointer-events:auto}
+/* Step aside while a lightbox or other full-screen overlay marked data-ea-hide is open. */
+body:has([data-ea-hide]) .ea-pill{opacity:0;pointer-events:none}
 .ea-pill:hover,.ea-pill:focus-visible{border-color:#E8501E}
 .ea-pill:focus-visible{outline:2px solid #E8501E;outline-offset:3px}
 .ea-dot{flex:0 0 auto;width:8px;height:8px;border-radius:999px;background:#E8501E;box-shadow:0 0 12px #E8501E;animation:ea-pulse 2.8s ease-out infinite}
