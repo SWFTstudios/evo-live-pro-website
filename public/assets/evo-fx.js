@@ -190,6 +190,7 @@
       feature: ['/contact', '/assets/img/wedding-dancefloor.webp', 'Host It With Evo', 'Let Us Run the Night', 'Tim, Dom and the crew plan it, curate it and run it.']
     }
   };
+  window.EvoMega = MEGA; // the search page indexes these groups too
   var mega, megaKey = null, megaCloseT = 0;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function buildMega() {
@@ -278,6 +279,57 @@
     var megaY = scrollY;
     addEventListener('scroll', function () { if (megaKey && Math.abs(scrollY - megaY) > 24) megaClose(); if (!megaKey) megaY = scrollY; }, { passive: true });
   }
+
+  /* ------------------------------------------------- phone menu dropdowns */
+  // The full-screen menu (#e-menu) gets the same Rentals and Events groups as the desktop mega menu.
+  // Their <li> rows are marked data-keep in the templates, so re-renders leave what we build here alone.
+  function buildPhoneMenu() {
+    [].forEach.call(document.querySelectorAll('#e-menu li[data-mm]'), function (li) {
+      var m = MEGA[li.getAttribute('data-mm')];
+      if (!m || li.__fxMenu) return;
+      li.__fxMenu = true;
+      var link = li.querySelector('a.e-mlink'), id = 'e-mm-' + m.label.toLowerCase();
+      var cur = link && link.getAttribute('aria-current') === 'page';
+      var h = '<button type="button" class="e-mlink e-mm-btn" aria-expanded="false" aria-controls="' + id + '"' + (cur ? ' data-current' : '') + '>' + esc(m.label) +
+        '<svg class="e-mm-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>' +
+        '<div class="e-mm-panel" id="' + id + '"><div class="e-mm-inner"><div class="e-mm-tiles">';
+      m.tiles.forEach(function (t) {
+        h += '<a class="e-mm-tile" href="' + t[2] + '"><img src="' + t[3] + '" alt="" loading="lazy" decoding="async"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></a>';
+      });
+      var f = m.feature;
+      h += '</div><a class="e-mm-feature" href="' + f[0] + '"><img src="' + f[1] + '" alt="" loading="lazy" decoding="async"><span><em>' + esc(f[2]) + '</em><strong>' + esc(f[3]) + '</strong></span></a>' +
+        '<a class="e-mm-all" href="' + m.allHref + '">' + esc(m.all) + ' <span aria-hidden="true">→</span></a></div></div>';
+      li.innerHTML = h;
+      var btn = li.querySelector('.e-mm-btn');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        [].forEach.call(document.querySelectorAll('#e-menu .e-mm-btn[aria-expanded="true"]'), function (b) { if (b !== btn) b.setAttribute('aria-expanded', 'false'); });
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    // A link inside the menu that points at this page only changes the hash, so close the menu for it.
+    var menu = document.getElementById('e-menu');
+    if (menu && !menu.__fxClose) {
+      menu.__fxClose = true;
+      menu.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var u = new URL(a.href, location.href);
+        if (u.pathname.replace(/\.html$/, '') === location.pathname.replace(/\.html$/, '') && menu.hidePopover) { try { menu.hidePopover(); } catch (_) {} }
+      });
+    }
+  }
+  buildPhoneMenu();
+  document.addEventListener('evo:paint', buildPhoneMenu);
+
+  // On phones and tablets (the same widths that get the menu button) the header search icon opens
+  // the search page, which has room for every result. Capture runs before the page's own handlers.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('header button[aria-label="Search the site"]');
+    if (!b || innerWidth >= 1180 || page === 'search') return;
+    e.preventDefault(); e.stopPropagation();
+    location.href = '/search';
+  }, true);
 
   /* ---------------------------------------------------------- Stagera slots */
   function fillStagera() {

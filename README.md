@@ -18,10 +18,13 @@ Staging. The site matches the Layout E design: Home, About Us, Rentals, Events, 
 public/
   index.html, about.html, rentals.html,
   events.html, photos.html, contact.html   Pages built from the Layout E design
+  search.html                               Site search page (phone menu and header search on phones land here)
   404.html                                  Not-found page
   assets/evo-dc.js                          Small runtime that keeps each page interactive
                                             (search, rentals quote, filters, forms)
   assets/evo-inquiry.js                     Sends the booking form to /api/inquiry
+  assets/evo-search.js                      Search page: builds its index in the browser from the live pages
+                                            (sections, headings, list items, rental gear, photos, setups)
   assets/morphdom.min.js                    DOM patching used by the runtime
   assets/evo-fx.js, evo-fx.css              Motion layer: gradient backdrop, GSAP scroll reveals,
                                             smooth scroll, mega dropdown, Stagera embed slots
