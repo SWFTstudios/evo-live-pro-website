@@ -304,7 +304,7 @@ function nimbus() { // Chauvet Nimbus: low-lying "dancing on the clouds" fog
   const layers = [];
   for (let i = 0; i < 3; i++) {
     const t = fogTexture().clone(); t.needsUpdate = true; t.repeat.set(1.5, 1.2);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 4.5), new THREE.MeshBasicMaterial({ map: t, alphaMap: fogEdgeTexture(), transparent: true, opacity: 0.3 - i * 0.08, depthWrite: false, color: 0x8f98a2 }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 4.5), new THREE.MeshBasicMaterial({ map: t, alphaMap: fogEdgeTexture(), transparent: true, opacity: 0.8 - i * 0.18, depthWrite: false, color: 0xd5dce3 }));
     m.rotation.x = -Math.PI / 2; m.position.set(0, 0.05 + i * 0.1, 2.4); m.raycast = noPick; m.userData.fx = true; g.add(m); layers.push(m);
   }
   g.userData.fixture = { lenses: [], beams: [], kind: 'fog', layers }; return g;
@@ -727,7 +727,14 @@ function nudge(dir) { // move one foot, relative to where the camera is looking
 function act(a) {
   const it = selected; if (!it) return;
   if (a === 'done') { select(null); return; }
-  if (a === 'rot') { for (const c of descendants(it)) c.r = (c.r + 45) % 360; place(); commit(); }
+  if (a === 'rot') { // turn 45 degrees; anything standing on it turns with it and stays on top
+    const th = Math.PI / 4, cs = Math.cos(th), sn = Math.sin(th);
+    for (const c of descendants(it)) {
+      c.r = (c.r + 45) % 360;
+      if (c !== it) { const dx = c.x - it.x, dz = c.z - it.z; c.x = it.x + dx * cs + dz * sn; c.z = it.z - dx * sn + dz * cs; }
+    }
+    place(); commit(); select(it);
+  }
   if (a === 'del') { remove(it); place(); commit(); }
   if (a === 'dup') { const n = create(it.id, { ...it.o }); n.r = it.r; const [x, z] = freeSpot(it.x + 0.8, it.z); n.x = x; n.z = z; settle(n); place(); applyMood(); commit(); select(n); }
 }
@@ -826,8 +833,16 @@ function setNdc(e) { const r = renderer.domElement.getBoundingClientRect(); ndc.
 function pick() {
   const hits = ray.intersectObjects(items.map((i) => i.g), true);
   for (const h of hits) { let o = h.object; if (isFx(o)) continue; while (o && !o.userData.item) o = o.parent; if (o) return [o.userData.item, h.point]; }
-  return null;
+  // Truss towers, stands and other thin gear are mostly air, so a finger misses the tubes.
+  // Fall back to each piece's outline box, and take the nearest one the ray passes through.
+  let best = null, bd = Infinity;
+  for (const it of items) {
+    PICKBOX.copy(it.box).expandByScalar(0.06).applyMatrix4(it.g.matrixWorld);
+    if (ray.ray.intersectBox(PICKBOX, PICKPT)) { const d = PICKPT.distanceTo(ray.ray.origin); if (d < bd) { bd = d; best = [it, PICKPT.clone()]; } }
+  }
+  return best;
 }
+const PICKBOX = new THREE.Box3(), PICKPT = new THREE.Vector3();
 renderer.domElement.addEventListener('pointerdown', (e) => {
   if (e.button > 0) return; setNdc(e); const p = pick();
   if (!p) { select(null); return; }
@@ -904,9 +919,17 @@ function setShow(on) {
 $('#lights').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (b) setShow(b.dataset.l === 'show'); });
 $('#room').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) setVenue(b.dataset.r); });
 $('#moods').innerHTML = MOODS.map((m, i) => `<button class="sw" title="${m.name}" aria-label="${m.name}" aria-pressed="${i === 0}" style="background:linear-gradient(135deg,${m.c.join(',')})" data-m="${i}"></button>`).join('');
-$('#moods').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; mood = MOODS[+b.dataset.m]; document.querySelectorAll('.sw').forEach((s) => s.setAttribute('aria-pressed', s === b)); if (!show) setShow(true); applyMood(); });
+function setMood(i) {
+  mood = MOODS[i]; document.querySelectorAll('.sw').forEach((s) => s.setAttribute('aria-pressed', +s.dataset.m === i));
+  $('#moodT i').style.background = `linear-gradient(135deg,${mood.c.join(',')})`; $('#moodT').setAttribute('aria-label', `Light colour: ${mood.name}. Tap for the next colour`);
+  if (!show) setShow(true); applyMood();
+}
+$('#moods').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setMood(+b.dataset.m); });
+$('#moodT').addEventListener('click', () => { setMood((MOODS.indexOf(mood) + 1) % MOODS.length); hint('Light colour: ' + mood.name); });
+setMood(0);
 $('#help').addEventListener('click', () => $('#coach').showModal());
-$('#coachgo').addEventListener('click', () => { $('#coach').close(); try { localStorage.setItem('evo-stage-coach', '1'); } catch (e) {} });
+$('#coachgo').addEventListener('click', () => $('#coach').close());
+$('#coach').addEventListener('close', () => { try { localStorage.setItem('evo-stage-coach', '1'); } catch (e) {} });
 $('#undo').addEventListener('click', undo);
 $('#clear').addEventListener('click', () => { items.slice().forEach(remove); place(); commit(); hint('Stage cleared. Press undo to bring it back.'); });
 const LOOK_ICON = { main: 'tower', production: 'hex', wedding: 'b3s', video: 'ledwall', clouds: 'spark' };
@@ -1014,7 +1037,7 @@ function tick() {
     }
     if (f.kind === 'fog') f.layers.forEach((l, i) => { l.visible = true; l.material.map.offset.set(t * 0.01 * (i + 1) * mv, t * 0.006 * mv); });
     if (f.kind === 'disco') f.ball.rotation.y = t * 0.3 * mv;
-    if (f.wash) f.wash.material.opacity = 0.85 * (f.washK || 0);
+    if (f.wash) { f.wash.visible = (f.washK || 0) > 0; f.wash.material.opacity = 0.85 * (f.washK || 0); }
   });
   candles.forEach((c, i) => { c.scale.y = 1 + Math.sin(t * 9 + i * 1.7) * 0.06 * mv; });
   composer.render(); requestAnimationFrame(tick);
