@@ -8,6 +8,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
@@ -60,7 +61,7 @@ function drawLED(t) {
 /* ---------- light beams ---------- */
 const HAZE = { value: 0.75 }, TIME = { value: 0 };
 const beamVS = `varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
-const beamFS = `uniform vec3 uColor;uniform float uI;uniform float uHaze;uniform float uT;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){float f=pow(abs(dot(vN,vV)),1.8);float d=.72+.14*sin(vUv.y*31.-uT*.9+vUv.x*19.)+.14*sin(vUv.y*13.+uT*.6-vUv.x*41.);float a=pow(1.-vUv.y,1.4)*f*uI*uHaze*d;gl_FragColor=vec4(uColor*a,a);}`;
+const beamFS = `uniform vec3 uColor;uniform float uI;uniform float uHaze;uniform float uT;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){float f=pow(clamp(abs(dot(normalize(vN),normalize(vV))),1e-4,1.),1.8);float d=.72+.14*sin(vUv.y*31.-uT*.9+vUv.x*19.)+.14*sin(vUv.y*13.+uT*.6-vUv.x*41.);float a=pow(clamp(1.-vUv.y,1e-4,1.),1.4)*f*uI*uHaze*d;gl_FragColor=vec4(uColor*a,a);}`;
 function beamMat(color, i) {
   return new THREE.ShaderMaterial({ uniforms: { uColor: { value: new THREE.Color(color) }, uI: { value: i }, uHaze: HAZE, uT: TIME },
     vertexShader: beamVS, fragmentShader: beamFS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
@@ -480,7 +481,7 @@ drape.position.set(0, 4.25, WALLZ); drape.receiveShadow = true; scene.add(drape)
 const glow = new THREE.Mesh(new THREE.PlaneGeometry(24, 9), new THREE.ShaderMaterial({
   uniforms: { uC: { value: new THREE.Color('#E8501E') }, uK: { value: 0.16 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'uniform vec3 uC;uniform float uK;varying vec2 vUv;void main(){float d=distance(vUv,vec2(.5,.15));float a=smoothstep(.6,0.,d)*uK;gl_FragColor=vec4(uC*a,a);}' }));
+  fragmentShader: 'uniform vec3 uC;uniform float uK;varying vec2 vUv;void main(){float d=distance(vUv,vec2(.5,.15));float a=(1.-smoothstep(0.,.6,d))*uK;gl_FragColor=vec4(uC*a,a);}' }));
 glow.position.set(0, 4.5, WALLZ + 0.08); scene.add(glow);
 // floors
 const DF = 16 * FT, DFZ = 2.65; // 16x16 ft dance floor in front of the stage
@@ -565,6 +566,13 @@ scene.add(grid);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
+// Safari (Metal) can turn an edge-case shader value into NaN/Infinity on a single pixel; bloom then
+// blurs it across the whole frame and the stage goes black. Scrub those pixels before bloom.
+composer.addPass(new ShaderPass({
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'uniform sampler2D tDiffuse;varying vec2 vUv;float ok(float v){return (isnan(v)||isinf(v)||!(v>=0.&&v<=64.))?(v>64.?64.:0.):v;}void main(){vec4 c=texture2D(tDiffuse,vUv);gl_FragColor=vec4(ok(c.r),ok(c.g),ok(c.b),ok(c.a));}',
+}));
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.55, 0.82); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
