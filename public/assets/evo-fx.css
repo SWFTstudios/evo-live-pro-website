@@ -192,3 +192,8 @@ html.fx-intro #fx-intro{display:block;position:fixed;inset:0;z-index:2000;pointe
 @media (prefers-reduced-motion:reduce){.e-mm-panel,.e-mm-chev{transition:none}}
 /* Visually hidden, still read by search engines and screen readers */
 .e-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+/* Desktop: content spans the full window with a 2% margin each side (Dec 2026) */
+@media (min-width:1024px){
+  [style*="max-width: 1400px"],[style*="max-width:1400px"],.fx-mega-panel{max-width:none!important;padding-left:2vw!important;padding-right:2vw!important}
+  .e-loop{--e-pad:2vw!important}
+}

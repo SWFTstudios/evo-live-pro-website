@@ -255,7 +255,7 @@
   }
 
   var idx = null, ready = build().then(function (i) { idx = i; return i; });
-  var BROWSE = ['Sound Systems', 'Lighting', 'Special FX', 'Weddings', 'Wedding Packages', 'Venues & Brands We\'ve Worked With', 'Book Your Date'];
+  var BROWSE = ['Sound Systems', 'Lighting', 'Special FX', 'Weddings', 'Wedding Packages', 'Venues We\'ve Worked With', 'Book Your Date'];
 
   function render() {
     var q = input.value.trim();
