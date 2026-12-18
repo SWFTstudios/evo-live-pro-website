@@ -38,7 +38,7 @@
   };
   var PAGE_TONES = {
     home: { hero: 'aurora', intro: 'aurora', services: 'night', work: 'ember', events: 'mono', reviews: 'night', book: 'ember' },
-    events: { weddings: 'mono', corporate: 'night', live: 'ember', private: 'aurora', packages: 'mono', alacarte: 'ember', venues: 'night' },
+    events: { weddings: 'mono', corporate: 'night', live: 'night', private: 'aurora', packages: 'mono', alacarte: 'mono', venues: 'night' },
     rentals: { 'stage-builder': 'night', catalog: 'ember', packages: 'aurora' },
     about: { origins: 'ember', crew: 'aurora', capabilities: 'night' }
   };

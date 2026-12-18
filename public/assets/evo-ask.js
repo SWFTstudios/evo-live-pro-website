@@ -7,7 +7,7 @@
   // Everything the site search knows about: [title, kind, description, link, extra keywords]
   var INDEX = [
     ['Home', 'Page', 'DJ, production, rentals and AV installs', '/', 'home evo live pro'],
-    ['DJ', 'Service', 'Open format DJs and MCs', '/#services', 'dj music mc wedding'],
+    ['DJ', 'Service', 'DJs and MCs: EDM, hip-hop, Latin, club', '/about#djs', 'dj music mc wedding edm hip-hop latin club genre'],
     ['Production', 'Service', 'Lighting, rigging, line arrays, FX', '/#services', 'production lighting rigging truss'],
     ['AV installs', 'Service', 'LED walls, displays, playback', '/#services', 'install av led screens'],
     ['Our Setups', 'Work', 'Every event and the gear behind it', '/#work', 'setups index work portfolio events prom nba club festival sweet 16 kearny new year'],
@@ -28,7 +28,7 @@
     ['Private Parties', 'Events', 'Birthdays, proms, sweet 16s, milestones', '/events#private', 'sweet 16 prom birthday party private milestone'],
     ['Venues', 'Events', 'Where we have worked', '/events#venues', 'venues halls ballroom'],
     ['Photos', 'Page', 'Real Evo setups and behind the scenes', '/photos', 'photos gallery pictures'],
-    ['Contact Us', 'Page', 'Email, warehouse, booking form', '/contact', 'contact email address lyndhurst info'],
+    ['Contact Us', 'Page', 'Email, warehouse, booking form', '/contact', 'contact email address north arlington info'],
     ['Book Your Date', 'Contact', 'Date, venue, guests, budget', '/contact#book', 'book booking date availability quote price']
   ];
   var POPULAR = ['Our Setups', 'Wedding Packages', 'Rental Catalog', 'Tim & Dom', 'Book Your Date'];
