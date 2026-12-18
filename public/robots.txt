@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /search
+Disallow: /api/
+
+Sitemap: https://evolivepro.com/sitemap.xml
