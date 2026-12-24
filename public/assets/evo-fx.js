@@ -342,7 +342,7 @@
       t.className = 'fx-ticket';
       t.innerHTML = '<div class="fx-ticket-stub">' +
         '<div><span class="fx-ticket-tag">Admit one</span><span class="e-disp fx-ticket-name">Your<br>' + (rent ? 'gear' : 'event') + '</span></div>' +
-        '<img src="/assets/img/' + (rent ? 'tim-linearray' : 'production-strobes') + '.webp" alt="" loading="lazy">' +
+        '<img src="/assets/img/' + (rent ? 'stage-truss' : 'production-strobes') + '.webp" alt="" loading="lazy">' +
         '<div class="fx-ticket-info"><span>Evo Live Pro</span><a href="mailto:info@evolivepro.com">info@evolivepro.com</a><span>North Arlington, NJ</span></div></div>' +
         '<div class="fx-ticket-body"><div class="fx-embed-crop"></div></div>';
       var f = document.createElement('iframe');
