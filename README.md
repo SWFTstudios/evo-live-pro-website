@@ -34,6 +34,8 @@ public/
 src/worker.mjs   Worker entry: static pages, plus POST /api/inquiry
 src/inquiry.mjs  Booking form -> Stagera (validation, spam checks, the two API calls)
 tools/prerender.mjs  Rebuilds each page's pre-rendered HTML from its template
+tools/seo.mjs    Writes each page's structured data, sitemap.xml and llms.txt
+src/seo.mjs      www/http redirects to https://evolivepro.com, noindex on workers.dev
 test/            node:test suites (Stagera is mocked; nothing calls the live API)
 wrangler.jsonc   Cloudflare Worker config (name: evo-live-pro-website)
 ```
@@ -57,6 +59,16 @@ split headings alone while their text is unchanged.
 
 After editing a page's template (`dc-tpl`) or logic, run `node tools/prerender.mjs` so the first
 paint matches, and `node tools/prerender.mjs --check` to confirm nothing is stale.
+
+## Search engines and AI answers
+
+Titles, descriptions and share cards are edited in each page's `<head>`. The structured data (JSON-LD),
+`sitemap.xml` and `llms.txt` come from `tools/seo.mjs`. After changing a page, a wedding package or a rental
+category, run `node tools/prerender.mjs`, then `node tools/seo.mjs`; `npm test` fails if either is stale.
+Only state what the pages show: town only, no Reserve price, and no review markup (the reviews on Home are
+from Tim's Flare Entertainment days).
+
+While `COMING_SOON` is "on", crawlers get the Coming Soon page and none of this is visible to them.
 
 ### Stagera embed forms
 
