@@ -1,7 +1,7 @@
+# Every crawler is welcome, including the ones behind AI answers (OAI-SearchBot, GPTBot, PerplexityBot,
+# ClaudeBot, Google-Extended). /search is left crawlable on purpose so its noindex tag can be read.
 User-agent: *
 Allow: /
-Disallow: /preview/
-Disallow: /search
 Disallow: /api/
 
 Sitemap: https://evolivepro.com/sitemap.xml
