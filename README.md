@@ -60,9 +60,12 @@ paint matches, and `node tools/prerender.mjs --check` to confirm nothing is stal
 
 ### Stagera embed forms
 
-The home page's "Host my event" and "Rent equipment" tabs each have an embed slot. Paste the
-Stagera embed URLs into `STAGERA` at the top of `public/assets/evo-fx.js`; until then the site's
-own forms are shown (the event form already posts to Stagera through `/api/inquiry`).
+The Event Inquiry form (Home "Host my event" and Contact) and the Rental Request form (Home "Rent
+equipment") are Stagera embeds, built in Stagera under Admin > Forms. Their URLs are in `STAGERA` at
+the top of `public/assets/evo-fx.js`. The site's own event form shows until the Stagera one has
+loaded, and stays if Stagera can't be reached; it posts to `/api/inquiry`. The gear quote on
+`/rentals` and the stage builder also post to `/api/inquiry`, because a Stagera embed can't be
+pre-filled with a gear list.
 
 ### 3D stage builder
 

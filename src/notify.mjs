@@ -5,7 +5,7 @@
 // Event inquiries and rental / stage-builder inquiries get different subjects and headers so they
 // are easy to tell apart and to filter in the inbox.
 
-export const SOURCES = ['booking-form', 'stage-builder'];
+export const SOURCES = ['booking-form', 'stage-builder', 'rental-quote'];
 const FROM_NAME = 'Evo Live Pro Website';
 const SITE = 'https://evolivepro.com';
 
@@ -15,7 +15,7 @@ export function emailConfigured(env) {
 
 // 'rental' when the person asked for gear only or sent a stage-builder setup; otherwise 'event'.
 export function inquiryKind(d, source) {
-  return d.event_type === 'Rentals only' || source === 'stage-builder' ? 'rental' : 'event';
+  return d.event_type === 'Rentals only' || source === 'stage-builder' || source === 'rental-quote' ? 'rental' : 'event';
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -80,7 +80,8 @@ export function buildEmail(d, { source = 'booking-form', submissionId = '' } = {
     ['Guests', d.guests],
     ['Budget', d.budget]
   ].filter((r) => r[1]);
-  const from = source === 'stage-builder' ? 'the 3D stage builder on /rentals' : 'the website booking form';
+  const from = source === 'stage-builder' ? 'the 3D stage builder on /rentals' : source === 'rental-quote' ? 'the rental quote on /rentals' : 'the website booking form';
+  const gearFrom = source === 'rental-quote' ? 'rental quote' : 'stage builder';
 
   // Plain text
   const t = [];
@@ -90,7 +91,7 @@ export function buildEmail(d, { source = 'booking-form', submissionId = '' } = {
   t.push('', kind === 'rental' ? 'RENTAL DETAILS' : 'EVENT DETAILS');
   details.forEach(([k, v]) => t.push(k + ': ' + v));
   if (gear.length) {
-    t.push('', 'GEAR LIST (from the stage builder)');
+    t.push('', 'GEAR LIST (from the ' + gearFrom + ')');
     gear.forEach((g) => t.push('- ' + g.qty + ' x ' + g.item));
     if (footprint) t.push(footprint);
   }
@@ -128,7 +129,7 @@ export function buildEmail(d, { source = 'booking-form', submissionId = '' } = {
     });
     g += '</table>';
     if (footprint) g += '<p style="margin:8px 0 0;font-size:13px;color:#6b6b76">' + esc(footprint) + '</p>';
-    h += section('Gear list from the stage builder', g);
+    h += section('Gear list from the ' + gearFrom, g);
   }
   if (notes) h += section('Notes', '<div style="font-size:15px;line-height:1.5;color:#15151a;white-space:pre-wrap">' + esc(notes) + '</div>');
   h += '<div style="margin-top:28px"><a href="mailto:' + esc(d.email) + '?subject=' + encodeURIComponent('Re: ' + d.event_name) +

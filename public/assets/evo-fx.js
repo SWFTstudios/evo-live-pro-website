@@ -11,11 +11,11 @@
 (function () {
   'use strict';
 
-  // Stagera embed forms. Paste the embed URL (the iframe src Stagera gives you) for each form.
-  // Empty means the site keeps using its own form, which already posts to Stagera.
+  // Stagera embed forms (Stagera > Admin > Forms > Embed): the iframe src for each form.
+  // Empty means the site keeps using its own form.
   var STAGERA = {
-    host: '',    // "Plan an event" form
-    rentals: ''  // "Rent equipment" form
+    host: 'https://app.stagera.ai/form/event-inquiry-z1vir1',     // "Event Inquiry" form
+    rentals: 'https://app.stagera.ai/form/rental-request-7vp1x6'  // "Rental Request" form
   };
 
   var html = document.documentElement;
@@ -340,9 +340,30 @@
       var f = document.createElement('iframe');
       f.className = 'fx-embed-frame'; f.src = url; f.loading = 'lazy'; f.title = k === 'rentals' ? 'Rental request form' : 'Event inquiry form';
       slot.appendChild(f);
-      html.classList.add('fx-stagera-' + k);
     });
   }
+  // The visitor already started on the site's own form: leave it in place.
+  function fallbackInUse(k) {
+    var fb = document.querySelector('[data-stagera-fallback="' + k + '"]');
+    return !!fb && (fb.contains(document.activeElement) ||
+      [].some.call(fb.querySelectorAll('input,textarea'), function (el) { return !!el.value; }));
+  }
+  // Stagera posts its height once the form has rendered, and again when it changes. The embed stays
+  // collapsed until then, so if Stagera is down or blocked the site's own form is still there.
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'stagera-form-height' || !(d.height > 0)) return;
+    [].forEach.call(document.querySelectorAll('[data-stagera-slot] > iframe'), function (f) {
+      if (f.contentWindow !== e.source || new URL(f.src).origin !== e.origin) return;
+      var k = f.parentNode.getAttribute('data-stagera-slot');
+      if (!html.classList.contains('fx-stagera-' + k)) {
+        if (fallbackInUse(k)) return;
+        html.classList.add('fx-stagera-' + k);
+      }
+      f.style.height = Math.min(Math.ceil(d.height), 6000) + 'px';
+      if (ST) ST.refresh();
+    });
+  });
   fillStagera();
 
   /* --------------------------------------------------- 3D stage builder */

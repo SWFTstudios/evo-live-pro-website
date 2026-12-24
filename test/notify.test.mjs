@@ -120,3 +120,11 @@ test('INQUIRY_CC is sent as cc, skipping anyone already in To', async () => {
   assert.deepEqual(m.cc, ['tim@example.com']);
   assert.deepEqual(m.replyTo, { email: 'jordan@example.com', name: 'Jordan Rivera' });
 });
+
+test('a rental quote from /rentals is a rental email that names its source', () => {
+  const m = buildEmail(Object.assign({}, rental, { notes: '- 2 x RCF ART 915A (15")\nAdd delivery and setup.' }), { source: 'rental-quote' });
+  assert.equal(m.kind, 'rental');
+  assert.match(m.text, /GEAR LIST \(from the rental quote\)\n- 2 x RCF ART 915A \(15"\)/);
+  assert.match(m.text, /NOTES\nAdd delivery and setup\./);
+  assert.match(m.text, /Sent from the rental quote on \/rentals/);
+});

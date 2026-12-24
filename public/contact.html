@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=5">
-<link rel="stylesheet" href="/assets/evo-fx.css?v=8">
+<link rel="stylesheet" href="/assets/evo-fx.css?v=9">
 <link rel="preload" as="image" href="/assets/img/logo-wordmark.png">
 <script>(function(){try{var d=document.documentElement;if(!sessionStorage.getItem('evoIntro')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('fx-intro','fx-nowipe');sessionStorage.setItem('evoIntro','1');setTimeout(function(){d.classList.remove('fx-intro');var e=document.getElementById('fx-intro');if(e)e.remove();},2600);}}catch(e){}})();</script>
 </head>
@@ -195,7 +195,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div aria-hidden="true" class="e-orb" style="position: absolute; left: -15%; bottom: -30%; width: min(80vw, 1000px); aspect-ratio: 1; border-radius: 999px; background: radial-gradient(circle, rgba(232,80,30,0.34) 0%, rgba(232,80,30,0) 60%); filter: blur(30px); pointer-events: none"></div>
     <div style="position: relative; max-width: 1400px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(16px, 3vw, 40px); box-sizing: border-box">
       <h2 class="e-disp rv" style="margin: 0 0 40px; font-weight: 900; font-size: clamp(56px, 9vw, 152px); line-height: 0.84">Tell us about<br><span style="color: #E8501E; text-shadow: 0 0 36px rgba(232,80,30,.55), 0 0 2px rgba(232,80,30,.4)">your event.</span></h2>
-      <div class="rv" style="display: flex; flex-wrap: wrap; background: #EDEBE6; color: #0A0A0A; border-radius: var(--r-xl); overflow: hidden; position: relative">
+      <div data-stagera-slot="host" data-keep></div>
+      <div data-stagera-fallback="host" class="rv" style="display: flex; flex-wrap: wrap; background: #EDEBE6; color: #0A0A0A; border-radius: var(--r-xl); overflow: hidden; position: relative">
         <div style="flex: 1 1 280px; padding: clamp(24px, 3vw, 40px); background: #E8501E; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: relative">
           <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase">Admit one</span><span class="e-disp" style="font-weight: 900; font-size: clamp(44px, 4.5vw, 72px); line-height: 0.88">Your<br>event</span></div>
           
@@ -285,7 +286,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div aria-hidden="true" class="e-orb" style="position: absolute; left: -15%; bottom: -30%; width: min(80vw, 1000px); aspect-ratio: 1; border-radius: 999px; background: radial-gradient(circle, {{ accentGlow }} 0%, rgba(232,80,30,0) 60%); filter: blur(30px); pointer-events: none"></div>
     <div style="position: relative; max-width: 1400px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(16px, 3vw, 40px); box-sizing: border-box">
       <h2 class="e-disp rv" style="margin: 0 0 40px; font-weight: 900; font-size: clamp(56px, 9vw, 152px); line-height: 0.84">Tell us about<br><span style="color: {{ accent }}; text-shadow: 0 0 36px rgba(232,80,30,.55), 0 0 2px rgba(232,80,30,.4)">your event.</span></h2>
-      <div class="rv" style="display: flex; flex-wrap: wrap; background: #EDEBE6; color: #0A0A0A; border-radius: var(--r-xl); overflow: hidden; position: relative">
+      <div data-stagera-slot="host" data-keep></div>
+      <div data-stagera-fallback="host" class="rv" style="display: flex; flex-wrap: wrap; background: #EDEBE6; color: #0A0A0A; border-radius: var(--r-xl); overflow: hidden; position: relative">
         <div style="flex: 1 1 280px; padding: clamp(24px, 3vw, 40px); background: {{ accent }}; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: relative">
           <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase">Admit one</span><span class="e-disp" style="font-weight: 900; font-size: clamp(44px, 4.5vw, 72px); line-height: 0.88">Your<br>event</span></div>
           
@@ -344,7 +346,7 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/assets/evo-ask.js?v=4" defer></script>
-<script src="/assets/evo-inquiry.js"></script>
+<script src="/assets/evo-inquiry.js?v=2"></script>
 <script src="/assets/morphdom.min.js"></script>
 <script src="/assets/evo-dc.js?v=3"></script>
 <script>EvoDC.mount(document.getElementById('dc-root'), document.getElementById('dc-tpl').textContent, document.getElementById('dc-logic').textContent, {"accent":"#E8501E"});</script>
@@ -352,6 +354,6 @@ class Component extends DCLogic {
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=8" defer></script>
+<script src="/assets/evo-fx.js?v=9" defer></script>
 </body>
 </html>
