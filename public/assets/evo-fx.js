@@ -375,7 +375,7 @@
         '<div class="fx-ticket-info"><span>Evo Live Pro</span><a href="mailto:info@evolivepro.com">info@evolivepro.com</a><span>North Arlington, NJ</span></div></div>' +
         '<div class="fx-ticket-body"><div class="fx-embed-crop"></div></div>';
       var f = document.createElement('iframe');
-      f.className = 'fx-embed-frame'; f.src = url; f.loading = 'lazy'; f.title = rent ? 'Rental request form' : 'Event inquiry form';
+      f.className = 'fx-embed-frame'; f.scrolling = 'no'; f.src = url; f.loading = 'lazy'; f.title = rent ? 'Rental request form' : 'Event inquiry form';
       t.querySelector('.fx-embed-crop').appendChild(f);
       slot.appendChild(t);
     });
