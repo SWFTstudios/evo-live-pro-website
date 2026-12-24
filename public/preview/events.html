@@ -154,8 +154,8 @@ class Component extends DCLogic {
       ['UP TO 150 GUESTS', 'The Architectural Essentials', '$5,500', ['Custom DJ furniture', '(2) intelligent lights', '(12) wireless uplights', 'High-end sound system', 'Lead DJ/MC, secondary DJ, production tech']],
       ['UP TO 250 GUESTS', 'The Elevated Design Experience', '$8,500', ['Custom DJ furniture', '(4) intelligent lights, (18) uplights', 'Digital photo booth + attendant', 'FX: (2) cold sparks or Dancing on the Clouds', 'Lead DJ/MC, secondary DJ']],
       ['UP TO 350 GUESTS', 'The Nightlife Reserve', '$12,500', ['DJ furniture with media screen', '(6) intelligent lights, (24) uplights', 'FX suite: CO2 cannons, CO2 jets, (4) cold sparks', 'Concert-level sound', 'Lighting director, content creator, production techs']],
-      ['NO LIMIT', 'The Bespoke Production Reserve', '$22,500+', ['Custom modular LED video wall', 'Tailored stage build, (8) intelligent lights', 'Full FX: lasers, CO2, cold sparks, low fog', 'RCF line array system', 'Master LD, VJ, audio tech, content creator, photo booth']]
-    ].map(([guests, name, price, lines]) => ({ guests, name, price, lines, box: tierBox + (price === '$22,500+' ? '; border-color: #B8FF3C' : '') }));
+      ['NO LIMIT', 'The Bespoke Production Reserve', 'Quote', ['Custom modular LED video wall', 'Tailored stage build, (8) intelligent lights', 'Full FX: lasers, CO2, cold sparks, low fog', 'RCF line array system', 'Master LD, VJ, audio tech, content creator, photo booth']]
+    ].map(([guests, name, price, lines]) => ({ guests, name, price, lines, box: tierBox + (price === 'Quote' ? '; border-color: #B8FF3C' : '') }));
     const carte = [
       ['Ceremony', '$800'], ['Cocktail hour', '$700'], ['Ceremony + cocktail bundle', '$1,300'], ['After party DJ', '$1,000+'],
       ['(2) Retro hexagons', '$300'], ['(2) Lasers + operator', '$1,400'], ['(2) CO2 jets', '$500'], ['Handheld CO2 cannon', '$350'],
