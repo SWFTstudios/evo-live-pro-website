@@ -229,3 +229,14 @@ html.fx-intro #fx-intro{display:block;position:fixed;inset:0;z-index:2000;pointe
   [style*="max-width: 1400px"],[style*="max-width:1400px"],.fx-mega-panel{max-width:none!important;padding-left:2vw!important;padding-right:2vw!important}
   .e-loop{--e-pad:2vw!important}
 }
+
+/* ---------- black-and-white photos fade to color ---------- */
+/* Pages set the grayscale filter and its transition. Hovering a photo, or the card or hero it sits in,
+   clears it. Touch screens have no hover: evo-fx.js colors photos there as they scroll into view. */
+@media (hover:hover){
+  html :hover > :is(img,video):not([src*="gear/"]):not([alt="Evo Live Pro"]),
+  html :is(a,button,figure,.e-snap,.e-ch,.e-slide):hover :is(img,video):not([src*="gear/"]):not([alt="Evo Live Pro"]){filter:grayscale(0) contrast(1) brightness(1)}
+}
+html :is(a,button):focus-visible :is(img,video):not([src*="gear/"]):not([alt="Evo Live Pro"]){filter:grayscale(0) contrast(1) brightness(1)}
+/* The setups preview has an inline transition without filter, so its color would snap instead of fade. */
+.e-index > .e-hide-sm > img{transition:opacity .5s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s ease !important}
