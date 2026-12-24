@@ -2,8 +2,10 @@
 
 A 3D "build your stage" tool for the Rentals page. Visitors pick a real Evo setup or add gear
 from Evo's 2026 Master Inventory, drag it around a live 3D stage, mount lights on truss towers
-and decks, then send the finished list to Evo through the same `/api/inquiry` -> Stagera route
-the booking form uses (event type defaults to "Rentals only", the setup list goes in the notes).
+and decks, then send the finished list to Evo. "Send my setup to Evo" copies the gear list and opens
+Stagera's Rental Request form, where the visitor pastes it into "Gear you need" (Stagera forms can't be
+prefilled). If that form doesn't load in 12 seconds, or on request, our own form emails it through
+`/api/inquiry` instead.
 
 Served at `/stage-builder/`. It is self-contained so it can be linked or embedded
 (`<iframe src="/stage-builder/">`) from the Rentals page without touching the generated pages.
