@@ -386,6 +386,7 @@
     return !!fb && (fb.contains(document.activeElement) ||
       [].some.call(fb.querySelectorAll('input,textarea'), function (el) { return !!el.value; }));
   }
+  var PROBE = 200;
   // Stagera posts its height once the form has rendered, and again when it changes. The embed stays
   // collapsed until then, so if Stagera is down or blocked the site's own form is still there.
   window.addEventListener('message', function (e) {
@@ -398,12 +399,33 @@
         if (fallbackInUse(k)) return;
         html.classList.add('fx-stagera-' + k);
       }
-      var h = Math.min(Math.ceil(d.height), 6000), was = f.offsetHeight;
-      f.style.height = h + 'px';
-      // The full form has a tall empty footer to trim. The short "thank you" screen doesn't, so show
-      // all of it, and bring it into view: the visitor was at the bottom of a much taller form.
-      f.parentNode.classList.toggle('is-form', h > 700);
+      var h = Math.min(Math.ceil(d.height), 6000), box = f.parentNode, was = f.__was || f.offsetHeight;
+      // Stagera never reports less than the frame's own height, so a screen that got shorter (the
+      // "thank you" after sending) looks unchanged. The frame is kept 8px short of its content, so a
+      // height that fits inside it means the content shrank: shrink the frame for a moment to get the
+      // real height. It has to stay partly visible (browsers pause hidden frames), and the 1px
+      // narrower width makes Stagera report again.
+      if (f.__was && h === was) return; // sent before the frame shrank
+      if (!f.__was && f.__sized && h <= was && was > PROBE && (f.__missed || 0) < 3) {
+        f.__was = was;
+        box.style.minHeight = box.offsetHeight + 'px';
+        f.style.width = f.offsetWidth - 1 + 'px';
+        f.style.height = PROBE + 'px';
+        f.__timer = setTimeout(function () { f.__missed = (f.__missed || 0) + 1; size(was + 8); }, 1000);
+        return;
+      }
+      if (f.__was) f.__missed = 0;
+      size(h);
       if (was > 700 && h <= 700) slot.scrollIntoView({ block: 'center' });
+      function size(h) {
+        clearTimeout(f.__timer);
+        f.__was = 0; f.__sized = true;
+        f.style.height = h - 8 + 'px';
+        f.style.width = box.style.minHeight = '';
+        // The full form has a tall empty footer to trim. The short "thank you" screen doesn't, so
+        // show all of it, and bring it into view: the visitor was at the bottom of a much taller form.
+        box.classList.toggle('is-form', h > 700);
+      }
       if (ST) ST.refresh();
     });
   });
