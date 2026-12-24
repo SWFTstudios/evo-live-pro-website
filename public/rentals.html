@@ -133,6 +133,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes eShade{from{opacity:0}to{opacity:1}}
 @keyframes eZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media (max-width: 1000px){.e-split{grid-template-columns:minmax(0,1fr) !important}.e-split aside{position:static !important}}
+/* Quote panel: on the two-column layout it never grows past the window and scrolls on its own.
+   overscroll-behavior also tells Lenis (allowNestedScroll) to leave the page alone at either end. */
+@media (min-width: 1000.02px){
+  #quote{max-height:calc(100vh - 156px);max-height:calc(100dvh - 156px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#A8A59D transparent}
+  #quote>*{flex-shrink:0}
+  #quote>ul{max-height:none !important;overflow:visible !important}
+}
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=5">
