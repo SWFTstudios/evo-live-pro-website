@@ -222,8 +222,6 @@ html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;obj
 .e-rent-3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .e-rent-3d::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,10,20,.1),rgba(7,10,20,.92) 75%),radial-gradient(60% 50% at 85% 10%,rgba(34,199,255,.35),transparent 70%)}
 .e-rent-3d:hover img{transform:scale(1.05)}
-[data-stagera-slot]:empty{display:none}
-html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [data-stagera-fallback="rentals"]{display:none !important}
 @media (max-width:900px){.e-rent{grid-template-columns:1fr}.e-rent-3d{min-height:340px}}
 /* Intro: the section right after the full-screen hero. Starts on the hero's black and settles into the page. */
 .e-intro{position:relative;padding:clamp(40px,6vw,96px) 0 clamp(8px,2vw,24px);background:linear-gradient(180deg,#000 0,rgba(10,10,10,.9) clamp(120px,16vw,240px),rgba(10,10,10,.72) 80%,rgba(10,10,10,0) 100%)}
@@ -252,7 +250,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
 </style>
 
 <link rel="stylesheet" href="/assets/evo-ask.css?v=5">
-<link rel="stylesheet" href="/assets/evo-fx.css?v=8">
+<link rel="stylesheet" href="/assets/evo-fx.css?v=9">
 <link rel="preload" as="image" href="/assets/img/logo-wordmark.png">
 <script>(function(){try{var d=document.documentElement;if(!sessionStorage.getItem('evoIntro')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('fx-intro','fx-nowipe');sessionStorage.setItem('evoIntro','1');setTimeout(function(){d.classList.remove('fx-intro');var e=document.getElementById('fx-intro');if(e)e.remove();},2600);}}catch(e){}})();</script>
 </head>
@@ -721,8 +719,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
       </div>
       </div>
       <div id="way-rent-panel" role="tabpanel" aria-labelledby="way-rent" style="display: none">
-        <div data-stagera-slot="rentals" data-keep></div>
-        <div data-stagera-fallback="rentals" class="e-rent">
+        <div class="e-rent">
           <div class="e-rent-card" style="background: #EDEBE6; color: #0A0A0A">
             <h3 class="e-disp" style="margin: 0; font-weight: 900; font-size: clamp(44px, 4.6vw, 76px); line-height: 0.88">Rent the rig<br>we run.</h3>
             <ol class="e-rent-steps">
@@ -743,6 +740,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
             <span style="margin-top: 22px; font-weight: 700; font-size: 15px; color: #EDEBE6">Open the Builder &#8594;</span>
           </a>
         </div>
+        <div data-stagera-slot="rentals" data-keep></div>
       </div>
     </div>
   </section>
@@ -1048,8 +1046,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
       </div>
       </div>
       <div id="way-rent-panel" role="tabpanel" aria-labelledby="way-rent" style="display: {{ wayRentDisplay }}">
-        <div data-stagera-slot="rentals" data-keep></div>
-        <div data-stagera-fallback="rentals" class="e-rent">
+        <div class="e-rent">
           <div class="e-rent-card" style="background: #EDEBE6; color: #0A0A0A">
             <h3 class="e-disp" style="margin: 0; font-weight: 900; font-size: clamp(44px, 4.6vw, 76px); line-height: 0.88">Rent the rig<br>we run.</h3>
             <ol class="e-rent-steps">
@@ -1070,6 +1067,7 @@ html.fx-stagera-host [data-stagera-fallback="host"],html.fx-stagera-rentals [dat
             <span style="margin-top: 22px; font-weight: 700; font-size: 15px; color: #EDEBE6">Open the Builder &#8594;</span>
           </a>
         </div>
+        <div data-stagera-slot="rentals" data-keep></div>
       </div>
     </div>
   </section>
@@ -1287,7 +1285,7 @@ class Component extends DCLogic {
 </script>
 <script src="/assets/evo-ask.js?v=4" defer></script>
 <script src="/assets/evo-gallery.js?v=3" defer></script>
-<script src="/assets/evo-inquiry.js"></script>
+<script src="/assets/evo-inquiry.js?v=2"></script>
 <script src="/assets/morphdom.min.js"></script>
 <script src="/assets/evo-dc.js?v=3"></script>
 <script>EvoDC.mount(document.getElementById('dc-root'), document.getElementById('dc-tpl').textContent, document.getElementById('dc-logic').textContent, {"accent":"#E8501E"});</script>
@@ -1295,6 +1293,6 @@ class Component extends DCLogic {
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=8" defer></script>
+<script src="/assets/evo-fx.js?v=9" defer></script>
 </body>
 </html>
