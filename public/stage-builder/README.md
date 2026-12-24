@@ -10,7 +10,8 @@ Served at `/stage-builder/`. It is self-contained so it can be linked or embedde
 
 ## Files
 
-- `index.html`: layout, styles, quote dialog.
+- `index.html`: layout, styles, quote dialog, and the loading screen (`EvoLoad`). Files arriving move it to 45%;
+  `boot()` in `builder.js` reports the rest. New modules need a `modulepreload` line so they are counted.
 - `builder.js`: scene, gear models, presets, drag/snap, summary, quote form.
 - `vendor/`: three.js 0.187.0 (MIT, minified) and the few addons used. No CDN at runtime.
 

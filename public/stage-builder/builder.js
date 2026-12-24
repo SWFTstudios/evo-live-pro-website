@@ -18,7 +18,6 @@ const FT = 0.3048, IN = 0.0254;
 const ASSET = location.pathname.includes('/stage-builder') ? '../assets/' : './assets/';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOW = matchMedia('(max-width: 860px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
-$('#logo').src = ASSET + 'img/logo-wordmark.png';
 
 /* ---------- materials ---------- */
 const M = {
@@ -777,13 +776,17 @@ function freeSpot(x0, z0) {
 }
 const SNAP = 0.5 * FT; const snap = (v) => Math.round(v / SNAP) * SNAP;
 
-function renderThumbs() {
+// Lets the loading screen paint between chunks of work (the timer covers background tabs, where frames pause).
+const breathe = () => new Promise((ok) => { requestAnimationFrame(() => setTimeout(ok)); setTimeout(ok, 80); });
+async function renderThumbs(progress) {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setSize(128, 128); r.toneMapping = THREE.ACESFilmicToneMapping;
   const s = new THREE.Scene(); s.environment = ENV; s.environmentIntensity = 0.9;
   s.add(new THREE.HemisphereLight(0xffffff, 0x222222, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 2); dl.position.set(3, 5, 4); s.add(dl);
   const cam = new THREE.PerspectiveCamera(28, 1, 0.01, 100);
-  for (const d of C) {
+  let last = performance.now();
+  for (const [i, d] of C.entries()) {
+    if (performance.now() - last > 40) { progress(i / C.length); await breathe(); last = performance.now(); }
     const g = d.build(defaults(d)); g.traverse((o) => { if (isFx(o)) o.visible = false; });
     if (d.id === 'disco') g.children[1].visible = false;
     const b = measure(g); if (d.id === 'disco') b.min.y = 3.1, b.max.y = 4.1;
@@ -1052,16 +1055,30 @@ function tick() {
 }
 
 /* ---------- boot ---------- */
-(async () => {
-  try { await document.fonts.load('800 40px "Big Shoulders Display"'); } catch (e) {}
-  renderThumbs(); renderCats(); renderLooks(); resize();
+async function boot() {
+  const step = async (p, text) => { EvoLoad.set(p, text); await breathe(); };
+  await step(48, 'Unloading the gear');
+  await Promise.race([document.fonts.load('800 40px "Big Shoulders Display"').catch(() => {}), new Promise((ok) => setTimeout(ok, 3000))]);
+  await renderThumbs((k) => EvoLoad.set(48 + k * 32));
+  renderCats(); renderLooks(); resize();
+  await step(80, 'Setting up the room');
   let rv = 'ballroom'; try { rv = localStorage.getItem('evo-stage-room') || rv; } catch (e) {} setVenue(rv);
+  await step(86, 'Placing the speakers and lights');
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (saved && saved !== '[]') { lastSaved = saved; load(saved); hint('Welcome back. Your last stage is loaded.'); }
+  const back = saved && saved !== '[]';
+  if (back) { lastSaved = saved; load(saved); }
   else { lookOn = 2; loadPreset(PRESETS[2]); renderLooks(); hist.length = 0; $('#undo').disabled = true; }
+  setShow(true);
+  await step(94, 'Bringing up the lights');
+  // The first frame compiles every shader and is the slowest one, so draw it before the curtain opens.
+  camera.position.set(7, 5, 15); fly = null; tick();
+  await breathe();
+  EvoLoad.done();
+  setTimeout(() => {
+    flyTo('front');
+    hint(back ? 'Welcome back. Your last stage is loaded.' : PRESETS[2].name + ': ' + PRESETS[2].note);
+  }, 260);
   let seen = null; try { seen = localStorage.getItem('evo-stage-coach'); } catch (e) {}
-  if (!seen) setTimeout(() => $('#coach').showModal(), 900);
-  setShow(true); camera.position.set(7, 5, 15); flyTo('front');
-  $('#load').style.opacity = 0; setTimeout(() => $('#load').remove(), 700);
-  tick();
-})();
+  if (!seen) setTimeout(() => $('#coach').showModal(), 1500);
+}
+boot().catch((e) => { console.error(e); EvoLoad.fail(); });
