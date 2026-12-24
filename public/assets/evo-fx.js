@@ -369,12 +369,30 @@
         if (fallbackInUse(k)) return;
         html.classList.add('fx-stagera-' + k);
       }
-      var h = Math.min(Math.ceil(d.height), 6000), was = f.offsetHeight;
-      f.style.height = h + 'px';
-      // The full form has a tall empty footer to trim. The short "thank you" screen doesn't, so show
-      // all of it, and bring it into view: the visitor was at the bottom of a much taller form.
-      f.parentNode.classList.toggle('is-form', h > 700);
+      var h = Math.min(Math.ceil(d.height), 6000), box = f.parentNode, was = f.__was || f.offsetHeight;
+      // Stagera never reports less than the frame's own height, so a screen that got shorter (the
+      // "thank you" after sending) looks unchanged. The frame is kept 8px short of its content, so a
+      // height that fits inside it means the content shrank: collapse the frame for a moment to get
+      // the real height. The 1px narrower width makes Stagera report again.
+      if (!f.__was && f.__sized && h <= was) {
+        f.__was = was;
+        box.style.minHeight = box.offsetHeight + 'px';
+        f.style.width = f.offsetWidth - 1 + 'px';
+        f.style.height = '1px';
+        f.__timer = setTimeout(function () { size(was + 8); }, 1000);
+        return;
+      }
+      size(h);
       if (was > 700 && h <= 700) slot.scrollIntoView({ block: 'center' });
+      function size(h) {
+        clearTimeout(f.__timer);
+        f.__was = 0; f.__sized = true;
+        f.style.height = h - 8 + 'px';
+        f.style.width = box.style.minHeight = '';
+        // The full form has a tall empty footer to trim. The short "thank you" screen doesn't, so
+        // show all of it, and bring it into view: the visitor was at the bottom of a much taller form.
+        box.classList.toggle('is-form', h > 700);
+      }
       if (ST) ST.refresh();
     });
   });
