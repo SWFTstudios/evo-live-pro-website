@@ -15,6 +15,10 @@ test('live domain shows Coming Soon (503, noindex) without the password', async 
   for (const path of ['/about', '/rentals', '/sitemap.xml']) assert.equal((await worker.fetch(get('evolivepro.com', path), env())).status, 503);
 });
 
+test('the Coming Soon page can load the analytics script', async () => {
+  assert.equal((await worker.fetch(get('evolivepro.com', '/assets/evo-analytics.js'), env())).status, 200);
+});
+
 test('robots.txt blocks everything while gated', async () => {
   assert.match(await (await worker.fetch(get('evolivepro.com', '/robots.txt'), env())).text(), /Disallow: \//);
 });

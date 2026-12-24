@@ -419,7 +419,11 @@
       }
       if (f.__was) f.__missed = 0;
       size(h);
-      if (was > 700 && h <= 700) slot.scrollIntoView({ block: 'center' });
+      if (was > 700 && h <= 700) {
+        slot.scrollIntoView({ block: 'center' });
+        // Read from the form shrinking to its thank-you screen; Stagera doesn't tell us it was sent.
+        if (window.evoTrack) window.evoTrack('stagera_form_sent', 'stagera-' + k);
+      }
       function size(h) {
         clearTimeout(f.__timer);
         f.__was = 0; f.__sized = true;

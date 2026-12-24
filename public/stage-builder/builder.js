@@ -1033,7 +1033,8 @@ window.addEventListener('message', (e) => {
     clearTimeout(probe); probe = 0;
     if (h > PROBE_H + 20) { formH = h; fit(h - 8); scrop.style.minHeight = ''; return; } // still the form, now shorter
     $('#sdlgh').textContent = 'Your request is in';
-    scrop.classList.remove('is-form'); scrop.style.minHeight = ''; sdlg.classList.add('sent'); sdlg.scrollTop = 0; return;
+    scrop.classList.remove('is-form'); scrop.style.minHeight = ''; sdlg.classList.add('sent'); sdlg.scrollTop = 0;
+    if (window.evoTrack) window.evoTrack('stagera_form_sent', 'stage-builder'); return;
   }
   if (formH && h <= formH - 8) {
     scrop.style.minHeight = scrop.offsetHeight + 'px'; fit(PROBE_H);
@@ -1042,7 +1043,7 @@ window.addEventListener('message', (e) => {
   if (h < 700 && !formH) return; // still loading
   clearTimeout(swait); sbody.classList.add('on'); scrop.classList.add('is-form'); formH = h; fit(h - 8);
 });
-$('#quote').addEventListener('click', openStagera);
+$('#quote').addEventListener('click', () => { if (window.evoTrack) window.evoTrack('quote_click', 'stage-builder'); openStagera(); });
 $('#pcopy').addEventListener('click', copyList);
 $('#sclose').addEventListener('click', () => sdlg.close());
 sdlg.addEventListener('close', () => clearTimeout(swait));
@@ -1072,7 +1073,7 @@ form.addEventListener('submit', async (e) => {
   try {
     const res = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const j = await res.json().catch(() => ({}));
-    if (res.ok && j.ok) { qmsg.textContent = 'Sent. Evo has your setup and will be in touch soon.'; qmsg.className = 'msg on'; subId = null; btn.textContent = 'Sent'; return; }
+    if (res.ok && j.ok) { if (window.evoTrack && !data.website) window.evoTrack('generate_lead', data.source); qmsg.textContent = 'Sent. Evo has your setup and will be in touch soon.'; qmsg.className = 'msg on'; subId = null; btn.textContent = 'Sent'; return; }
     const errs = j.errors || {};
     Object.entries(errs).forEach(([k, v]) => { const s = form.querySelector(`[data-e="${k}"]`); if (s) s.textContent = v; });
     qmsg.textContent = j.message || 'That didn\'t go through. Call or text (201) 913-9558, or copy your setup list.';

@@ -30,7 +30,10 @@
       body: JSON.stringify(data)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (j) {
-        if (res.ok && j.ok) return { ok: true };
+        if (res.ok && j.ok) {
+          if (window.evoTrack && !data.website) window.evoTrack('generate_lead', data.source);
+          return { ok: true };
+        }
         var errs = j.errors || {}, first = Object.keys(errs)[0];
         if (first) {
           var el = els.namedItem(first);

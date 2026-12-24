@@ -78,6 +78,6 @@ export async function handleGate(request, env) {
   if (good && same(cookieOf(request), good)) return null; // unlocked: serve the real site
 
   if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { ...noStore, 'content-type': 'text/plain' } });
-  if (url.pathname === '/assets/img/logo-wordmark.png') return null; // the one asset the coming-soon page needs
+  if (['/assets/img/logo-wordmark.png', '/assets/evo-analytics.js'].includes(url.pathname)) return null; // the assets the coming-soon page needs
   return new Response(page(false), { status: 503, headers: { ...noStore, 'retry-after': '86400', 'content-type': 'text/html; charset=utf-8' } });
 }
