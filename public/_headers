@@ -1,0 +1,12 @@
+# Photos and vendored libraries change rarely: browsers reuse them for a day, then refresh in the background.
+# Pages, CSS and our own scripts are still revalidated on every visit.
+/assets/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/gear/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/stage-builder/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

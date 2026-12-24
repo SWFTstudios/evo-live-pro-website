@@ -12,7 +12,7 @@ test('live domain shows Coming Soon (503, noindex) without the password', async 
   assert.equal(r.status, 503);
   assert.match(await r.text(), /Coming/);
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
-  for (const path of ['/about', '/rentals', '/sitemap.xml']) assert.equal((await worker.fetch(get('www.evolivepro.com', path), env())).status, 503);
+  for (const path of ['/about', '/rentals', '/sitemap.xml']) assert.equal((await worker.fetch(get('evolivepro.com', path), env())).status, 503);
 });
 
 test('the Coming Soon page can load the analytics script', async () => {
