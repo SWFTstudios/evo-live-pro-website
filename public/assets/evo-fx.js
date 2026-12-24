@@ -375,7 +375,7 @@
         '<div class="fx-ticket-info"><span>Evo Live Pro</span><a href="mailto:info@evolivepro.com">info@evolivepro.com</a><span>North Arlington, NJ</span></div></div>' +
         '<div class="fx-ticket-body"><div class="fx-embed-crop"></div></div>';
       var f = document.createElement('iframe');
-      f.className = 'fx-embed-frame'; f.src = url; f.loading = 'lazy'; f.title = rent ? 'Rental request form' : 'Event inquiry form';
+      f.className = 'fx-embed-frame'; f.scrolling = 'no'; f.src = url; f.loading = 'lazy'; f.title = rent ? 'Rental request form' : 'Event inquiry form';
       t.querySelector('.fx-embed-crop').appendChild(f);
       slot.appendChild(t);
     });
@@ -403,14 +403,17 @@
       // Stagera never reports less than the frame's own height, so a screen that got shorter (the
       // "thank you" after sending) looks unchanged. The frame is kept 8px short of its content, so a
       // height that fits inside it means the content shrank: shrink the frame for a moment to get the
-      // real height. It has to stay partly visible (browsers pause hidden frames), and the 1px
-      // narrower width makes Stagera report again.
+      // real height. Browsers pause frames that are off screen, and the visitor is down by the Submit
+      // button, so also move it to where they are looking. The 1px narrower width makes Stagera
+      // report again.
       if (f.__was && h === was) return; // sent before the frame shrank
       if (!f.__was && f.__sized && h <= was && was > PROBE && (f.__missed || 0) < 3) {
         f.__was = was;
         box.style.minHeight = box.offsetHeight + 'px';
         f.style.width = f.offsetWidth - 1 + 'px';
         f.style.height = PROBE + 'px';
+        f.style.transform = 'translateY(' + Math.max(0, Math.min(was - PROBE,
+          (innerHeight - PROBE) / 2 - box.getBoundingClientRect().top)) + 'px)';
         f.__timer = setTimeout(function () { f.__missed = (f.__missed || 0) + 1; size(was + 8); }, 1000);
         return;
       }
@@ -421,7 +424,7 @@
         clearTimeout(f.__timer);
         f.__was = 0; f.__sized = true;
         f.style.height = h - 8 + 'px';
-        f.style.width = box.style.minHeight = '';
+        f.style.width = f.style.transform = box.style.minHeight = '';
         // The full form has a tall empty footer to trim. The short "thank you" screen doesn't, so
         // show all of it, and bring it into view: the visitor was at the bottom of a much taller form.
         box.classList.toggle('is-form', h > 700);
