@@ -17,6 +17,6 @@ export function withAnalytics(response, env, url, Rewriter = globalThis.HTMLRewr
   const id = gtmId(env, url);
   if (!id || !Rewriter || !(response.headers.get('content-type') || '').includes('text/html')) return response;
   return new Rewriter()
-    .on('head', { element(el) { el.append(`<script src="/assets/evo-analytics.js?v=1" data-gtm="${id}" defer></script>`, { html: true }); } })
+    .on('head', { element(el) { el.append(`<script src="/assets/evo-analytics.js?v=2" data-gtm="${id}" defer></script>`, { html: true }); } })
     .transform(response);
 }

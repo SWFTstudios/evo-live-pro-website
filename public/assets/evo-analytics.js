@@ -11,8 +11,10 @@
   s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
   document.head.appendChild(s);
 
-  // form_name is always sent, so a value from an earlier event is never reused.
-  window.evoTrack = function (event, formName) { dl.push({ event: event, form_name: formName || '' }); };
+  // The container forwards gtag-style commands to GA4 but not plain { event: ... } pushes, and a gtag
+  // command has to be an arguments object, not an array.
+  function gtag() { dl.push(arguments); }
+  window.evoTrack = function (event, formName) { gtag('event', event, { form_name: formName || '' }); };
 
   // A Stagera form scrolled into view: the last step we can see for certain, since the form is Stagera's page.
   if (!('IntersectionObserver' in window)) return;
