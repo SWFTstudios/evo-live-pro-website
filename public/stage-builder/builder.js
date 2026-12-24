@@ -989,14 +989,73 @@ PHONE.addEventListener('change', (e) => { sheet(false); if (!e.matches) { $('#se
 let hintT;
 function hint(t) { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => { h.style.opacity = 0; }, 5000); }
 
-/* ---------- quote form -> /api/inquiry (Stagera) ---------- */
+/* ---------- send my setup -> Stagera's Rental Request form ---------- */
+// Stagera can't be prefilled from a link, so the gear list is copied for the customer to paste into "Gear you need".
+// Same URL as STAGERA.rentals in assets/evo-fx.js.
+const STAGERA_FORM = 'https://app.stagera.ai/form/rental-request-7vp1x6';
+const sdlg = $('#sdlg'), sbody = $('#sbody'), scrop = $('#scrop');
+let sframe = null, swait = 0;
+async function copyList() {
+  const text = summaryText; $('#glist').textContent = text;
+  document.querySelector('.paste button').hidden = $('#gl').hidden = !text;
+  if (!text) { $('#pt').textContent = 'Your stage is empty'; $('#ps').textContent = 'Tell us what you need in the form and we\'ll help you choose.'; return; }
+  let ok = true; try { await navigator.clipboard.writeText(text); } catch (e) { ok = false; }
+  $('#pt').textContent = ok ? 'Your gear list is copied' : 'Copy your gear list';
+  $('#ps').textContent = ok ? 'Paste it in the \u201cGear you need\u201d box.' : 'Select the list below and copy it, then paste it in \u201cGear you need\u201d.';
+  $('#pcopy').textContent = ok ? 'Copy Again' : 'Try Copying'; if (!ok) $('#gl').open = true;
+}
+function emailInstead() { clearTimeout(swait); sdlg.close(); openEmail(); }
+function openStagera() {
+  if (sdlg.classList.contains('sent')) { sframe.remove(); sframe = null; sdlg.classList.remove('sent'); $('#sdlgh').textContent = 'Get a price for this setup'; }
+  if (!sframe) {
+    sbody.classList.remove('on'); scrop.classList.remove('is-form');
+    formH = 0; clearTimeout(probe); probe = 0; scrop.style.minHeight = '';
+    sframe = document.createElement('iframe'); sframe.scrolling = 'no'; sframe.title = 'Rental request form'; sframe.src = STAGERA_FORM; scrop.append(sframe);
+  }
+  if (!sbody.classList.contains('on')) {
+    // Stagera down or blocked: fall back to our own form, which emails the setup.
+    clearTimeout(swait); swait = setTimeout(() => { sframe.remove(); sframe = null; if (sdlg.open) emailInstead(); }, 12000);
+  }
+  copyList(); sdlg.showModal(); sdlg.scrollTop = 0;
+}
+// Stagera posts its page height when the form renders, changes or is sent. That height is never less than the
+// iframe's own, and the "thank you" screen always fills the iframe, so on its own it can't tell us the form was sent.
+// Two steps do: keep the iframe 8px short of the form (it only cuts blank footer), and when a height at or under the
+// iframe's comes in, shrink the iframe. The thank-you screen shrinks with it and reports again; a form doesn't.
+let formH = 0, probe = 0;
+const PROBE_H = 480, fit = (h) => { sframe.style.height = h + 'px'; };
+window.addEventListener('message', (e) => {
+  const d = e.data;
+  if (!sframe || e.source !== sframe.contentWindow || e.origin !== new URL(STAGERA_FORM).origin || !d || d.type !== 'stagera-form-height' || !(d.height > 0)) return;
+  if (sdlg.classList.contains('sent')) return;
+  const h = Math.min(Math.ceil(d.height), 6000);
+  if (probe) {
+    clearTimeout(probe); probe = 0;
+    if (h > PROBE_H + 20) { formH = h; fit(h - 8); scrop.style.minHeight = ''; return; } // still the form, now shorter
+    $('#sdlgh').textContent = 'Your request is in';
+    scrop.classList.remove('is-form'); scrop.style.minHeight = ''; sdlg.classList.add('sent'); sdlg.scrollTop = 0; return;
+  }
+  if (formH && h <= formH - 8) {
+    scrop.style.minHeight = scrop.offsetHeight + 'px'; fit(PROBE_H);
+    probe = setTimeout(() => { probe = 0; fit(formH - 8); scrop.style.minHeight = ''; }, 400); return;
+  }
+  if (h < 700 && !formH) return; // still loading
+  clearTimeout(swait); sbody.classList.add('on'); scrop.classList.add('is-form'); formH = h; fit(h - 8);
+});
+$('#quote').addEventListener('click', openStagera);
+$('#pcopy').addEventListener('click', copyList);
+$('#sclose').addEventListener('click', () => sdlg.close());
+sdlg.addEventListener('close', () => clearTimeout(swait));
+$('#salt').addEventListener('click', emailInstead);
+
+/* ---------- backup quote form -> /api/inquiry (email) ---------- */
 const dlg = $('#dlg'), form = $('#qform'), qmsg = $('#qmsg');
 let subId = null, opened = 0;
-$('#quote').addEventListener('click', () => {
+function openEmail() {
   form.notes.value = summaryText || 'I\'d like help choosing a setup.';
   subId = subId || (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
   opened = Date.now(); qmsg.className = 'msg'; dlg.showModal();
-});
+}
 $('#qclose').addEventListener('click', () => dlg.close());
 $('#qcopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(form.notes.value); qmsg.textContent = 'Copied. Paste it into a text or email to Evo.'; }

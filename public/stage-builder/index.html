@@ -190,6 +190,28 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 .hp{position:absolute;left:-9999px}
 .msg{font-size:15px;padding:12px 14px;border-radius:var(--r-md);background:#1a1a1a;display:none}
 .msg.on{display:block}
+/* Stagera's Rental Request form. It is a white page holding a bordered card, so crop its margins and border and
+   tint it to match (same numbers as .fx-embed-* in assets/evo-fx.css). */
+#sdlg{width:min(600px,calc(100vw - 24px))}
+#sdlg .top{display:flex;gap:12px;align-items:flex-start;padding:22px 22px 4px}
+#sdlg .top h2{margin:0;flex:1;font:800 34px/1.05 'Big Shoulders Display',sans-serif}
+#sdlg .x{width:44px;height:44px;border-radius:var(--r-md);border:1px solid var(--line2);background:#1b1b1b;font-size:22px;line-height:1;flex:none}
+.paste{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 22px;background:#121212;border-bottom:1px solid var(--line)}
+.paste b{display:block;font-size:16px}
+.paste span{color:#b9b8b2;font-size:14px}
+.paste button{min-height:44px;padding:0 16px;border:0;border-radius:var(--r-md);background:var(--accent);color:#0a0a0a;font-weight:600;font-size:14px;white-space:nowrap}
+.gl{padding:0 22px}
+.gl summary{cursor:pointer;padding:12px 0;font-size:14px;color:#b9b8b2;min-height:44px}
+.gl pre{margin:0 0 14px;padding:12px 14px;max-height:180px;overflow:auto;white-space:pre-wrap;border-radius:var(--r-md);background:#0c0c0c;border:1px solid var(--line2);font:14px/1.5 Inter,system-ui,sans-serif;user-select:all;-webkit-user-select:all}
+.sbody{display:flex;justify-content:center;padding:22px;background:#EDEBE6;color:#0a0a0a;isolation:isolate;min-height:260px}
+.scrop{width:100%;max-width:438px;overflow:hidden}
+.scrop iframe{display:block;width:calc(100% + 38px);max-width:none;height:1px;margin:-19px;border:0;mix-blend-mode:multiply}
+.scrop.is-form iframe{margin-bottom:-95px}
+.swait{margin:auto;font-weight:600}
+.sbody.on .swait{display:none}.sbody:not(.on) .scrop{position:absolute;visibility:hidden}
+.salt{padding:14px 22px 18px;font-size:14px;color:#b9b8b2}
+.salt button{border:0;background:none;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#sdlg.sent .paste,#sdlg.sent .gl,#sdlg.sent .salt{display:none}
 .tips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .tips li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:var(--r-lg);padding:14px}
 .tips li i{font-style:normal;width:44px;height:44px;border-radius:var(--r-md);background:var(--accent);color:#0a0a0a;display:grid;place-items:center;font:800 24px/1 'Big Shoulders Display',sans-serif}
@@ -397,6 +419,14 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
     <p>To look around, drag on an empty spot, or use the Turn and Closer buttons in the corner.</p>
     <button class="primary" id="coachgo" autofocus>Let's build</button>
   </div>
+</dialog>
+
+<dialog id="sdlg" aria-labelledby="sdlgh">
+  <div class="top"><h2 id="sdlgh">Get a price for this setup</h2><button class="x" type="button" id="sclose" aria-label="Close">&times;</button></div>
+  <div class="paste"><div role="status"><b id="pt"></b><span id="ps"></span></div><button type="button" id="pcopy">Copy Again</button></div>
+  <details class="gl" id="gl"><summary>See your gear list</summary><pre id="glist"></pre></details>
+  <div class="sbody" id="sbody"><p class="swait" role="status">Opening the request form</p><div class="scrop" id="scrop"></div></div>
+  <div class="salt">Form not working? <button type="button" id="salt">Email your setup instead</button></div>
 </dialog>
 
 <dialog id="dlg">
