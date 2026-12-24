@@ -95,8 +95,34 @@ aside{background:var(--panel);overflow:auto;scrollbar-width:thin;scrollbar-color
 .none{color:var(--mute);padding:16px;font-size:15px}
 .stage{position:relative;background:#050505;overflow:hidden;touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none;transition:opacity .6s;z-index:5;background:#050505}
-.load b{display:block;font:800 44px/1 'Big Shoulders Display',sans-serif;color:var(--ink);margin-bottom:8px;text-align:center}
+/* loading screen: covers the whole builder; each light comes on as real progress passes it. Only transform and
+   opacity move, so it keeps gliding while the main thread is busy building the gear. */
+.load{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:72px 20px 24px;background:#070707;overflow:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.load.out{opacity:0;visibility:hidden;pointer-events:none}
+.load .back{position:absolute;left:18px;top:max(14px,env(safe-area-inset-top))}
+.lbox{width:min(600px,100%);text-align:center;transition:transform .7s cubic-bezier(.3,0,.2,1)}
+.load.out .lbox{transform:scale(1.04)}
+.rig{position:relative;height:clamp(190px,36vh,300px);margin-bottom:22px}
+.rig svg{position:absolute;inset:0;width:100%;height:100%;color:#4a4a48}
+.rig .floor{position:absolute;left:4%;right:4%;bottom:-26px;height:60px;background:radial-gradient(closest-side,rgba(237,235,230,.22),rgba(232,80,30,.12) 55%,transparent);opacity:0;transition:opacity .8s}
+.rig .on~.floor{opacity:1}
+.lamp{--c:#E8501E;position:absolute;top:24px;left:var(--x);width:0;height:calc(100% - 24px)}
+.lamp::before{content:"";position:absolute;left:-9px;top:0;width:18px;height:22px;border-radius:4px;background:linear-gradient(#2c2c2c 72%,var(--c) 72%);filter:brightness(.45);transition:filter .5s}.lamp.on::before{filter:none}
+.lamp i{position:absolute;left:-75px;top:20px;width:150px;height:calc(100% - 20px);transform-origin:50% 0;rotate:var(--a);opacity:0;transition:opacity .7s ease-out}
+.lamp i::before{content:"";position:absolute;inset:0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(var(--c),transparent 96%);opacity:.62;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.lamp.on i{opacity:1}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.load h1{margin:0;font:800 clamp(44px,9vw,68px)/1 'Big Shoulders Display',Impact,sans-serif}
+.load .say{margin:10px 0 22px;color:#b9b8b2;font-size:16px;min-height:1.5em}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) 3.2ch;gap:14px;align-items:center;max-width:420px;margin:0 auto;font:800 24px/1 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:8px;border-radius:2px;background:#242424;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lfail{display:none;justify-content:center;flex-wrap:wrap;gap:10px}
+.lfail .primary{min-height:50px;padding:0 24px;font-size:16px}
+.lfail .primary::after{display:none}
+.lfail .ghost{min-height:50px;padding:0 24px;font-size:16px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+@media (max-height:520px){.load{padding:14px 20px}.rig{height:clamp(96px,34vh,150px);margin-bottom:12px}.load h1{font-size:40px}.load .say{margin:4px 0 12px}}
+.load.bad .meter{display:none}.load.bad .lfail{display:flex}
 .views{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
 .views .chip{background:rgba(18,18,18,.82);backdrop-filter:blur(8px);pointer-events:auto}
 .views .chip[aria-pressed=true]{background:var(--ink)}
@@ -216,17 +242,86 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   .it{grid-template-columns:56px minmax(0,1fr) auto}.it img{width:56px;height:56px}
 }
 @media (max-width:600px){.f2{grid-template-columns:1fr}.logo{height:18px}}
-@media (prefers-reduced-motion:reduce){header::after,.primary::after{animation:none}}
+@media (prefers-reduced-motion:reduce){header::after,.primary::after,.lamp i::before{animation:none}.load .lbox{transition:none}.load.out .lbox{transform:none}}
 </style>
 <script type="importmap">
 {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
 </script>
+<link rel="modulepreload" href="./vendor/three.module.js">
+<link rel="modulepreload" href="./vendor/three.core.js">
+<link rel="modulepreload" href="./vendor/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="./vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="./vendor/addons/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="./vendor/addons/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="./vendor/addons/objects/Reflector.js">
+<link rel="modulepreload" href="./vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="./vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="./vendor/addons/shaders/OutputShader.js">
+<link rel="modulepreload" href="./builder.js">
 </head>
 <body>
-<div class="app">
+<div class="load" id="load">
+  <a class="chip back" href="/rentals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Rentals</a>
+  <div class="lbox">
+    <div class="rig" aria-hidden="true">
+      <svg viewBox="0 0 600 24" preserveAspectRatio="none" style="height:24px" fill="none" stroke="currentColor" stroke-width="2"><path vector-effect="non-scaling-stroke" d="M0 4H600M0 20H600M0 20 10 4 20 20M20 20 30 4 40 20M40 20 50 4 60 20M60 20 70 4 80 20M80 20 90 4 100 20M100 20 110 4 120 20M120 20 130 4 140 20M140 20 150 4 160 20M160 20 170 4 180 20M180 20 190 4 200 20M200 20 210 4 220 20M220 20 230 4 240 20M240 20 250 4 260 20M260 20 270 4 280 20M280 20 290 4 300 20M300 20 310 4 320 20M320 20 330 4 340 20M340 20 350 4 360 20M360 20 370 4 380 20M380 20 390 4 400 20M400 20 410 4 420 20M420 20 430 4 440 20M440 20 450 4 460 20M460 20 470 4 480 20M480 20 490 4 500 20M500 20 510 4 520 20M520 20 530 4 540 20M540 20 550 4 560 20M560 20 570 4 580 20M580 20 590 4 600 20"/></svg>
+      <div class="lamp" style="--x:8%;--c:#E8501E;--a:-14deg;--d:0s"><i></i></div><div class="lamp" style="--x:29%;--c:#1F8CFF;--a:-7deg;--d:-1.4s"><i></i></div><div class="lamp" style="--x:50%;--c:#F4F2EC;--a:0deg;--d:-2.3s"><i></i></div><div class="lamp" style="--x:71%;--c:#1F8CFF;--a:7deg;--d:-.7s"><i></i></div><div class="lamp" style="--x:92%;--c:#E8501E;--a:14deg;--d:-3s"><i></i></div>
+      <div class="floor"></div>
+    </div>
+    <h1 id="loadh">Setting the stage</h1>
+    <p class="say" id="loadsay" role="status">Bringing in the truss, speakers and lights</p>
+    <div class="meter"><div class="bar" id="loadbar" role="progressbar" aria-labelledby="loadh" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><span id="loadn" aria-hidden="true">0%</span></div>
+    <div class="lfail"><button class="primary" type="button" id="loadretry">Try Again</button><a class="ghost" href="/rentals">Browse Rentals</a></div>
+  </div>
+</div>
+<noscript><style>.load .meter{display:none}</style></noscript>
+<script>
+/* Loading screen. Runs before the 3D code so it paints at once. 0-45% is files arriving (weighted by size),
+   the rest is reported by builder.js as it builds. EvoLoad.done() fades it out, EvoLoad.fail() offers a way on. */
+(function () {
+  var el = document.getElementById('load'), say = document.getElementById('loadsay'), bar = document.getElementById('loadbar'), num = document.getElementById('loadn');
+  var lamps = el.querySelectorAll('.lamp'), pct = 0, over = false, files = {}, last = -1, since = 0;
+  document.querySelectorAll('link[rel=modulepreload]').forEach(function (l) { files[l.href] = /three\.(core|module)/.test(l.href) ? 40 : /builder\.js/.test(l.href) ? 10 : 1; });
+  var total = Object.keys(files).reduce(function (a, k) { return a + files[k]; }, 0);
+  function set(p, text) {
+    if (over) return;
+    if (text && say.textContent !== text) say.textContent = text;
+    p = Math.min(100, Math.round(p)); if (p <= pct) return; pct = p;
+    bar.firstElementChild.style.transform = 'scaleX(' + p / 100 + ')'; bar.setAttribute('aria-valuenow', p); num.textContent = p + '%';
+    lamps.forEach(function (l, i) { l.classList.toggle('on', p >= [8, 30, 52, 72, 92][i]); });
+  }
+  function stop() { over = true; clearInterval(poll); clearTimeout(slow); }
+  var poll = setInterval(function () {
+    var got = 0; performance.getEntriesByType('resource').forEach(function (r) { if (files[r.name] && r.responseEnd) got += files[r.name]; });
+    // Browsers don't report progress inside a file, so ease toward (never past) the next file while one is on its way.
+    if (got !== last) { last = got; since = Date.now(); }
+    var real = Math.min(1, got / total), wait = (Date.now() - since) / 1000;
+    set(45 * (real + (1 - real) * .4 * (1 - Math.exp(-wait / 5)))); if (got >= total) clearInterval(poll);
+  }, 80);
+  var slow = setTimeout(function () { set(0, 'Still working on it. This can take a little longer on a slow connection.'); }, 12000);
+  window.EvoLoad = {
+    set: function (p, text) { clearInterval(poll); set(p, text); },
+    done: function () { if (over) return; set(100); stop(); setTimeout(function () { el.classList.add('out'); document.querySelector('.app').inert = false; }, 260); setTimeout(function () { el.remove(); }, 1100); },
+    fail: function () {
+      if (over) return; stop(); el.classList.add('bad');
+      document.getElementById('loadh').textContent = 'The stage didn\u2019t open';
+      say.innerHTML = 'Check your connection and try again. If it still won\u2019t open here, call or text us at <a href="tel:+12019139558" style="color:inherit;white-space:nowrap">(201) 913-9558</a> and we\u2019ll plan it with you.';
+    }
+  };
+  document.getElementById('loadretry').addEventListener('click', function () { location.reload(); });
+  window.addEventListener('error', function (e) { if (/\/stage-builder\//.test(e.filename || '') && /\.js/.test(e.filename)) EvoLoad.fail(); });
+})();
+</script>
+<div class="app" inert>
   <header>
     <a class="chip back" href="/rentals" aria-label="Back to rentals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span class="hide-s">Rentals</span></a>
-    <a href="/" aria-label="Evo Live Pro home"><img class="logo" id="logo" alt="Evo Live Pro"></a>
+    <a href="/" aria-label="Evo Live Pro home"><img class="logo" id="logo" src="../assets/img/logo-wordmark.png" width="95" height="22" alt="Evo Live Pro"></a>
     <span class="ttl">Build your stage</span>
     <span class="grow"></span>
     <div class="hg room"><span class="lab">Room</span><div class="seg" id="room" role="group" aria-label="Room"><button data-r="ballroom" aria-pressed="true">Ballroom</button><button data-r="dark" aria-pressed="false">Dark stage</button></div></div>
@@ -257,7 +352,6 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   </aside>
 
   <main class="stage" id="stage">
-    <div class="load" id="load"><div><b>Setting the stage</b>Bringing in the truss, speakers and lights</div></div>
     <div class="views" id="views" role="group" aria-label="Camera"></div>
     <div class="sel" id="sel" aria-live="polite"></div>
     <div class="pad" id="pad" role="group" aria-label="Move the camera">
@@ -329,6 +423,6 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   </form>
 </dialog>
 
-<script type="module" src="./builder.js"></script>
+<script type="module" src="./builder.js" onerror="EvoLoad.fail()"></script>
 </body>
 </html>
