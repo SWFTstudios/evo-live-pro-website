@@ -27,6 +27,15 @@
   "send_email": [
     { "name": "EMAIL" }
   ],
+  // PR previews (`npx wrangler preview`, run by Workers Builds on every branch except main). Deliberately no
+  // EMAIL binding or INQUIRY_* vars, so a form sent from a preview never emails Tim.
+  "previews": {
+    "vars": {
+      "COMING_SOON": "on",
+      "GATED_HOSTS": "evolivepro.com,www.evolivepro.com",
+      "STAGERA_API_BASE": "https://app.stagera.ai/api/v2"
+    }
+  },
   // STAGERA_API_KEY is a secret: set it with `npx wrangler secret put STAGERA_API_KEY`
   // (or in the Cloudflare dashboard), never in this file.
   "observability": {
