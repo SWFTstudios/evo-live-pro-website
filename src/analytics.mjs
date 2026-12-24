@@ -13,10 +13,21 @@ export function gtmId(env, url) {
   return id;
 }
 
+// Google's own snippet, word for word and first in <head>: its "test your website" check reads the HTML for it.
+export const snippet = (id) => `
+<script async src="https://www.googletagmanager.com/gtm.js?id=${id}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script src="/assets/evo-analytics.js?v=2" defer></script>
+`;
+
 export function withAnalytics(response, env, url, Rewriter = globalThis.HTMLRewriter) {
   const id = gtmId(env, url);
   if (!id || !Rewriter || !(response.headers.get('content-type') || '').includes('text/html')) return response;
   return new Rewriter()
-    .on('head', { element(el) { el.append(`<script src="/assets/evo-analytics.js?v=1" data-gtm="${id}" defer></script>`, { html: true }); } })
+    .on('head', { element(el) { el.prepend(snippet(id), { html: true }); } })
     .transform(response);
 }
