@@ -67,6 +67,10 @@ loaded, and stays if Stagera can't be reached; it posts to `/api/inquiry`. The g
 `/rentals` and the stage builder also post to `/api/inquiry`, because a Stagera embed can't be
 pre-filled with a gear list.
 
+The embed sits in the same ticket design as the site's own form (`.fx-ticket` in `evo-fx.css`). Stagera's
+own card border and page padding are trimmed by fixed amounts, so if Stagera changes its form layout,
+re-measure them there.
+
 ### 3D stage builder
 
 `/rentals#stage-builder` holds a wireframe preview. When `/stage-builder/` is deployed, `evo-fx.js`

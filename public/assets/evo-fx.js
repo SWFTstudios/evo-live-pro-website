@@ -337,9 +337,18 @@
       var k = slot.getAttribute('data-stagera-slot'), url = STAGERA[k];
       if (!url || slot.__fxFilled) return;
       slot.__fxFilled = true;
+      var rent = k === 'rentals', t = document.createElement('div');
+      // The same ticket as the site's own form: an orange stub, then the form on cream.
+      t.className = 'fx-ticket';
+      t.innerHTML = '<div class="fx-ticket-stub">' +
+        '<div><span class="fx-ticket-tag">Admit one</span><span class="e-disp fx-ticket-name">Your<br>' + (rent ? 'gear' : 'event') + '</span></div>' +
+        '<img src="/assets/img/' + (rent ? 'stage-truss' : 'party-co2') + '.webp" alt="" loading="lazy">' +
+        '<div class="fx-ticket-info"><span>Evo Live Pro</span><a href="mailto:info@evolivepro.com">info@evolivepro.com</a><span>North Arlington, NJ</span></div></div>' +
+        '<div class="fx-ticket-body"><div class="fx-embed-crop"></div></div>';
       var f = document.createElement('iframe');
-      f.className = 'fx-embed-frame'; f.src = url; f.loading = 'lazy'; f.title = k === 'rentals' ? 'Rental request form' : 'Event inquiry form';
-      slot.appendChild(f);
+      f.className = 'fx-embed-frame'; f.src = url; f.loading = 'lazy'; f.title = rent ? 'Rental request form' : 'Event inquiry form';
+      t.querySelector('.fx-embed-crop').appendChild(f);
+      slot.appendChild(t);
     });
   }
   // The visitor already started on the site's own form: leave it in place.
@@ -353,14 +362,19 @@
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (!d || d.type !== 'stagera-form-height' || !(d.height > 0)) return;
-    [].forEach.call(document.querySelectorAll('[data-stagera-slot] > iframe'), function (f) {
+    [].forEach.call(document.querySelectorAll('[data-stagera-slot] iframe'), function (f) {
       if (f.contentWindow !== e.source || new URL(f.src).origin !== e.origin) return;
-      var k = f.parentNode.getAttribute('data-stagera-slot');
+      var slot = f.closest('[data-stagera-slot]'), k = slot.getAttribute('data-stagera-slot');
       if (!html.classList.contains('fx-stagera-' + k)) {
         if (fallbackInUse(k)) return;
         html.classList.add('fx-stagera-' + k);
       }
-      f.style.height = Math.min(Math.ceil(d.height), 6000) + 'px';
+      var h = Math.min(Math.ceil(d.height), 6000), was = f.offsetHeight;
+      f.style.height = h + 'px';
+      // The full form has a tall empty footer to trim. The short "thank you" screen doesn't, so show
+      // all of it, and bring it into view: the visitor was at the bottom of a much taller form.
+      f.parentNode.classList.toggle('is-form', h > 700);
+      if (was > 700 && h <= 700) slot.scrollIntoView({ block: 'center' });
       if (ST) ST.refresh();
     });
   });
