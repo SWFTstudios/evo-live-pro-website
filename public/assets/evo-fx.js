@@ -322,6 +322,35 @@
   buildPhoneMenu();
   document.addEventListener('evo:paint', buildPhoneMenu);
 
+  /* ------------------------------------------- photo color on touch screens */
+  // Black-and-white photos fade to color on hover (evo-fx.css). Touch screens have no hover, so there a
+  // photo colors in while it is in the middle of the screen. Web animations need no attributes in #dc-root.
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches && window.IntersectionObserver && Element.prototype.animate) {
+    var colorAnims = new WeakMap(), colorSeen = new WeakSet(), colorT = 0;
+    var colorIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var el = e.target, an = colorAnims.get(el);
+        if (!an) {
+          if (!e.isIntersecting) return;
+          an = el.animate([{ filter: getComputedStyle(el).filter }, { filter: 'grayscale(0) contrast(1) brightness(1)' }], { duration: 700, easing: 'ease', fill: 'both' });
+          colorAnims.set(el, an);
+          return;
+        }
+        an.playbackRate = e.isIntersecting ? 1 : -1;
+        an.play();
+      });
+    }, { rootMargin: '-25% -12% -25% -12%' });
+    var colorScan = function () {
+      [].forEach.call(document.querySelectorAll('img, video'), function (el) {
+        if (colorSeen.has(el) || !/grayscale\(1\)/.test(getComputedStyle(el).filter)) return;
+        colorSeen.add(el);
+        colorIO.observe(el);
+      });
+    };
+    colorScan();
+    new MutationObserver(function () { clearTimeout(colorT); colorT = setTimeout(colorScan, 200); }).observe(document.body, { childList: true, subtree: true });
+  }
+
   // On phones and tablets (the same widths that get the menu button) the header search icon opens
   // the search page, which has room for every result. Capture runs before the page's own handlers.
   document.addEventListener('click', function (e) {
