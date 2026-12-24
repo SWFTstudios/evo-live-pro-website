@@ -80,7 +80,7 @@ swaps the preview for an iframe of it (lazy-loaded, about 80vh tall) inside `#st
 ## Hosting
 
 The site runs on a Cloudflare Worker named `evo-live-pro-website`, serving `public/` as static assets. Workers Builds is connected to this repo (Dec 2026): every merge to `main` builds and deploys to
-https://evo-live-pro-website.elombe.workers.dev with `npx wrangler deploy`. Vercel is not used.
+https://evo-live-pro-website.elombe.workers.dev with `npx wrangler deploy`. Vercel is not used (`vercel.json` turns its automatic builds off).
 
 ## Booking form and Stagera
 
