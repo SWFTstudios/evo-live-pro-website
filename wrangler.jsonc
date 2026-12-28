@@ -12,7 +12,7 @@
   "vars": {
     // Coming-soon gate on the live domain (src/gate.mjs). "on" shows a Coming Soon page + password; "off" launches the site.
     // SITE_PASSWORD is a secret: `npx wrangler secret put SITE_PASSWORD`. workers.dev preview URLs are never gated.
-    "COMING_SOON": "on",
+    "COMING_SOON": "off",
     "GATED_HOSTS": "evolivepro.com,www.evolivepro.com",
     // Google Tag Manager container. Loads only on evolivepro.com, never on previews or workers.dev (src/analytics.mjs).
     "GTM_ID": "GTM-P8H8TVRK",
