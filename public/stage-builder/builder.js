@@ -1076,9 +1076,9 @@ form.addEventListener('submit', async (e) => {
     if (res.ok && j.ok) { if (window.evoTrack && !data.website) window.evoTrack('generate_lead', data.source); qmsg.textContent = 'Sent. Evo has your setup and will be in touch soon.'; qmsg.className = 'msg on'; subId = null; btn.textContent = 'Sent'; return; }
     const errs = j.errors || {};
     Object.entries(errs).forEach(([k, v]) => { const s = form.querySelector(`[data-e="${k}"]`); if (s) s.textContent = v; });
-    qmsg.textContent = j.message || 'That didn\'t go through. Call or text (201) 913-9558, or copy your setup list.';
+    qmsg.textContent = j.message || 'That didn\'t go through. Copy your setup list and email it to info@evolivepro.com.';
   } catch (err) {
-    qmsg.textContent = 'This preview can\'t send yet. On the live site this goes straight to Evo. Copy your setup list for now.';
+    qmsg.textContent = 'That didn\'t go through. Copy your setup list and email it to info@evolivepro.com.';
   }
   qmsg.className = 'msg on'; btn.disabled = false; btn.textContent = 'Send to Evo';
 });
