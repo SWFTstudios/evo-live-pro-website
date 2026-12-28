@@ -52,6 +52,8 @@ canvas files, so edit the design first and rebuild rather than editing the HTML 
 Tim signs in at swftstudios.com and presses **Edit Website**. The dashboard writes a one-time ticket (hashed,
 two minutes) into the `EDITS` database and sends him to `/__edit/enter`, which starts a 12-hour editing session.
 He clicks words or a photo, sees the change on the page, and publishes. Every publish is kept in `edit_history`.
+The photo library shows everything he has uploaded (`uploads` table) and every photo that came with the site
+(`public/assets/photos.json`). `/__edit/view` is the picture of the site in his dashboard, also opened with a ticket.
 
 Edits are laid over the built pages, not written into them. `applyEdits` in `evo-dc.js` runs in the Worker on the
 pre-rendered HTML and in the browser on every repaint. A piece of copy is identified by its section plus a hash of
@@ -88,6 +90,7 @@ paint matches, and `node tools/prerender.mjs --check` to confirm nothing is stal
 Titles, descriptions and share cards are edited in each page's `<head>`. The structured data (JSON-LD),
 `sitemap.xml` and `llms.txt` come from `tools/seo.mjs`. After changing a page, a wedding package or a rental
 category, run `node tools/prerender.mjs`, then `node tools/seo.mjs`; `npm test` fails if either is stale.
+After adding or removing a photo, run `node tools/photos.mjs` so it shows in the editor's photo library.
 Only state what the pages show: town only, no Reserve price, and no review markup (the reviews on Home are
 from Tim's Flare Entertainment days).
 

@@ -11,7 +11,7 @@ export default {
     const url = new URL(request.url);
     const moved = canonicalRedirect(request, url);
     if (moved) return moved;
-    if (url.pathname.startsWith('/__edit/')) return handleEditor(request, env, url);
+    if (url.pathname.startsWith('/__edit/')) return handleEditor(request, env, url, (r) => serveAsset(r, env, new URL(r.url)));
     if (url.pathname.startsWith('/media/')) return serveMedia(request, env, url);
     const editor = await editorOf(request, env);
     if (!editor && gateApplies(env, url)) {

@@ -58,11 +58,11 @@
   }
 
   var noteTimer;
-  function note(text) {
+  function note(text, stay) {
     var old = document.querySelector('.edx-note'); if (old) old.remove();
     document.body.append(h('div', { className: 'edx edx-note', role: 'status', text: text }));
     clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () { var n = document.querySelector('.edx-note'); if (n) n.remove(); }, 5000);
+    if (!stay) noteTimer = setTimeout(function () { var n = document.querySelector('.edx-note'); if (n) n.remove(); }, 5000);
   }
 
   /* ---------------------------------------------------------------- toolbar */
@@ -79,6 +79,7 @@
   review = btn('Publish', function () { openPanel('review'); }, 'edx-main');
   document.body.append(h('div', { className: 'edx edx-bar', role: 'toolbar', 'aria-label': 'Website editor' },
     h('div', { className: 'edx-modes', role: 'group', 'aria-label': 'Mode' }, modeEdit, modeBrowse),
+    btn('Photos', function () { openPanel('photos'); }),
     btn('History', function () { openPanel('history'); }),
     h('a', { className: 'edx-btn edx-wide', href: ED.dashboard, text: 'Dashboard' }),
     review));
@@ -157,14 +158,22 @@
     });
   }
 
-  function editPhoto(nodes, pick) {
+  function send(blob, name) { return api('upload', { method: 'POST', body: blob, headers: { 'content-type': blob.type, 'x-photo-name': encodeURIComponent(name) } }); }
+
+  function editPhoto(nodes, pick, put) {
     var node = nodes[pick || 0], key = node.getAttribute('data-ed-img'), f = ED.fields[key];
     if (!f) return;
     var rect = node.getBoundingClientRect(), start = nowOf(key, f);
+    // Cancel goes back to how this spot was when it was first clicked, also after a visit to the library.
+    if (put && put.from) start = put.from;
+    function cancel() { set(key, f, start); closeCard(); }
     var shot = h('img', { className: 'edx-photo', src: start.src, alt: '' });
     var err = h('p', { className: 'edx-err', role: 'alert', hidden: true });
     var file = h('input', { type: 'file', accept: 'image/*', hidden: true });
-    var choose = btn('Upload a New Photo', function () { file.click(); }, 'edx-main');
+    var choose = btn('Upload New', function () { file.click(); });
+    var lib = btn('Photo Library', function () {
+      openPanel('photos', { now: nowOf(key, f).src, title: 'Choose a Photo', pick: function (p) { closePanel(); editPhoto(nodes, pick, Object.assign({}, p, { from: start })); } });
+    }, 'edx-main');
     var reset = btn('Reset to Original', function () { change(originalOf(f)); }, 'edx-text');
     var alt = f.alt ? h('input', { type: 'text', value: start.alt || '', maxLength: 300 }) : null;
     function change(v) {
@@ -174,13 +183,15 @@
       reset.hidden = same(v, originalOf(f));
       select('[data-ed-img="' + key + '"]');
     }
+    // A photo from the library brings its own description. The spot's first photo brings back everything it had.
+    function use(p) { change(p.src === f.original ? originalOf(f) : { src: p.src, alt: alt ? (p.at ? alt.value : p.name) : '' }); }
     if (alt) alt.addEventListener('input', function () { set(key, f, { src: nowOf(key, f).src, alt: alt.value }); });
     file.addEventListener('change', function () {
       if (!file.files[0]) return;
       err.hidden = true; choose.disabled = true; choose.textContent = 'Uploading…';
-      shrink(file.files[0]).then(function (b) { return api('upload', { method: 'POST', body: b, headers: { 'content-type': b.type } }); })
+      shrink(file.files[0]).then(function (b) { return send(b, file.files[0].name); })
         .then(function (d) { change({ src: d.src, alt: alt ? alt.value : '' }); }, function (e) { err.textContent = e.message; err.hidden = false; })
-        .then(function () { choose.disabled = false; choose.textContent = 'Upload a New Photo'; file.value = ''; });
+        .then(function () { choose.disabled = false; choose.textContent = 'Upload New'; file.value = ''; });
     });
     var picks = nodes.length > 1 ? h('div', { className: 'edx-picks', role: 'group', 'aria-label': 'Photos in this spot' }) : null;
     if (picks) nodes.forEach(function (n, i) {
@@ -189,13 +200,14 @@
       b.append(h('img', { src: n.getAttribute('src'), alt: '' }));
       picks.append(b);
     });
-    openCard('Change Photo', rect, [picks ? h('p', { className: 'edx-soft', text: 'These ' + nodes.length + ' photos take turns in this spot. Pick the one to change.' }) : null, picks, shot, err,
+    openCard('Change Photo', rect, [picks ? h('p', { className: 'edx-soft', text: 'These ' + nodes.length + ' photos take turns in this spot. Pick the one to change.' }) : null, picks, shot, err, h('div', { className: 'edx-row edx-two' }, lib, choose),
       alt ? h('label', {}, 'What’s in the Photo', alt, h('span', { className: 'edx-soft', style: 'font-weight:400', text: 'Read aloud to visitors who can’t see it, and used by Google.' })) : null,
-      h('div', { className: 'edx-row' }, choose, btn('Done', closeCard), reset), file]);
-    onKey = function (e) { if (e.key === 'Escape') closeCard(); };
-    reset.hidden = same(start, originalOf(f));
+      h('div', { className: 'edx-row' }, btn('Done', closeCard), btn('Cancel', cancel), reset), file]);
+    onKey = function (e) { if (e.key === 'Escape') cancel(); };
+    if (put) use(put);
+    reset.hidden = same(nowOf(key, f), originalOf(f));
     select('[data-ed-img="' + key + '"]');
-    choose.focus({ preventScroll: true });
+    lib.focus({ preventScroll: true });
   }
 
   /* --------------------------------------------------------- review, history */
@@ -221,16 +233,19 @@
     if ((a.alt || '') !== (b.alt || '')) box.append(diff(a.alt || '', b.alt || ''));
     return box;
   }
-  function openPanel(which) {
+  var TITLES = { review: 'Review Your Changes', history: 'History', photos: 'Your Photos' };
+  function openPanel(which, opts) {
     closeCard(); closePanel();
     back = document.activeElement;
     var list = h('ul', { className: 'edx-list' }), foot = h('footer', { hidden: true });
     var x = btn('Close', closePanel);
-    panel = h('section', { className: 'edx edx-panel', role: 'dialog', 'aria-label': which === 'review' ? 'Review changes' : 'History' },
-      h('header', {}, h('h2', { text: which === 'review' ? 'Review Your Changes' : 'History' }), x), list, foot);
+    panel = h('section', { className: 'edx edx-panel', role: 'dialog', 'aria-label': opts && opts.title || TITLES[which] },
+      h('header', {}, h('h2', { text: opts && opts.title || TITLES[which] }), x), list, foot);
     document.body.append(panel);
     onKey = null; x.focus();
-    if (which === 'review') reviewList(list, foot); else {
+    if (which === 'review') reviewList(list, foot);
+    else if (which === 'photos') photoLibrary(list, foot, opts || {});
+    else {
       historyList(list);
       foot.hidden = false;
       foot.append(h('a', { className: 'edx-btn', href: ED.dashboard, text: 'Back to Your Dashboard' }));
@@ -261,6 +276,64 @@
     foot.append(err, h('p', { className: 'edx-soft', text: 'Visitors see these as soon as you publish. You can put anything back from History.' }), go);
     draw();
   }
+  /* Every photo: uploads first, then the ones that came with the site. Opened from a photo on the page it puts
+     the pick there. Opened from the toolbar, the pick waits for a click on the page. */
+  var placing = null;
+  function photoLibrary(list, foot, opts) {
+    list.classList.add('edx-lib');
+    var err = h('p', { className: 'edx-err', role: 'alert', hidden: true });
+    var find = h('input', { type: 'text', placeholder: 'Search photos', 'aria-label': 'Search photos' });
+    var file = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+    var up = btn('Upload Photos', function () { file.click(); });
+    var all = [];
+    list.before(h('div', { className: 'edx-find' }, find));
+    foot.hidden = false;
+    foot.append(err, up, file);
+    function pick(p) {
+      if (opts.pick) return opts.pick(p);
+      placing = p; closePanel();
+      note('Now click the photo on the page you want to replace.', true);
+    }
+    function draw() {
+      var q = find.value.trim().toLowerCase(), group, grid, shown = 0;
+      var using = [].map.call(document.querySelectorAll('[data-ed-img]'), function (n) { return n.getAttribute('src'); });
+      list.replaceChildren();
+      all.forEach(function (p) {
+        if (q && (p.name + ' ' + p.group).toLowerCase().indexOf(q) < 0) return;
+        shown++;
+        if (p.group !== group) { group = p.group; grid = h('div', { className: 'edx-grid' }); list.append(h('li', {}, h('h3', { text: group }), grid)); }
+        var tag = p.src === opts.now ? 'In This Spot' : using.indexOf(p.src) >= 0 ? 'On This Page' : '';
+        var b = btn('', function () { pick(p); });
+        b.title = p.name;
+        b.append(h('img', { src: p.src, alt: '', loading: 'lazy' }), h('span', { className: 'edx-name', text: p.name }));
+        if (tag) b.append(h('span', { className: 'edx-tag', text: tag }));
+        if (p.src === opts.now) b.setAttribute('aria-current', 'true');
+        grid.append(b);
+      });
+      if (!shown) list.append(h('li', { className: 'edx-soft', text: 'No photos match that.' }));
+    }
+    function load() {
+      return api('photos').then(function (d) { all = d.photos; draw(); }, function (e) { list.replaceChildren(h('li', { className: 'edx-err', text: e.message })); });
+    }
+    find.addEventListener('input', draw);
+    file.addEventListener('change', function () {
+      var files = [].slice.call(file.files);
+      if (!files.length) return;
+      err.hidden = true; up.disabled = true;
+      files.reduce(function (p, one, i) {
+        return p.then(function () {
+          up.textContent = files.length > 1 ? 'Uploading ' + (i + 1) + ' of ' + files.length + '…' : 'Uploading…';
+          return shrink(one).then(function (b) { return send(b, one.name); });
+        });
+      }, Promise.resolve()).catch(function (e) { err.textContent = e.message; err.hidden = false; }).then(function () {
+        up.disabled = false; up.textContent = 'Upload Photos'; file.value = ''; find.value = '';
+        list.scrollTop = 0;
+        return load();
+      });
+    });
+    list.append(h('li', { className: 'edx-soft', text: 'Loading…' }));
+    load();
+  }
   function historyList(list) {
     list.append(h('li', { className: 'edx-soft', text: 'Loading…' }));
     api('history').then(function (d) {
@@ -288,9 +361,10 @@
     var at = document.elementsFromPoint(e.clientX, e.clientY), t = null, photos = [], seen = {};
     t = e.target.closest('evo-t');
     if (!t) { var host = e.target.closest('a,button,h1,h2,h3,p,li'), inside = host ? host.querySelectorAll('evo-t') : []; if (inside.length === 1) t = inside[0]; }
-    if (t) return editText(t);
+    if (t && !placing) return editText(t);
     var hit = at.filter(function (n) { return n.matches('[data-ed-img]'); })[0];
     if (hit) {
+      var old = document.querySelector('.edx-note'); if (old) old.remove();
       // Slideshows stack several photos in one spot, most of them see-through: offer them all, the visible one first picked.
       var box = hit.getBoundingClientRect(), pick = 0, most = -1;
       [].forEach.call(hit.parentNode.querySelectorAll(':scope > [data-ed-img]'), function (n) {
@@ -301,9 +375,11 @@
         if (o > most) { most = o; pick = photos.length; }
         photos.push(n);
       });
-      return editPhoto(photos, pick);
+      var put = placing; placing = null;
+      return editPhoto(photos, pick, put);
     }
     closeCard();
+    if (placing) { placing = null; note('That isn’t a photo you can change. Open Photos to pick again.'); }
   }, true);
   window.addEventListener('submit', function (e) { if (editing && !inEditor(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   window.addEventListener('keydown', function (e) {

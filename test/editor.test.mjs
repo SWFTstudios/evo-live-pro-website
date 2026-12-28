@@ -15,7 +15,7 @@ const home = read('public/index.html');
 // D1 on top of node:sqlite, just enough for the Worker.
 function d1() {
   const db = new DatabaseSync(':memory:');
-  db.exec(read('migrations/0001_site_edits.sql'));
+  db.exec(read('migrations/0001_site_edits.sql') + read('migrations/0002_uploads.sql'));
   const prepare = (sql, args = []) => ({
     bind: (...a) => prepare(sql, a),
     first: async () => db.prepare(sql).get(...args) ?? null,
@@ -32,7 +32,7 @@ function site(over = {}) {
   const env = {
     EDITS: d1(), COMING_SOON: 'on', SITE_PASSWORD: 'x',
     MEDIA: { put: async (k, v) => { files.set(k, v); }, get: async (k) => (files.has(k) ? { body: files.get(k), httpEtag: '"m"' } : null) },
-    ASSETS: { fetch: async (r) => { seen.push(r); const p = new URL(r.url).pathname; return p === '/' || p === '/about' ? new Response(p === '/' ? home : read('public/about.html'), { headers: { 'content-type': 'text/html; charset=utf-8', etag: '"code"' } }) : new Response('asset'); } },
+    ASSETS: { fetch: async (r) => { seen.push(r); const p = new URL(r.url).pathname; return p === '/' || p === '/about' ? new Response(p === '/' ? home : read('public/about.html'), { headers: { 'content-type': 'text/html; charset=utf-8', etag: '"code"' } }) : p === '/assets/photos.json' ? new Response(read('public/assets/photos.json')) : new Response('asset'); } },
     ...over
   };
   return { env, files, seen, go: (path, init) => worker.fetch(new Request(HOST + path, { redirect: 'manual', ...init }), env) };
@@ -176,4 +176,36 @@ test('edit mode loads the editor on Home, skips the numbers, and sends other pag
 test('if the database is down, visitors still get the original page', async () => {
   const s = site({ COMING_SOON: 'off', EDITS: { prepare() { throw new Error('down'); } } });
   assert.equal(await (await s.go('/')).text(), home);
+});
+
+const WEBP = new Uint8Array([...'RIFF0000WEBPVP8 '].map((c) => c.charCodeAt(0)));
+
+test('the photo library lists uploads by name, newest first, then the photos that came with the site', async () => {
+  const s = site(), { cookie } = await signIn(s);
+  const up = (name) => s.go('/__edit/upload', { method: 'POST', headers: { cookie, origin: HOST, 'x-photo-name': name }, body: WEBP });
+  const first = await (await up(encodeURIComponent('Prom night é.HEIC'))).json();
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal((await up('%E0%A4%A')).status, 200); // a broken name never loses the photo
+  const { photos } = await (await s.go('/__edit/photos', { headers: { cookie } })).json();
+  assert.deepEqual(photos.slice(0, 2).map((p) => [p.name, p.group]), [['Uploaded photo', 'Your Uploads'], ['Prom night é', 'Your Uploads']]);
+  assert.equal(photos[1].src, first.src);
+  assert.deepEqual([...new Set(photos.map((p) => p.group))], ['Your Uploads', 'Website Photos', 'Rental Gear']);
+  assert.equal((await s.go('/__edit/photos')).status, 401);
+});
+
+test('every photo in the library can be put on the page', () => {
+  for (const p of JSON.parse(read('public/assets/photos.json'))) assert.ok(cleanChange({ key: 'home/services:abc', kind: 'image', original: '/assets/img/x.webp', value: { src: p.src, alt: p.name } }), p.src);
+});
+
+test('the dashboard picture: shows published edits, works once, signs nobody in, and only frames in swftstudios.com', async () => {
+  const s = site(), { cookie } = await signIn(s), was = 'Book one, or bring us in for all four.';
+  await post(s, cookie, '/__edit/publish', JSON.stringify({ changes: [{ key: keyOf('home', home, was), kind: 'text', original: was, value: 'All four!' }] }));
+  s.env.EDITS.raw.prepare('INSERT INTO tickets VALUES (?, ?, ?)').run(sha('c'.repeat(64)), 'tim@example.com', Date.now() + 60000);
+  const r = await s.go('/__edit/view?ticket=' + 'c'.repeat(64)), html = await r.text();
+  assert.equal(r.status, 200);
+  assert.ok(html.includes('All four!') && html.includes("history.replaceState(null,'','/')"));
+  assert.ok(!html.includes('evo-editor') && !html.includes('googletagmanager'));
+  assert.equal(r.headers.get('set-cookie'), null);
+  assert.match(r.headers.get('content-security-policy'), /^frame-ancestors https:\/\/www\.swftstudios\.com https:\/\/swftstudios\.com$/);
+  assert.equal((await s.go('/__edit/view?ticket=' + 'c'.repeat(64))).status, 401);
 });
