@@ -4,7 +4,7 @@ Website for Evo Live Pro, an audio-visual and live event production company. Des
 
 ## Status
 
-Staging. The site matches the Layout E design: Home, About Us, Rentals, Events, Photos and Contact Us, with the Evo Ember color treatment. A CMS so the client can edit content without touching code is still planned.
+Staging. The site matches the Layout E design: Home, About Us, Rentals, Events, Photos and Contact Us, with the Evo Ember color treatment. Tim can change words and photos on Home himself with the website editor (below); the other pages come next.
 
 ## Goals
 
@@ -32,6 +32,9 @@ public/
   assets/img/, assets/gear/                 Photos (WebP), hero video and gear cutouts
   preview/                                  Older wireframes, not linked from the site
 src/worker.mjs   Worker entry: static pages, plus POST /api/inquiry
+src/editor.mjs   Website editor: sign-in tickets, publishing, photo uploads, and putting edits on pages
+public/assets/evo-editor.js, evo-editor.css  The editor itself, loaded only while editing
+migrations/      Tables for the editor's D1 database (evo-site-editor)
 src/inquiry.mjs  Booking form -> Stagera (validation, spam checks, the two API calls)
 tools/prerender.mjs  Rebuilds each page's pre-rendered HTML from its template
 tools/seo.mjs    Writes each page's structured data, sitemap.xml and llms.txt
@@ -43,6 +46,26 @@ wrangler.jsonc   Cloudflare Worker config (name: evo-live-pro-website)
 Each page ships pre-rendered HTML for a fast first paint, plus the design template and
 logic, which `evo-dc.js` uses to keep the page live. Pages are generated from the design
 canvas files, so edit the design first and rebuild rather than editing the HTML by hand.
+
+## Website editor
+
+Tim signs in at swftstudios.com and presses **Edit Website**. The dashboard writes a one-time ticket (hashed,
+two minutes) into the `EDITS` database and sends him to `/__edit/enter`, which starts a 12-hour editing session.
+He clicks words or a photo, sees the change on the page, and publishes. Every publish is kept in `edit_history`.
+
+Edits are laid over the built pages, not written into them. `applyEdits` in `evo-dc.js` runs in the Worker on the
+pre-rendered HTML and in the browser on every repaint. A piece of copy is identified by its section plus a hash of
+its original words, so templates need no tags. **If you change copy in the code that Tim has also edited, his edit
+stops applying and yours shows.** Check the `edits` table before rewriting copy.
+
+- Pages he can edit: `EDIT_PAGES` in `src/editor.mjs`. The header, footer and phone menu are shared by every page.
+- Keep something out of the editor with `data-noedit`. Logos and `data-keep` elements are already left out.
+- Before opening `/events`: package prices also live in `tools/seo.mjs` and would not follow an edit.
+- Previews use their own database and photo bucket, so trying it there never changes the real site.
+- Not editable: page titles, the mega menu, the setups pop-up gallery, video, and anything Stagera shows.
+
+Try it locally: `npx wrangler d1 migrations apply evo-site-editor --local`, insert a row into `tickets`
+(`hash` is the SHA-256 of a 64-character hex ticket), then open `/__edit/enter?ticket=...` in `npm run dev`.
 
 ## Motion layer
 
