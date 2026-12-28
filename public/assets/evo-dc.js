@@ -1,5 +1,5 @@
 /* Evo Live Pro page runtime: renders the design's .dc templates ({{ }}, <sc-if>, <sc-for>)
-   and keeps them live with morphdom. Shared by the Node build (pre-render) and the browser. */
+   and keeps them live with morphdom. Shared by the Node build (pre-render), the Worker (site edits) and the browser. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.EvoDC = factory();
@@ -66,6 +66,93 @@
     return out;
   }
 
+  /* ------------------------------------------------------------- site edits
+     Tim's changes from the website editor (src/editor.mjs, assets/evo-editor.js), laid over the rendered
+     HTML. The Worker runs this on the pre-rendered page and the browser runs it on every repaint, so both
+     always agree. A piece of copy is found by where it sits (its section) and a hash of the original words,
+     so nothing in the templates needs tagging, and if the original copy is later changed in the code the
+     old edit simply stops applying. The header, footer and phone menu share one scope across all pages. */
+  var VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, source: 1, track: 1, wbr: 1 };
+  var OPAQUE = { svg: 1, script: 1, style: 1, textarea: 1, title: 1, select: 1, noscript: 1, iframe: 1 };
+  var ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', middot: '·', rarr: '→', larr: '←', copy: '©', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”' };
+  function decode(s) {
+    return s.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, function (m, h, d, n) {
+      if (n) return Object.prototype.hasOwnProperty.call(ENT, n) ? ENT[n] : m;
+      var c = h ? parseInt(h, 16) : +d;
+      return c <= 0x10ffff ? String.fromCodePoint(c) : m;
+    });
+  }
+  function squash(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function hash(s) { // cyrb53
+    var a = 0xdeadbeef, b = 0x41c6ce57;
+    for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  }
+  function attr(tag, name) {
+    var m = new RegExp('\\s' + name + '=(?:"([^"]*)"|\'([^\']*)\')', 'i').exec(tag);
+    return m ? decode(m[1] != null ? m[1] : m[2]) : null;
+  }
+  function setAttr(tag, name, value) {
+    var out = tag.replace(new RegExp('\\s' + name + '=(?:"[^"]*"|\'[^\']*\')', 'i'), '');
+    return value == null ? out : out.replace(/^<[\w-]+/, function (m) { return m + ' ' + name + '="' + esc(value) + '"'; });
+  }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function pageOf(pathname) { return pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '').replace(/^index$/, '') || 'home'; }
+
+  // edits: { key: 'new words' } or { key: { src, alt } } for a photo.
+  // editing (only in the editor): { fields: {}, changed: {} }. Collects every editable piece and marks it in the HTML.
+  function applyEdits(html, page, edits, editing) {
+    var out = '', stack = [], m;
+    var re = /<!--[\s\S]*?-->|<\/?[a-zA-Z](?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+|</g;
+    var top = function () { return stack.length ? stack[stack.length - 1] : { scope: page, off: false }; };
+    var has = function (k) { return Object.prototype.hasOwnProperty.call(edits, k); };
+    var mark = function (k) { return editing.changed && editing.changed[k] ? ' data-ed-changed' : ''; };
+    while ((m = re.exec(html))) {
+      var t = m[0], at = top();
+      if (t[0] !== '<') {
+        var words = squash(decode(t));
+        if (at.off || !/[\p{L}\p{N}.!?]/u.test(words)) { out += t; continue; }
+        var key = at.scope + ':' + hash(words);
+        var next = has(key) && typeof edits[key] === 'string' ? edits[key] : null;
+        var body = next == null ? t : /^\s*/.exec(t)[0] + esc(next) + /\s*$/.exec(t)[0];
+        if (editing) {
+          editing.fields[key] = { kind: 'text', original: words };
+          body = '<evo-t data-ed="' + key + '"' + mark(key) + '>' + body + '</evo-t>';
+        }
+        out += body;
+        continue;
+      }
+      var tag = /^<(\/?)([a-zA-Z][\w-]*)/.exec(t);
+      if (!tag) { out += t; continue; }
+      var name = tag[2].toLowerCase();
+      if (tag[1]) {
+        for (var i = stack.length - 1; i >= 0; i--) if (stack[i].name === name) { stack.length = i; break; }
+      } else if (!VOID[name] && !/\/>$/.test(t)) {
+        var id = attr(t, 'id'), scope = at.scope;
+        if (scope === page && (name === 'header' || name === 'footer' || id === 'e-menu')) scope = 'site';
+        else if (scope === page && name === 'section') scope = page + '/' + (id || slug(attr(t, 'aria-label') || '') || 'section');
+        stack.push({ name: name, scope: scope, off: at.off || !!OPAQUE[name] || /\sdata-(keep|noedit)[\s=>]/.test(t) });
+      } else if (name === 'img' && !at.off) {
+        var src = attr(t, 'src');
+        if (src && !/\/logo-/.test(src)) {
+          var ik = at.scope + ':' + hash('img ' + src), v = has(ik) && edits[ik] && edits[ik].src ? edits[ik] : null, alt = attr(t, 'alt') || '';
+          if (v) {
+            t = setAttr(setAttr(setAttr(t, 'srcset', null), 'sizes', null), 'src', v.src);
+            if (alt && v.alt) t = setAttr(t, 'alt', v.alt);
+          }
+          if (editing) {
+            if (!editing.fields[ik] || alt) editing.fields[ik] = { kind: 'image', original: src, alt: alt };
+            t = t.replace(/^<img/i, '<img data-ed-img="' + ik + '"' + mark(ik));
+          }
+        }
+      }
+      out += t;
+    }
+    return out;
+  }
+
   function makeComponent(logicSrc, props, env) {
     var DCLogic = function (p) { this.props = p || {}; this.state = {}; };
     DCLogic.prototype.setState = function (patch) {
@@ -102,6 +189,7 @@
       queued = false;
       H = [];
       var html = render(tpl, c.renderVals(), H);
+      if (window.EVO_EDIT || window.EVO_EDITS) html = applyEdits(html, pageOf(location.pathname), window.EVO_EDITS || {}, window.EVO_EDIT);
       var next = document.createElement(el.tagName);
       next.innerHTML = html;
       morphdom(el, next, {
@@ -164,8 +252,9 @@
       if (t.type === 'checkbox' || t.type === 'radio' || t.tagName === 'SELECT') handler('change')(e);
     });
     paint();
+    if (window.EVO_EDIT) window.EVO_EDIT.repaint = paint;
     return c;
   }
 
-  return { render: render, makeComponent: makeComponent, mount: mount };
+  return { render: render, makeComponent: makeComponent, mount: mount, applyEdits: applyEdits, pageOf: pageOf };
 });

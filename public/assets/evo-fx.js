@@ -503,7 +503,7 @@
   function inHero(el) { return !!(el.closest && el.closest('#hero')); }
 
   function splitHeading(h) {
-    if (!Split || !once(h)) return;
+    if (!Split || window.EVO_EDIT || !once(h)) return; // the website editor needs headings in one piece
     if (h.querySelector('video,img,.e-line,input') || h.getAttribute('aria-hidden') === 'true') return;
     var text = (h.textContent || '').replace(/\s+/g, ' ').trim();
     if (!text) return;
@@ -520,7 +520,7 @@
   }
 
   function fillText(p) {
-    if (!Split || !once(p)) return;
+    if (!Split || window.EVO_EDIT || !once(p)) return;
     var text = (p.textContent || '').replace(/\s+/g, ' ').trim();
     var s = new Split(p, { type: 'words', wordsClass: 'fx-word', aria: 'none' }); // words stay readable to screen readers
     p.__fxLock = text;

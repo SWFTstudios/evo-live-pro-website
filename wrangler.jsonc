@@ -25,6 +25,13 @@
     // move to an @evolivepro.com address once that domain is onboarded).
     "INQUIRY_FROM": "inquiries@swftstudios.com"
   },
+  // Website editor (src/editor.mjs): published edits and history, and the photos Tim uploads.
+  "d1_databases": [
+    { "binding": "EDITS", "database_name": "evo-site-editor", "database_id": "6f6b76e0-5cd8-4788-9b9a-0ac28b544de1", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "evo-site-media" }
+  ],
   // Cloudflare Email Service binding used to send the inquiry emails.
   "send_email": [
     { "name": "EMAIL" }
@@ -36,7 +43,14 @@
       "COMING_SOON": "on",
       "GATED_HOSTS": "evolivepro.com,www.evolivepro.com",
       "STAGERA_API_BASE": "https://app.stagera.ai/api/v2"
-    }
+    },
+    // Previews have their own edits and photos, so trying the editor there never changes the real site.
+    "d1_databases": [
+      { "binding": "EDITS", "database_name": "evo-site-editor-preview", "database_id": "2ee41939-6f0f-4bcc-a5e2-37687c9e8bb9" }
+    ],
+    "r2_buckets": [
+      { "binding": "MEDIA", "bucket_name": "evo-site-media-preview" }
+    ]
   },
   // STAGERA_API_KEY is a secret: set it with `npx wrangler secret put STAGERA_API_KEY`
   // (or in the Cloudflare dashboard), never in this file.

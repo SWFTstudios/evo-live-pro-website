@@ -303,7 +303,7 @@ html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;obj
   <section id="hero" class="e-hero" data-mode="host" aria-roledescription="carousel" aria-label="Two ways to work with Evo">
     <h1 class="e-sr">Evo Live Pro: event hosting and curation, and gear rentals, across NYC, NJ and beyond</h1>
     <div class="fx-hero-glow" aria-hidden="true"></div>
-    <p class="fx-hero-word" aria-hidden="true">Evo Live Pro</p>
+    <p class="fx-hero-word" aria-hidden="true" data-noedit>Evo Live Pro</p>
     <div class="e-switch" role="tablist" aria-label="Choose your path">
       <button type="button" role="tab" id="tab-host" aria-controls="slide-host" aria-selected="true" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Host My Event</button>
       <button type="button" role="tab" id="tab-build" aria-controls="slide-build" aria-selected="false" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Rent the Gear</button>
@@ -827,7 +827,7 @@ html .e-hero .e-slide-media{position:absolute;inset:0;width:100%;height:100%;obj
   <section id="hero" class="e-hero" data-mode="{{ heroMode }}" aria-roledescription="carousel" aria-label="Two ways to work with Evo">
     <h1 class="e-sr">Evo Live Pro: event hosting and curation, and gear rentals, across NYC, NJ and beyond</h1>
     <div class="fx-hero-glow" aria-hidden="true"></div>
-    <p class="fx-hero-word" aria-hidden="true">Evo Live Pro</p>
+    <p class="fx-hero-word" aria-hidden="true" data-noedit>Evo Live Pro</p>
     <div class="e-switch" role="tablist" aria-label="Choose your path">
       <button type="button" role="tab" id="tab-host" aria-controls="slide-host" aria-selected="{{ hostSelected }}" onClick="{{ showHost }}" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Host My Event</button>
       <button type="button" role="tab" id="tab-build" aria-controls="slide-build" aria-selected="{{ buildSelected }}" onClick="{{ showBuild }}" class="e-switch-btn"><span class="e-switch-dot" aria-hidden="true"></span>Rent the Gear</button>
@@ -1293,12 +1293,12 @@ class Component extends DCLogic {
 <script src="/assets/evo-gallery.js?v=3" defer></script>
 <script src="/assets/evo-inquiry.js?v=3"></script>
 <script src="/assets/morphdom.min.js"></script>
-<script src="/assets/evo-dc.js?v=3"></script>
+<script src="/assets/evo-dc.js?v=4"></script>
 <script>EvoDC.mount(document.getElementById('dc-root'), document.getElementById('dc-tpl').textContent, document.getElementById('dc-logic').textContent, {"accent":"#E8501E"});</script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/evo-fx.js?v=15" defer></script>
+<script src="/assets/evo-fx.js?v=16" defer></script>
 </body>
 </html>
