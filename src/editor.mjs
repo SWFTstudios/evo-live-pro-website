@@ -211,7 +211,7 @@ export async function serveEdited(request, env, url, editor, serve) {
     html = html.slice(0, start) + EvoDC.applyEdits(html.slice(start, end), page, edits) + html.slice(end);
     const boot = `<script>window.EVO_EDITS=${inline(edits)};` + (wants ? `window.EVO_EDIT=${inline({ email: editor, page, pageName: EDIT_PAGES[url.pathname], dashboard: DASHBOARD, fields: {}, changed: {} })};${CALM}` : '') + '</script>';
     html = html.replace(/<head[^>]*>/i, (h) => h + boot);
-    if (wants) html = html.replace(/<\/body>/i, () => '<link rel="stylesheet" href="/assets/evo-editor.css?v=2"><script src="/assets/evo-editor.js?v=2"></script></body>');
+    if (wants) html = html.replace(/<\/body>/i, () => '<link rel="stylesheet" href="/assets/evo-editor.css?v=2"><script src="/assets/evo-editor.js?v=3"></script></body>');
   }
   const out = new Headers(res.headers);
   for (const h of ['etag', 'last-modified', 'content-length']) out.delete(h);
