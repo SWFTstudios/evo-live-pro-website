@@ -338,7 +338,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
     fail: function () {
       if (over) return; stop(); el.classList.add('bad');
       document.getElementById('loadh').textContent = 'The stage didn\u2019t open';
-      say.innerHTML = 'Check your connection and try again. If it still won\u2019t open here, call or text us at <a href="tel:+12019139558" style="color:inherit;white-space:nowrap">(201) 913-9558</a> and we\u2019ll plan it with you.';
+      say.innerHTML = 'Check your connection and try again. If it still won\u2019t open here, email us at <a href="mailto:info@evolivepro.com" style="color:inherit;white-space:nowrap">info@evolivepro.com</a> and we\u2019ll plan it with you.';
     }
   };
   document.getElementById('loadretry').addEventListener('click', function () { location.reload(); });
@@ -454,7 +454,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
       <button class="ghost" type="button" id="qcopy" style="padding:0 16px">Copy my list</button>
       <button class="ghost" type="button" id="qclose" style="padding:0 16px">Close</button>
     </div>
-    <p class="note">Prefer to talk? Call or text (201) 913-9558, or email info@evolivepro.com.</p>
+    <p class="note">Prefer email? Write to us at info@evolivepro.com.</p>
   </form>
 </dialog>
 
