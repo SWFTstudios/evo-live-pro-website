@@ -4,7 +4,7 @@ import { handleInquiry } from './inquiry.mjs';
 import { withAnalytics } from './analytics.mjs';
 import { canonicalRedirect, serveAsset } from './seo.mjs';
 import { gateApplies, handleGate } from './gate.mjs';
-import { editorOf, handleEditor, serveEdited, serveMedia } from './editor.mjs';
+import { editDoor, editorOf, handleEditor, serveEdited, serveMedia } from './editor.mjs';
 
 export default {
   async fetch(request, env) {
@@ -14,6 +14,7 @@ export default {
     if (url.pathname.startsWith('/__edit/')) return handleEditor(request, env, url, (r) => serveAsset(r, env, new URL(r.url)));
     if (url.pathname.startsWith('/media/')) return serveMedia(request, env, url);
     const editor = await editorOf(request, env);
+    if (/^\/edit\/?$/i.test(url.pathname)) return editDoor(editor);
     if (!editor && gateApplies(env, url)) {
       const blocked = await handleGate(request, env);
       if (blocked) return withAnalytics(blocked, env, url);

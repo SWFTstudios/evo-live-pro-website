@@ -38,6 +38,11 @@ export async function editorOf(request, env) {
   } catch (e) { console.error('editor session check failed', e); return null; }
 }
 
+/** evolivepro.com/edit, the address Tim types: the editor if he is signed in, otherwise his SWFT login, which brings him back here. */
+export function editDoor(editor) {
+  return new Response(null, { status: 302, headers: { ...noStore, location: editor ? '/?edit=1' : `${DASHBOARD}?edit=evolivepro.com` } });
+}
+
 /** Uses up a one-time ticket. DELETE ... RETURNING so it can only ever work once. */
 async function redeem(url, env) {
   const ticket = url.searchParams.get('ticket') || '';
