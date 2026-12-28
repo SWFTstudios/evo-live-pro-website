@@ -10,7 +10,7 @@ const pages = PAGES.map((p) => ({ ...p, html: read(p.file) }));
 const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 test('generated structured data, sitemap and llms.txt are up to date', () => {
-  for (const t of ['prerender', 'seo']) execFileSync('node', [new URL(`../tools/${t}.mjs`, import.meta.url).pathname, '--check']);
+  for (const t of ['prerender', 'seo', 'photos']) execFileSync('node', [new URL(`../tools/${t}.mjs`, import.meta.url).pathname, '--check']);
 });
 
 test('every page has its own title, description, canonical, share card and one h1', () => {

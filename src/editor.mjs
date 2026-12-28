@@ -11,6 +11,9 @@ import EvoDC from '../public/assets/evo-dc.js';
 
 export const EDIT_PAGES = { '/': 'Home' }; // pages Tim can edit; add a path to open another one
 const DASHBOARD = 'https://www.swftstudios.com/portal/dashboard.html';
+const FRAMES = 'https://www.swftstudios.com https://swftstudios.com';
+// Every script on the page sees "reduced motion", so nothing slides away under the pointer.
+const CALM = "(function(){var m=window.matchMedia;window.matchMedia=function(q){return m.call(window,/prefers-reduced-motion/.test(q)?'all':q)}})();";
 const COOKIE = '__Host-evo_edit';
 const SESSION_MS = 12 * 60 * 60 * 1000;
 const MAX_UPLOAD = 12 * 1024 * 1024;
@@ -35,12 +38,17 @@ export async function editorOf(request, env) {
   } catch (e) { console.error('editor session check failed', e); return null; }
 }
 
-async function enter(url, env) {
+/** Uses up a one-time ticket. DELETE ... RETURNING so it can only ever work once. */
+async function redeem(url, env) {
   const ticket = url.searchParams.get('ticket') || '';
-  // DELETE ... RETURNING so a ticket can only ever be used once.
-  const row = /^[a-f0-9]{64}$/.test(ticket)
-    ? await env.EDITS.prepare('DELETE FROM tickets WHERE hash = ? RETURNING email, expires_at').bind(await sha(ticket)).first() : null;
-  if (!row || row.expires_at <= Date.now()) {
+  if (!/^[a-f0-9]{64}$/.test(ticket)) return null;
+  const row = await env.EDITS.prepare('DELETE FROM tickets WHERE hash = ? RETURNING email, expires_at').bind(await sha(ticket)).first();
+  return row && row.expires_at > Date.now() ? row : null;
+}
+
+async function enter(url, env) {
+  const row = await redeem(url, env);
+  if (!row) {
     return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Link Expired</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;background:#0A0A0A;color:#EDEBE6;font:17px/1.6 system-ui"><p style="margin:0">This editing link has already been used or has expired.</p><a href="${DASHBOARD}" style="color:#F4F2EC">Open your dashboard and press Edit Website again</a>`, { status: 401, headers: { ...noStore, 'content-type': 'text/html; charset=utf-8' } });
   }
   const session = random(32), now = Date.now();
@@ -50,6 +58,20 @@ async function enter(url, env) {
     env.EDITS.prepare('DELETE FROM tickets WHERE expires_at <= ?').bind(now)
   ]);
   return new Response(null, { status: 303, headers: { ...noStore, 'referrer-policy': 'no-referrer', location: '/?edit=1', 'set-cookie': `${COOKIE}=${session}; Path=/; Max-Age=${SESSION_MS / 1000}; HttpOnly; Secure; SameSite=Lax` } });
+}
+
+/**
+ * The Home page as visitors will see it, for the picture of the site in the dashboard. Works while Coming Soon
+ * is up. It signs nobody in, and only swftstudios.com may show it in a frame.
+ */
+async function view(url, env, serve) {
+  const headers = { ...noStore, 'referrer-policy': 'no-referrer', 'content-security-policy': `frame-ancestors ${FRAMES}`, 'content-type': 'text/html; charset=utf-8' };
+  if (!await redeem(url, env)) return new Response('<!doctype html><meta charset="utf-8"><title>Preview Expired</title><body style="background:#0A0A0A">', { status: 401, headers });
+  const home = new URL('/', url);
+  const res = await serveEdited(new Request(home), env, home, null, serve);
+  // The page works out what it is from its address, so give it its real one. Calm mode keeps it still.
+  const boot = `<script>history.replaceState(null,'','/');${CALM}</script><style>.ea-pill{display:none!important}</style>`;
+  return new Response((await res.text()).replace(/<head[^>]*>/i, (h) => h + boot), { status: res.status, headers });
 }
 
 /** Checks one change from the editor. Returns { key, kind, original, value } ready to store, or null. */
@@ -102,7 +124,19 @@ async function upload(request, env, email) {
   if (!ext) return json({ ok: false, error: 'Please use a JPG, PNG or WebP photo.' }, 415);
   const name = `${random(16)}.${ext}`;
   await env.MEDIA.put(name, body, { httpMetadata: { contentType: TYPES[ext] }, customMetadata: { by: email } });
-  return json({ ok: true, src: '/media/' + name });
+  const src = '/media/' + name;
+  let label = '';
+  try { label = decodeURIComponent(request.headers.get('x-photo-name') || ''); } catch {}
+  label = label.replace(/\.\w{2,5}$/, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Uploaded photo';
+  await env.EDITS.prepare('INSERT INTO uploads (src, name, at, by) VALUES (?, ?, ?, ?)').bind(src, label, new Date().toISOString(), email).run();
+  return json({ ok: true, src });
+}
+
+/** The photo library: everything uploaded, newest first, then the photos that came with the site. */
+async function photos(env, url) {
+  const { results } = await env.EDITS.prepare('SELECT src, name, at FROM uploads ORDER BY at DESC LIMIT 500').all();
+  const built = await (await env.ASSETS.fetch(new Request(new URL('/assets/photos.json', url)))).json();
+  return json({ ok: true, photos: [...results.map((r) => ({ ...r, group: 'Your Uploads' })), ...built] });
 }
 
 async function history(env) {
@@ -120,17 +154,19 @@ export async function serveMedia(request, env, url) {
 }
 
 /** Everything under /__edit/ */
-export async function handleEditor(request, env, url) {
+export async function handleEditor(request, env, url, serve) {
   if (!env.EDITS || !env.MEDIA) return new Response('Not found', { status: 404 });
   const route = request.method + ' ' + url.pathname;
   try {
     if (route === 'GET /__edit/enter') return await enter(url, env);
+    if (route === 'GET /__edit/view') return await view(url, env, serve);
     const email = await editorOf(request, env);
     if (!email) return json({ ok: false, error: 'Your editing session ended. Open it again from your dashboard. Your unpublished changes are saved in this browser.', code: 'signed_out' }, 401);
     if (request.method === 'POST' && request.headers.get('origin') !== url.origin) return json({ ok: false, error: 'Bad origin.' }, 403);
     if (route === 'POST /__edit/publish') return await publish(request, env, email);
     if (route === 'POST /__edit/upload') return await upload(request, env, email);
     if (route === 'GET /__edit/history') return await history(env);
+    if (route === 'GET /__edit/photos') return await photos(env, url);
   } catch (e) {
     console.error('editor request failed', route, e);
     return json({ ok: false, error: 'Something went wrong on our side. Nothing was changed. Please try again.' }, 500);
@@ -173,10 +209,9 @@ export async function serveEdited(request, env, url, editor, serve) {
   if (start >= 0 && end > start) {
     const page = EvoDC.pageOf(url.pathname);
     html = html.slice(0, start) + EvoDC.applyEdits(html.slice(start, end), page, edits) + html.slice(end);
-    // Calm mode while editing: every script sees "reduced motion", so nothing slides away under the pointer.
-    const boot = `<script>window.EVO_EDITS=${inline(edits)};` + (wants ? `window.EVO_EDIT=${inline({ email: editor, page, pageName: EDIT_PAGES[url.pathname], dashboard: DASHBOARD, fields: {}, changed: {} })};(function(){var m=window.matchMedia;window.matchMedia=function(q){return m.call(window,/prefers-reduced-motion/.test(q)?'all':q)}})();` : '') + '</script>';
+    const boot = `<script>window.EVO_EDITS=${inline(edits)};` + (wants ? `window.EVO_EDIT=${inline({ email: editor, page, pageName: EDIT_PAGES[url.pathname], dashboard: DASHBOARD, fields: {}, changed: {} })};${CALM}` : '') + '</script>';
     html = html.replace(/<head[^>]*>/i, (h) => h + boot);
-    if (wants) html = html.replace(/<\/body>/i, () => '<link rel="stylesheet" href="/assets/evo-editor.css?v=1"><script src="/assets/evo-editor.js?v=1"></script></body>');
+    if (wants) html = html.replace(/<\/body>/i, () => '<link rel="stylesheet" href="/assets/evo-editor.css?v=2"><script src="/assets/evo-editor.js?v=2"></script></body>');
   }
   const out = new Headers(res.headers);
   for (const h of ['etag', 'last-modified', 'content-length']) out.delete(h);
