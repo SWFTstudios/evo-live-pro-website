@@ -360,9 +360,10 @@
     if (panel) closePanel();
     var at = document.elementsFromPoint(e.clientX, e.clientY), t = null, photos = [], seen = {};
     t = e.target.closest('evo-t');
-    if (!t) { var host = e.target.closest('a,button,h1,h2,h3,p,li'), inside = host ? host.querySelectorAll('evo-t') : []; if (inside.length === 1) t = inside[0]; }
-    if (t && !placing) return editText(t);
     var hit = at.filter(function (n) { return n.matches('[data-ed-img]'); })[0];
+    // Beside the words of a button or heading still means the words, unless it is a card and the click landed on its photo.
+    if (!t) { var host = e.target.closest('a,button,h1,h2,h3,p,li'), inside = host ? host.querySelectorAll('evo-t') : []; if (inside.length === 1 && !(hit && host.contains(hit))) t = inside[0]; }
+    if (t && !placing) return editText(t);
     if (hit) {
       var old = document.querySelector('.edx-note'); if (old) old.remove();
       // Slideshows stack several photos in one spot, most of them see-through: offer them all, the visible one first picked.
