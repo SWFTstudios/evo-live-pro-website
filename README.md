@@ -49,7 +49,7 @@ canvas files, so edit the design first and rebuild rather than editing the HTML 
 
 ## Website editor
 
-Tim signs in at swftstudios.com and presses **Edit Website**. The dashboard writes a one-time ticket (hashed,
+Tim signs in at swftstudios.com and presses **Edit Website**, or types `evolivepro.com/edit`, which takes him through the same login and straight into the editor. The dashboard writes a one-time ticket (hashed,
 two minutes) into the `EDITS` database and sends him to `/__edit/enter`, which starts a 12-hour editing session.
 He clicks words or a photo, sees the change on the page, and publishes. Every publish is kept in `edit_history`.
 The photo library shows everything he has uploaded (`uploads` table) and every photo that came with the site

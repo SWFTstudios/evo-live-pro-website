@@ -114,6 +114,19 @@ test('without a session nothing can be read or changed, and the Coming Soon page
   }
 });
 
+test('/edit goes to the SWFT login, or straight to the editor when signed in, even while Coming Soon is up', async () => {
+  const s = site(), login = 'https://www.swftstudios.com/portal/dashboard.html?edit=evolivepro.com';
+  for (const path of ['/edit', '/edit/', '/Edit']) {
+    const r = await s.go(path);
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get('location'), login);
+    assert.equal(r.headers.get('cache-control'), 'no-store');
+  }
+  assert.equal((await s.go('/editor')).status, 503);
+  const { cookie } = await signIn(s);
+  assert.equal((await s.go('/edit', { headers: { cookie } })).headers.get('location'), '/?edit=1');
+});
+
 test('an expired session is refused', async () => {
   const s = site(), { cookie } = await signIn(s);
   s.env.EDITS.raw.exec('UPDATE editor_sessions SET expires_at = 1');
